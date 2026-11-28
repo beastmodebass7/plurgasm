@@ -7,7 +7,7 @@
    so counts never go backwards and still show if Supabase is down.
    Load this BEFORE views.js (both deferred, so tag order = run order). */
 window.PLURGASM_VIEW_SNAPSHOT = {
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "views": {
     "canadian-rave-festival-guide": 22,
     "december-2026-raves-nye-festivals": 16,
@@ -15,27 +15,27 @@ window.PLURGASM_VIEW_SNAPSHOT = {
     "edc-orlando-2026-lineup": 36,
     "edc-orlando-2026-review-best-sets": 22,
     "electric-forest-2026-evacuated": 29,
-    "flowstar-guide": 52,
+    "flowstar-guide": 55,
     "hottest-djs-2026-top-5-men-women": 5,
     "post-001": 13,
     "post-002": 10,
-    "post-003": 29,
+    "post-003": 31,
     "post-004": 27,
     "post-005": 15,
     "post-006": 10,
     "post-007": 11,
     "post-008": 16,
-    "post-009": 131,
+    "post-009": 132,
     "post-010": 13,
     "post-011": 23,
     "post-012": 16,
     "post-013": 11,
     "post-014": 18,
     "rave-harm-reduction-organizations": 27,
-    "rave-slang-dictionary": 113,
+    "rave-slang-dictionary": 114,
     "tomorrowland-2026-fireworks-ban": 19,
     "trippysquid-flowstars": 27,
-    "us-rave-festival-season-2027-dates": 41,
+    "us-rave-festival-season-2027-dates": 43,
     "what-genre-is-bass-artist-directory": 33
   }
 };
