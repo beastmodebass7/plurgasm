@@ -337,6 +337,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'fem-clothing':  'Bodysuits, sets, spandex, sequin, babydoll — rave fashion for the dance floor.',
     'male-clothing': 'Shorts, shirts, unisex and custom pieces for every raver.',
     'shoes':         'Platform boots, chunky trainers, and statement shoes that survive the festival floor.',
+    'light-up-shoes': 'LED sneakers and light-up footwear for festivals and nights out.',
     'accessories':   'Pasties, hair clips, body jewels, pashminas — the finishing touch to any rave look.',
     'kandi':         'Beads, perlers, premade kandi — PLUR in bracelet form.',
     'jerseys':       'Rave jerseys and merch celebrating the culture.',
@@ -351,6 +352,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'fem-clothing':  ['rgba(255,45,120,0.10)',  'rgba(182,77,255,0.07)'],
     'male-clothing': ['rgba(0,229,255,0.09)',   'rgba(61,255,133,0.05)'],
     'shoes':         ['rgba(182,77,255,0.10)',  'rgba(0,229,255,0.06)'],
+    'light-up-shoes': ['rgba(0,229,255,0.10)',   'rgba(182,77,255,0.06)'],
     'accessories':   ['rgba(255,184,0,0.09)',   'rgba(255,45,120,0.05)'],
     'kandi':         ['rgba(61,255,133,0.10)',  'rgba(0,229,255,0.06)'],
     'jerseys':       ['rgba(0,229,255,0.09)',   'rgba(61,255,133,0.06)'],
@@ -365,6 +367,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'fem-clothing':  'cat-title-pink',
     'male-clothing': 'cat-title-cyan',
     'shoes':         'cat-title-purple',
+    'light-up-shoes': 'cat-title-cyan',
     'accessories':   'cat-title-amber',
     'kandi':         'cat-title-green',
     'jerseys':       'cat-title-cyan',
@@ -665,7 +668,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function renderGrid(catId) {
-    const base = DATA_BRANDS.filter(b => b.cat === catId);
+    const base = DATA_BRANDS.filter(b => brandInCategory(b, catId));
     let list = base;
     try {
       list = list.filter(matchesFilters);
@@ -727,7 +730,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const glows    = CAT_GLOWS[catId]     || ['rgba(0,229,255,0.08)', 'rgba(182,77,255,0.05)'];
     const titleCls = CAT_TITLE_CLS[catId] || 'cat-title-cyan';
     const desc     = CAT_DESCRIPTIONS[catId] || '';
-    const count    = DATA_BRANDS.filter(b => b.cat === catId).length;
+    const count    = DATA_BRANDS.filter(b => brandInCategory(b, catId)).length;
     const isComing = !!(cat.comingSoon || count === 0);
     const isImage  = cat.icon && /\.(png|jpg|svg|webp)$/i.test(cat.icon);
     const iconHtml = isImage
@@ -810,7 +813,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ` + othersHtml;
 
     try {
-      renderFilterRail(DATA_BRANDS.filter(b => b.cat === catId));
+      renderFilterRail(DATA_BRANDS.filter(b => brandInCategory(b, catId)));
     } catch (err) {
       console.error('renderFilterRail failed:', err);
     }

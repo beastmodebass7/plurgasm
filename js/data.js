@@ -109,6 +109,7 @@ const CATEGORIES = [
   { id:'fem-clothing',  label:'Fem Clothing',   icon:'images/categories/icon-fem-clothing.webp' },
   { id:'male-clothing', label:'Male Clothing',   icon:'images/categories/icon-male-clothing.webp' },
   { id:'shoes',         label:'Shoes',           icon:'images/categories/icon-shoes.webp' },
+  { id:'light-up-shoes', label:'Light-Up Shoes', icon:'images/categories/icon-lightsandtoys.webp', parent:'shoes' },
   { id:'accessories',   label:'Accessories',     icon:'images/categories/icon-accessories.webp' },
   { id:'kandi',         label:'Kandi',           icon:'images/categories/icon-kandi.webp' },
   { id:'jerseys',       label:'Jerseys & Merch', icon:'images/categories/icon-jerseymerch.webp' },
@@ -192,7 +193,7 @@ const BRANDS = [
   // ── NEW SHOES ──
   { id:'dr-martens', name:'DR. MARTENS', badge:'DM', cat:'shoes', badgeCls:'b-amber', priceCls:'price-mid', price:'$–$$', ship:'~1 week', loc:'Oregon', style:'Combat boots, platform boots', tags:['shoes','boots','combat','platform','grunge','alternative','goth','combat-boots'], desc:'The iconic combat boot. A rave staple for alternative and grunge aesthetics. Wide availability.', ig:'@drmartens', url:'https://drmartens.com', logo:'images/brands/dr-martens.webp', featured:false, sortOrder:0 },
   { id:'melissa-shoes', name:'MELISSA', badge:'MEL', cat:'shoes', badgeCls:'b-pink', priceCls:'price-mid', price:'$–$$', ship:'~1 week', loc:'USA', style:'Jelly shoes, platform boots, heels, sandals', tags:['shoes','jelly','platform','heels','sandals','colorful','fun'], desc:'Adult jelly shoes — platform boots, heels, and sandals. Playful and perfect for festival looks.', note:'Lower 48 US shipping only.', ig:'@melissashoes', url:'https://melissa.com.br/en', featured:false, sortOrder:0 },
-  { id:'hot-dingding', name:'HOT DINGDING', badge:'HDD', cat:'shoes', badgeCls:'b-pink', priceCls:'price-budget', price:'$', ship:'Amazon Prime / FBA', loc:'USA', style:'LED light-up high-top sneakers', tags:['led','light-up','sneakers','high-tops','shoes'], desc:'Adult high-top LED sneakers made for festivals and nights out. USB-rechargeable soles with seven steady colors and four changing modes. Comes in black, white, silver, pink and gold.', ig:null, url:'https://link.amazon/B0cLimaIG', amazonAffiliate:true, featured:false, sortOrder:100 },
+  { id:'hot-dingding', name:'HOT DINGDING', badge:'HDD', cat:'light-up-shoes', badgeCls:'b-cyan', priceCls:'price-budget', price:'$', ship:'Amazon Prime / FBA', loc:'USA', style:'LED light-up high-top sneakers', tags:['led','light-up','sneakers','high-tops','shoes'], desc:'Adult high-top LED sneakers made for festivals and nights out. USB-rechargeable soles with seven steady colors and four changing modes. Comes in black, white, silver, pink and gold.', ig:null, url:'https://link.amazon/B0cLimaIG', amazonAffiliate:true, featured:false, sortOrder:100 },
   // ── KANDI ──
   { id:'kandies-world', name:'KANDIES WORLD', badge:'KW', cat:'kandi', badgeCls:'b-cyan', priceCls:'price-budget',              price:'$',       ship:'~1 week',         loc:'Florida',        style:'Beads, perlers, supplies, accessories',tags:['kandi','beads','perlers','supplies','accessories','bracelets','plur','kandi-supplies','premade-kandi'],  desc:'The kandi supply HQ. Beads, perler beads, kandi-making supplies, and pre-made accessories. PLUR from Florida.', note:'Great for stocking up on kandi supplies pre-festival.', ig:'@kandiesworld', url:'#', featured:false, sortOrder:0 },
   { id:'inplur', name:'INPLUR', badge:'IPL', cat:'kandi', badgeCls:'b-green', priceCls:'price-budget',                    price:'$',       ship:'~1 week',         loc:'Louisiana',      style:'Premade kandi, perlers',              tags:['kandi','beads','perlers','premade','bracelets','plur','premade-kandi'],                  desc:'Pre-made kandi and perler pieces ready to trade at your next rave. One of the most loved kandi shops in the community.', ig:'@inplur', url:'#', featured:false, sortOrder:0 },
@@ -3932,6 +3933,14 @@ window.PLURGASM_DATA.festivals  = FESTIVALS;
 window.PLURGASM_DATA.brands     = BRANDS;
 window.PLURGASM_DATA.categories = CATEGORIES;
 window.PLURGASM_DATA.artists    = ARTISTS;
+
+// Should a brand be listed under a category? True for its own category, and for
+// the `parent` of its category (Light-Up Shoes brands also show under Shoes).
+// Used for every brand filter and count (homepage, search, category page).
+function brandInCategory(b, catId) {
+  return b.cat === catId || CATEGORIES.some(c => c.id === b.cat && c.parent === catId);
+}
+window.PLURGASM_DATA.brandInCategory = brandInCategory;
 
 /* ════════════════════════════════════════════════
    FESTIVAL FILTER TAXONOMY — single source of truth

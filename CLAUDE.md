@@ -120,8 +120,12 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   ⚠️ **`id` is required** — brand cards call `openBrandModal('${b.id}')`
   and the modal does `BRANDS.find(x => x.id === id)`; a brand with no `id` won't open. (Some legacy
   entries still omit it.)
-- **Categories** (`PLURGASM_DATA.categories`): `id, label, icon` (+ optional `comingSoon:true`).
-  (No more `count` field.)
+- **Categories** (`PLURGASM_DATA.categories`): `id, label, icon` (+ optional `comingSoon:true`, and
+  `parent` = another category's id when its brands should also be listed and counted under that one,
+  e.g. `light-up-shoes` has `parent:'shoes'`). Filter and count brands with `brandInCategory(b, catId)`
+  (data.js), never a bare `b.cat === catId`. A new category also needs entries in category.html
+  (`CAT_DESCRIPTIONS`, `CAT_GLOWS`, `CAT_TITLE_CLS`) and the hardcoded dropdowns in admin.html and
+  submit.html. (No more `count` field.)
 - **Socials** (`PLURGASM_DATA.socials`): `handle, name, image, platform, type, tags[], sortOrder,
   featured` (+ `featuredOrder`, `desc`, `url`). Homepage shows featured ones; `/social` is the full directory.
 - **Blog** (`PLURGASM_DATA.blogPosts`): `id, title, slug, author, authorHandle, date, category,
@@ -268,7 +272,7 @@ nav.js fills them on `DOMContentLoaded`. **Never edit nav markup in individual H
   The card badge comes from `type` via `TYPE_LABELS` in main.js ("Mega Festival" / "Regional" / "International"),
   so it always matches the filter. Keep `typeLabel` set to that same text. "Underground", "World", "East Coast",
   "Bass Festival" etc. were retired in Nov 2026 to keep it simple; use genre tags for that kind of detail.
-- **Brand `cat`**: `fem-clothing`, `male-clothing`, `shoes`, `accessories`, `kandi`, `jerseys`,
+- **Brand `cat`**: `fem-clothing`, `male-clothing`, `shoes`, `light-up-shoes`, `accessories`, `kandi`, `jerseys`,
   `events` (coming-soon categories: `supplements`, `gear`, `lights`, `wellness`).
 - **`badgeCls`**: `b-cyan`, `b-pink`, `b-purple`, `b-green`, `b-amber`.
   **`priceCls`**: `price-budget`, `price-mid`, `price-high`, `price-luxury`, `price-varies`.

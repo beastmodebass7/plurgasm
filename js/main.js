@@ -431,9 +431,9 @@ function renderCategories() {
     // Only show categories that actually have at least one brand. Empty
     // ("Coming Soon") categories stay in data.js but aren't rendered here;
     // their /category?cat= links still work directly.
-    const populated = CATEGORIES.filter(c => BRANDS.some(b => b.cat === c.id));
+    const populated = CATEGORIES.filter(c => BRANDS.some(b => brandInCategory(b, c.id)));
     container.innerHTML = populated.map(c => {
-      const count = BRANDS.filter(b => b.cat === c.id).length;
+      const count = BRANDS.filter(b => brandInCategory(b, c.id)).length;
       const isImg = /\.(png|jpe?g|gif|webp|svg)$/i.test(c.icon);
       const iconHtml = isImg
         ? `<img class="cat-icon-img" src="${c.icon}" alt="${c.label}" width="64" height="64">`
@@ -559,7 +559,7 @@ function renderBrands(cat) {
   const grid = document.getElementById('brand-grid');
   if (!grid) return;
   try {
-  let list = cat === 'all' ? BRANDS : BRANDS.filter(b => b.cat === cat);
+  let list = cat === 'all' ? BRANDS : BRANDS.filter(b => brandInCategory(b, cat));
   if (searchQuery) list = list.filter(b => {
     const text = [b.name, b.cat, b.style, b.loc, b.desc, b.ig, ...(b.tags||[])].join(' ').toLowerCase();
     const matchesText = text.includes(searchQuery.toLowerCase());
@@ -612,6 +612,9 @@ function applyMobileBrandLimit() {
   if (window.innerWidth > 900) return;
   const grid = document.getElementById('brand-grid');
   if (!grid) return;
+  // clear any button left over from the previous filter, even if none is needed now
+  document.getElementById('brand-more-btn')?.remove();
+
   const cards = [...grid.children];
   const SHOW = 4;
   if (cards.length <= SHOW) return;
@@ -619,9 +622,6 @@ function applyMobileBrandLimit() {
   cards.forEach((card, i) => {
     if (i >= SHOW) card.style.display = 'none';
   });
-
-  const existing = document.getElementById('brand-more-btn');
-  if (existing) existing.remove();
 
   const btn = document.createElement('button');
   btn.id = 'brand-more-btn';
@@ -772,7 +772,7 @@ function updateCategoryUI(cat) {
   if (!status) return;
   if (!cat || cat === 'all') { status.innerHTML = ''; status.style.display = 'none'; return; }
   const label = (CATEGORIES.find(c => c.id === cat) || {}).label || cat;
-  const n = BRANDS.filter(b => b.cat === cat).length;
+  const n = BRANDS.filter(b => brandInCategory(b, cat)).length;
   status.style.display = '';
   status.innerHTML = `<span>Showing <strong>${label}</strong> · ${n} brand${n === 1 ? '' : 's'}</span>
     <button type="button" class="brand-filter-reset" onclick="filterBrands('all')">Show all brands ✕</button>`;

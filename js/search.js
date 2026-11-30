@@ -61,7 +61,7 @@
       const iconHtml = /\.(png|jpe?g|gif|webp|svg)$/i.test(c.icon)
         ? `<img src="${c.icon}" alt="" loading="lazy" style="width:22px;height:22px;object-fit:contain;">`
         : c.icon;
-      const count = BRANDS.filter(b => b.cat === c.id).length;
+      const count = BRANDS.filter(b => brandInCategory(b, c.id)).length;
       allItems.push({
         type: 'category',
         _name: c.label.toLowerCase(),
