@@ -2384,6 +2384,14 @@ footer {
   background: rgba(0,0,0,0.1);
   flex-wrap: wrap;
 }
+/* affiliate notice: full row directly above the link buttons */
+.bm-disclosure {
+  flex-basis: 100%;
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
 .bm-link-btn {
   font-family: 'DM Mono', monospace;
   font-size: 11px;

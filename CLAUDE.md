@@ -115,7 +115,9 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   `sortDate`/`endDate` are **`YYYY-MM-DD` strings**.
 - **Brands** (`PLURGASM_DATA.brands`): `id, name, badge, cat, badgeCls, priceCls, price, ship, loc,
   style, tags[], desc, ig, url, featured, sortOrder`. Optional: `logo` (img URL; falls back to `badge`
-  on error), `note`, `warning`. ⚠️ **`id` is required** — brand cards call `openBrandModal('${b.id}')`
+  on error), `note`, `warning`, `amazonAffiliate` (set `true` when `url` is an Amazon Associates link: both
+  brand modals, in main.js and category.html, then show the disclosure and mark the link `rel="sponsored"`).
+  ⚠️ **`id` is required** — brand cards call `openBrandModal('${b.id}')`
   and the modal does `BRANDS.find(x => x.id === id)`; a brand with no `id` won't open. (Some legacy
   entries still omit it.)
 - **Categories** (`PLURGASM_DATA.categories`): `id, label, icon` (+ optional `comingSoon:true`).

@@ -703,8 +703,9 @@ function openBrandModal(id) {
     </div>
 
     <div class="bm-links">
+      ${b.amazonAffiliate ? `<p class="bm-disclosure">Affiliate link: we may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>` : ''}
       ${hasUrl
-        ? `<a href="${b.url}" target="_blank" rel="noopener" class="bm-link-btn bm-link-primary">Visit Website →</a>`
+        ? `<a href="${b.url}" target="_blank" rel="${b.amazonAffiliate ? 'sponsored noopener' : 'noopener'}" class="bm-link-btn bm-link-primary">Visit Website →</a>`
         : `<span class="bm-link-btn bm-link-ghost" style="cursor:default;opacity:0.5;">No website listed</span>`}
       ${igHandle
         ? `<a href="https://instagram.com/${igHandle}" target="_blank" rel="noopener" class="brand-ig-btn">@${igHandle}</a>`
