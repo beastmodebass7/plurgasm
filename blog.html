@@ -186,8 +186,9 @@ function renderAll() {
   grid.innerHTML = posts.map(p => {
     const color   = catColors[p.category] || 'var(--cyan)';
     const label   = catLabels[p.category] || p.category;
+    // timeZone:'UTC' because "YYYY-MM-DD" parses as UTC midnight (else US shows the day before).
     const dateStr = new Date(p.date).toLocaleDateString('en-US',
-      { month:'short', day:'numeric', year:'numeric' });
+      { month:'short', day:'numeric', year:'numeric', timeZone:'UTC' });
     return `
       <a class="blog-card" href="/posts/${p.id}/">
         <div class="blog-card-top">

@@ -1284,9 +1284,10 @@ function renderBlog() {
     'gear':          'Gear',
   };
 
+  // timeZone:'UTC' because "YYYY-MM-DD" parses as UTC midnight (else US shows the day before).
   function dateStr(d) {
     return new Date(d).toLocaleDateString('en-US',
-      { month:'short', day:'numeric', year:'numeric' });
+      { month:'short', day:'numeric', year:'numeric', timeZone:'UTC' });
   }
   function color(p) { return catColors[p.category] || 'var(--cyan)'; }
   function label(p) { return catLabels[p.category] || p.category; }
