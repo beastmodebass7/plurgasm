@@ -240,6 +240,76 @@ const BRANDS = [
 
 PLURGASM_DATA.blogPosts = [
   {
+    id: 'this-month-in-edm-november-2026',
+    title: 'This Month in EDM: November 2026',
+    seoTitle: 'This Month in EDM: November 2026',
+    slug: 'this-month-in-edm-november-2026',
+    author: 'PLURGASM',
+    authorHandle: '@plurgasm',
+    date: '2026-11-30',
+    category: 'festival-news',
+    coverImage: '/images/blog/this-month-in-edm-november-2026.webp',
+    excerpt: 'John Summit doubles up at the LA Coliseum, Spotify fights AI fakes, Justice scores GTA VI, Armin Only returns and more. Here\'s everything that mattered in dance music this November.',
+    published: true,
+    featured: true,
+    body: `
+<p>November was a big month for dance music. A house DJ is now selling out stadiums, the biggest video game in years shipped with an electronic score, and two of the scene's legends got major news. Here's your recap of what mattered this month.</p>
+
+<h2>John Summit adds a second night at the LA Coliseum</h2>
+<p>John Summit's December 12 show at the Los Angeles Memorial Coliseum sold out, so he added a second night on Friday, December 11. The two shows close out his CTRL ESCAPE Tour, the biggest headline run of his career.<sup class="fn"><a href="#src-1">[1]</a></sup></p>
+<p>The extra date makes Summit only the sixth artist ever to book two or more shows at the Coliseum.<sup class="fn"><a href="#src-1">[1]</a></sup> Both nights also double as a holiday toy drive with the Los Angeles Fire Department, so fans are asked to bring a new, unwrapped toy.<sup class="fn"><a href="#src-2">[2]</a></sup></p>
+<p>A few years ago he was playing clubs. Now he's playing a stadium on back-to-back nights. If you still need proof that house music has gone mainstream in the US, this is it.</p>
+
+<h2>Spotify lets every artist block fake releases under their name</h2>
+<p>Spotify opened its Artist Profile Protection feature to all artists on November 17, after testing it in beta since March.<sup class="fn"><a href="#src-3">[3]</a></sup> Artists can turn it on in Spotify for Artists and get a heads up when new music is delivered under their name. If a release isn't theirs, they can remove it from their profile, their stats and their fans' recommendations.<sup class="fn"><a href="#src-3">[3]</a></sup><sup class="fn"><a href="#src-4">[4]</a></sup></p>
+<p>There's a catch. Artists have 28 days after a release goes live to act, and the tool doesn't delete AI tracks from Spotify entirely. It just cuts them off from the real artist's page.<sup class="fn"><a href="#src-3">[3]</a></sup></p>
+<p>This matters a lot for bass and underground producers, who often find AI knockoffs or mislabeled uploads sitting on their profiles. If you follow smaller artists, you should see fewer fake tracks in your Release Radar.</p>
+
+<h2>GTA VI is out, and dance music is all over it</h2>
+<p>Grand Theft Auto VI launched on November 19 alongside <em>Grand Theft Auto VI: The Album</em>, a 34-track soundtrack made with Atlantic Records.<sup class="fn"><a href="#src-5">[5]</a></sup> Fred again.. is among the artists on it.<sup class="fn"><a href="#src-6">[6]</a></sup></p>
+<p>The bigger news for ravers is Justice. The French duo composed the game's entire original score, which drops as its own 30-track album on December 11.<sup class="fn"><a href="#src-5">[5]</a></sup><sup class="fn"><a href="#src-7">[7]</a></sup> Singles out now include "Flower in a Hurricane" with Tame Impala, SZA and King Gizzard &amp; The Lizard Wizard, plus "Pusher" with Gesaffelstein.<sup class="fn"><a href="#src-7">[7]</a></sup></p>
+<p>Justice is also throwing a Rockstar-backed club night, "Grand Theft Auto VI: A Night With Justice," at Mia Mao in Paris.<sup class="fn"><a href="#src-8">[8]</a></sup></p>
+
+<h2>Armin Only is back with a new album, AWAKE</h2>
+<p>For the first time in 10 years, Armin van Buuren is bringing back Armin Only, his solo show that runs open to close. The new world tour, <em>Armin Only: AWAKE</em>, premieres on February 26, 2027, as the opening night of A State of Trance at Rotterdam Ahoy.<sup class="fn"><a href="#src-9">[9]</a></sup></p>
+<p>He's releasing a new 36-track, two-sided album called <em>AWAKE</em> on the same day.<sup class="fn"><a href="#src-9">[9]</a></sup> More tour dates are coming, so trance fans in the US should keep an eye out.</p>
+
+<h2>Martin Garrix sets his album MARTY for March</h2>
+<p>Martin Garrix confirmed that <em>MARTY</em> will be out March 5, 2027, on STMPD RCRDS and Darkroom Records. It has 14 tracks, including his collaborations "Repeat It" with Ed Sheeran and "Fireflies" with U2.<sup class="fn"><a href="#src-10">[10]</a></sup></p>
+
+<h2>Carl Cox receives his OBE at Windsor Castle</h2>
+<p>On November 10, Prince William presented Carl Cox with his OBE at Windsor Castle. It honors nearly 50 years of service to electronic music and club culture.<sup class="fn"><a href="#src-11">[11]</a></sup> Cox was named in the King's Birthday Honours list back in June.<sup class="fn"><a href="#src-11">[11]</a></sup></p>
+<p>"Music has been my whole life," Cox said.<sup class="fn"><a href="#src-12">[12]</a></sup> For a DJ who started out doing mobile gigs as a teenager, this one is huge for the whole scene.</p>
+
+<h2>David Guetta will close Creamfields' 30th anniversary</h2>
+<p>David Guetta is bringing his MONOLITH show to Creamfields 2027, closing the festival's Sunday on the ARC Stage.<sup class="fn"><a href="#src-13">[13]</a></sup> MONOLITH started at Ushuaïa Ibiza in 2023. Earlier this year, it sold out three nights at Stade de France for more than 240,000 people.<sup class="fn"><a href="#src-13">[13]</a></sup> The same edition also has Martin Garrix b2b Alesso on Saturday.<sup class="fn"><a href="#src-13">[13]</a></sup></p>
+
+<h2>What to watch in December</h2>
+<ul>
+  <li><strong>December 11:</strong> Justice's <em>GTA VI Original Score</em> album drops, and John Summit plays his first Coliseum night</li>
+  <li><strong>December 12:</strong> John Summit's sold-out CTRL ESCAPE Tour finale in LA</li>
+</ul>
+<p>Planning your 2027 festival season? Check out our <a href="/calendar">festival calendar</a>, and shop festival fits in our <a href="/brands">rave brand directory</a>.</p>
+
+<h3>Sources</h3>
+<ol class="sources">
+<li id="src-1">EDMTunes, "John Summit Adds Second LA Coliseum Show After Sellout": <a href="https://www.edmtunes.com/2026/11/25/john-summit-second-la-coliseum-show/" target="_blank" rel="noopener">edmtunes.com</a></li>
+<li id="src-2">Digital Music News, "John Summit Quickly Sells Out LA's Coliseum and Adds Another Show": <a href="https://www.digitalmusicnews.com/2026/11/23/john-summit-la-coliseum-sellout/" target="_blank" rel="noopener">digitalmusicnews.com</a></li>
+<li id="src-3">Spotify for Artists, "Introducing Artist Profile Protection": <a href="https://artists.spotify.com/blog/introducing-artist-profile-protection" target="_blank" rel="noopener">artists.spotify.com</a></li>
+<li id="src-4">EDMTunes, "Spotify Lets All Artists Remove Their Names From AI Fakes": <a href="https://www.edmtunes.com/2026/11/20/spotify-lets-all-artists-remove-their-names-from-ai-fakes/" target="_blank" rel="noopener">edmtunes.com</a></li>
+<li id="src-5">ABC News, "Everything to know about the GTA 6 album": <a href="https://abcnews.com/culture/story/gta-6-album/?id=138117657" target="_blank" rel="noopener">abcnews.com</a></li>
+<li id="src-6">DJ Mag, "GTA VI full soundtrack announced featuring Fred again.., PinkPantheress, more": <a href="https://djmag.com/news/gta-vi-full-soundtrack-announced-featuring-fred-again-pinkpantheress-more" target="_blank" rel="noopener">djmag.com</a></li>
+<li id="src-7">Rockstar Games, "Grand Theft Auto VI Music": <a href="https://www.rockstargames.com/VI/music" target="_blank" rel="noopener">rockstargames.com</a></li>
+<li id="src-8">YourEDM, "Justice Announces Special GTA VI Event in Paris": <a href="https://www.youredm.com/2026/11/30/justice-announces-special-gta-vi-event-in-paris/" target="_blank" rel="noopener">youredm.com</a></li>
+<li id="src-9">FindYourSounds, "Armin van Buuren brings Armin Only back and announces new album AWAKE" (official press release): <a href="https://findyoursounds.com/armin-van-buuren-brings-armin-only-back-for-its-first-world-tour-in-10-years-and-announces-new-album-awake/" target="_blank" rel="noopener">findyoursounds.com</a></li>
+<li id="src-10">YourEDM, "Martin Garrix Announces New Album MARTY for March 2027": <a href="https://www.youredm.com/2026/11/27/martin-garrix-announces-new-album-marty-for-march-2027-2/" target="_blank" rel="noopener">youredm.com</a></li>
+<li id="src-11">DJ Mag, "Carl Cox awarded OBE by Prince William at Windsor Castle": <a href="https://djmag.com/news/carl-cox-awarded-obe-prince-william-windsor-castle" target="_blank" rel="noopener">djmag.com</a></li>
+<li id="src-12">EDM Identity, "Carl Cox Receives OBE at Windsor Castle": <a href="https://edmidentity.com/2026/11/13/carl-cox-obe-prince-william/" target="_blank" rel="noopener">edmidentity.com</a></li>
+<li id="src-13">EDMTunes, "David Guetta Will Headline Creamfields 2027 With MONOLITH Show": <a href="https://www.edmtunes.com/2026/11/27/david-guetta-will-headline-creamfields-2027-with-monolith-show/" target="_blank" rel="noopener">edmtunes.com</a></li>
+</ol>
+`
+  },
+  {
     id: 'hottest-djs-2026-top-5-men-women',
     title: 'The Hottest DJs of 2026: Our Top 5 Men and Top 5 Women',
     seoTitle: 'Hottest DJs 2026: Top 5 Men & Top 5 Women Right Now',
