@@ -75,6 +75,13 @@ function setDistance(miles, btn) {
   refreshFestView();
 }
 
+/* "YYYY-MM-DD" -> LOCAL midnight. new Date(iso) means UTC midnight, which is
+   the previous day in US time zones. */
+function parseLocalDate(iso) {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
 /* ════════════════════════════════════════════════
    GOOGLE CALENDAR HELPER
 ════════════════════════════════════════════════ */
@@ -113,7 +120,7 @@ function getFilteredFests() {
     const typeOk   = _festType   === 'all' || f.type === _festType;
     const genreOk  = _festGenre  === ''    || f.genres.includes(_festGenre);
     const regionOk = _festRegion === ''    || f.region === _festRegion;
-    const monthOk  = _festMonth  === ''    || (f.sortDate && new Date(f.sortDate).getMonth() + 1 === _festMonth);
+    const monthOk  = _festMonth  === ''    || (f.sortDate && parseLocalDate(f.sortDate).getMonth() + 1 === _festMonth);
 
     let nearOk = true;
     if (_nearMeActive && _userLat && f.lat && f.lng) {
@@ -140,8 +147,7 @@ function getDaysBadge(sortDate) {
   if (!sortDate) return '';
   const today = new Date();
   today.setHours(0,0,0,0);
-  const fest  = new Date(sortDate);
-  fest.setHours(0,0,0,0);
+  const fest  = parseLocalDate(sortDate);
   const diff  = Math.round((fest - today) / 86400000);
 
   if (diff < 0)   return `<span class="fest-days-badge days-past">Past</span>`;
@@ -191,8 +197,8 @@ function renderFestivals() {
     const today = new Date();
     today.setHours(0,0,0,0);
     const fullList = getFilteredFests().slice().sort((a, b) => {
-      const aDate = new Date(a.sortDate || '2099-01-01');
-      const bDate = new Date(b.sortDate || '2099-01-01');
+      const aDate = parseLocalDate(a.sortDate || '2099-01-01');
+      const bDate = parseLocalDate(b.sortDate || '2099-01-01');
       const aPast = aDate < today;
       const bPast = bDate < today;
       if (aPast && !bPast) return 1;
@@ -1184,7 +1190,7 @@ function getNextFestival() {
   const upcoming = (window.PLURGASM_DATA?.festivals || [])
     .filter(f => {
       if (!f.sortDate) return false;
-      const festDate = new Date(f.endDate || f.sortDate);
+      const festDate = parseLocalDate(f.endDate || f.sortDate);
       festDate.setHours(23, 59, 59, 999);
       return festDate >= today;
     })
@@ -1212,8 +1218,7 @@ function initCountdown() {
 
   if (!timerEl) return;
 
-  const target = new Date(fest.sortDate);
-  target.setHours(0, 0, 0, 0);
+  const target = parseLocalDate(fest.sortDate);
 
   function tick() {
     const now  = new Date();
