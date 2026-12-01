@@ -48,6 +48,7 @@ function addUrl(loc, changefreq, priority) {
 // --- Static pages (admin.html intentionally excluded) ---------------------
 addUrl('/',                'daily',   '1.0');
 addUrl('/blog',            'daily',   '0.8');
+addUrl('/brands',          'weekly',  '0.8'); // All-brands directory
 addUrl('/calendar',        'weekly',  '0.8');
 addUrl('/history',         'weekly',  '0.7'); // History of Rave timeline
 addUrl('/partners',        'monthly', '0.6');

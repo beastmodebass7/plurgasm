@@ -412,6 +412,7 @@
 
     <p class="shop-step">Pick a category</p>
     <div class="cat-grid" id="cat-grid"></div>
+    <p class="shop-see-all"><a href="/brands">See all brands →</a></p>
 
     <div class="item-filter-wrap">
       <div class="item-filter-header">
@@ -428,22 +429,8 @@
 
     <div class="brand-filter-status" id="brand-filter-status" aria-live="polite"></div>
     <div class="brand-grid" id="brand-grid"></div>
-    <div style="text-align:center;margin-top:32px;" id="brands-expand">
-      <button onclick="expandBrands()" style="
-        font-family:'DM Mono',monospace;
-        font-size:11px;
-        letter-spacing:3px;
-        text-transform:uppercase;
-        padding:13px 32px;
-        background:transparent;
-        border:1px solid rgba(0,229,255,0.4);
-        color:var(--cyan);
-        cursor:pointer;
-        transition:all 0.2s;
-      " onmouseover="this.style.background='rgba(0,229,255,0.08)'"
-         onmouseout="this.style.background='transparent'">
-        Browse All Brands ↓
-      </button>
+    <div class="shop-browse-all">
+      <a href="/brands" class="shop-browse-btn" id="brands-all-link">Browse All Brands →</a>
     </div>
   </section>
 </div>
@@ -493,7 +480,7 @@
   <div class="footer-inner">
     <span class="footer-logo">PLURGASM</span>
     <ul class="footer-links">
-      <li><a href="#brands">Brands</a></li>
+      <li><a href="/brands">Brands</a></li>
       <li><a href="#festivals">Festivals</a></li>
       <li><a href="/calendar">Calendar</a></li>
       <li><a href="#categories">Shop Rave Brands</a></li>

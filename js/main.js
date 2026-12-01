@@ -553,7 +553,7 @@ function filterByItem(tag, btn) {
    RENDER BRANDS
 ════════════════════════════════════════════════ */
 let searchQuery = '';
-let _brandLimit = 6;
+const BRAND_LIMIT = 6; // homepage preview; the full list lives on /brands
 
 function renderBrands(cat) {
   const grid = document.getElementById('brand-grid');
@@ -576,9 +576,8 @@ function renderBrands(cat) {
     if (so !== 0) return so;
     return a.name.localeCompare(b.name);
   });
-  const expandEl = document.getElementById('brands-expand');
-  if (expandEl) expandEl.style.display = list.length > _brandLimit ? '' : 'none';
-  const visible = list.slice(0, _brandLimit);
+  updateBrandsAllLink(cat);
+  const visible = list.slice(0, BRAND_LIMIT);
   grid.innerHTML = visible.map(b => {
     const catLabel = (CATEGORIES.find(c => c.id === b.cat) || {}).label || b.cat;
     const badgeHTML = b.logo
@@ -631,13 +630,17 @@ function applyMobileBrandLimit() {
     cards.forEach(c => c.style.display = '');
     btn.remove();
   };
-  grid.parentElement.appendChild(btn);
+  grid.insertAdjacentElement('afterend', btn); // above the Browse All Brands link
 }
 
-function expandBrands() {
-  _brandLimit = 999;
-  renderBrands(window._currentCat || 'all');
-  document.getElementById('brands-expand').style.display = 'none';
+// "Browse All Brands" opens /brands with the same category / item filter applied.
+function updateBrandsAllLink(cat) {
+  const link = document.getElementById('brands-all-link');
+  if (!link) return;
+  const parts = [];
+  if (cat && cat !== 'all') parts.push('cat=' + encodeURIComponent(cat));
+  if (searchQuery) parts.push('q=' + encodeURIComponent(searchQuery));
+  link.href = '/brands' + (parts.length ? '?' + parts.join('&') : '');
 }
 
 /* ════════════════════════════════════════════════
@@ -779,7 +782,6 @@ function updateCategoryUI(cat) {
 }
 
 function filterBrands(cat, btn) {
-  _brandLimit = 6;
   updateCategoryUI(cat);
   // clear item pill state when category filter changes
   _activeItemTag = '';

@@ -5292,6 +5292,19 @@ a.fci-name:hover, a.cal-name:hover { color: var(--cyan); }
   box-shadow: 0 0 0 1px var(--cyan), 0 0 24px rgba(0,229,255,0.15);
 }
 .cat-card.active .cat-name { color: var(--cyan); }
+.shop-see-all {
+  margin-top: 16px; text-align: right;
+  font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+}
+.shop-see-all a { color: var(--cyan); }
+.shop-see-all a:hover { text-decoration: underline; }
+.shop-browse-all { text-align: center; margin-top: 32px; }
+.shop-browse-btn {
+  display: inline-block; padding: 13px 32px;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  border: 1px solid rgba(0,229,255,0.4); color: var(--cyan); transition: background 0.2s;
+}
+.shop-browse-btn:hover { background: rgba(0,229,255,0.08); }
 #categories .item-filter-wrap { margin-top: 28px; }
 .brand-filter-status {
   display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;

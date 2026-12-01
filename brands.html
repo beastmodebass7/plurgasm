@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QSZ7HPXPJ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QSZ7HPXPJ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rave Brands Directory | PLURGASM</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#06060c">
+<meta name="description" content="Browse every rave brand on PLURGASM: festival outfits, rave shoes, light-up sneakers, kandi, accessories and merch. Filter by category and price.">
+<meta name="keywords" content="rave brands, rave brand directory, rave clothing, rave shoes, light-up shoes, kandi, rave accessories, PLURGASM">
+<meta name="author" content="PLURGASM">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plurgasm.com/brands">
+<meta property="og:title" content="Rave Brands Directory | PLURGASM">
+<meta property="og:description" content="Browse every rave brand on PLURGASM: festival outfits, rave shoes, light-up sneakers, kandi, accessories and merch.">
+<meta property="og:image" content="https://plurgasm.com/images/og-default.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rave Brands Directory | PLURGASM">
+<meta name="twitter:description" content="Browse every rave brand on PLURGASM: festival outfits, rave shoes, light-up sneakers, kandi, accessories and merch.">
+<meta name="twitter:image" content="https://plurgasm.com/images/og-default.webp">
+<!-- Filtered views (?cat= ?price= ?q=) all canonicalise to the unfiltered page; JS keeps this in sync. -->
+<link rel="canonical" id="canonical-link" href="https://plurgasm.com/brands">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/brand-directory.css">
+<script src="js/nav.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="/js/auth.js" defer></script>
+<style>
+/* Page-only tweaks; everything else comes from css/brand-directory.css */
+.brands-hero { padding-bottom: 40px; }
+.brands-hero .cat-desc-text { margin-bottom: 0; }
+.brands-cats {
+  max-width: 1380px; margin: 0 auto;
+  padding: 0 48px 48px;
+  position: relative; z-index: 1;
+}
+.brands-cats .cat-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.brands-controls .cat-controls-inner { justify-content: space-between; }
+.cat-rail .cat-search { width: 100%; max-width: 100%; margin: 14px 0; flex: none; }
+.cat-rail-search { border-bottom: 1px solid var(--border); }
+@media (max-width: 768px) {
+  .brands-cats { padding: 0 20px 36px; }
+  .brands-controls .cat-controls-inner { flex-direction: column-reverse; }
+}
+</style>
+</head>
+<body>
+
+<!-- FIXED BG GLOW -->
+<div class="cat-bg">
+  <div class="cat-bg-glow" style="width:600px;height:600px;background:rgba(0,229,255,0.09);top:-200px;left:-100px;"></div>
+  <div class="cat-bg-glow" style="width:500px;height:500px;background:rgba(182,77,255,0.06);top:80px;right:-150px;"></div>
+</div>
+
+<!-- BRAND DETAIL MODAL -->
+<div class="brand-modal-overlay" id="brand-modal">
+  <div class="brand-modal" id="brand-modal-inner">
+    <button class="bm-close" onclick="closeBrandModal()">✕</button>
+    <div id="brand-modal-content"></div>
+  </div>
+</div>
+
+<div id="site-nav"></div>
+
+<div class="cat-hero brands-hero">
+  <h1 class="cat-title cat-title-cyan">Rave Brands</h1>
+  <p class="cat-desc-text">Every rave brand we've found, from festival outfits to light-up shoes, kandi and gear.</p>
+</div>
+
+<!-- CATEGORY CARDS (rendered by JS; empty categories are left out) -->
+<div class="brands-cats">
+  <p class="other-cats-label">Browse by category</p>
+  <div class="cat-grid" id="brands-cat-grid"></div>
+</div>
+
+<!-- ALL BRANDS -->
+<div class="cat-controls brands-controls">
+  <div class="cat-controls-inner">
+    <span class="cat-result-count" id="brands-result-count" role="status" aria-live="polite"></span>
+    <button type="button" class="cat-filter-toggle" id="brands-filter-toggle"
+      aria-expanded="false" aria-controls="brands-rail">
+      <span>Filters</span><span id="brands-ft-count"></span><span class="cat-ft-caret">▾</span>
+    </button>
+  </div>
+</div>
+
+<div class="cat-content">
+  <div class="cat-layout">
+    <aside class="cat-rail" id="brands-rail" aria-label="Filter rave brands">
+      <div class="cat-rail-head">
+        <span class="cat-rail-title">Filter</span>
+        <button type="button" class="cat-rail-clear" id="brands-clear" hidden>Clear all</button>
+      </div>
+      <div class="cat-rail-search">
+        <input type="search" class="cat-search" id="brands-search"
+          placeholder="Search brands…" aria-label="Search brands" autocomplete="off">
+      </div>
+      <div id="brands-filter-groups"></div>
+    </aside>
+    <div class="cat-results">
+      <div class="cat-brand-grid" id="brands-grid"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">PLURGASM</span>
+    <ul class="footer-links">
+      <li><a href="/#festivals">Festivals</a></li>
+      <li><a href="/calendar">Calendar</a></li>
+      <li><a href="/#categories">Categories</a></li>
+      <li><a href="/brands">Brands</a></li>
+      <li><a href="/#social">Social</a></li>
+      <li><a href="/partners">Partner With Us</a></li>
+      <li><a href="/submit-article">Write for Us</a></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+      <a href="https://instagram.com/beastmodebass" target="_blank" rel="noopener noreferrer"
+        style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);transition:color 0.2s;"
+        onmouseover="this.style.color='var(--cyan)'"
+        onmouseout="this.style.color='var(--muted)'">@beastmodebass ↗</a>
+      <a href="https://x.com/PlurgasmHQ" target="_blank" rel="noopener noreferrer"
+        style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);transition:color 0.2s;"
+        onmouseover="this.style.color='var(--cyan)'"
+        onmouseout="this.style.color='var(--muted)'">@PlurgasmHQ ↗</a>
+      <span class="footer-copy">© 2026 plurgasm.com · Peace Love Unity Respect</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span>
+      <a href="/admin" style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--faint);opacity:0.5;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'">admin</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js" defer></script>
+<script src="js/brand-ui.js" defer></script>
+<script>
+/* data.js and brand-ui.js are deferred, so run once the DOM (and they) are ready. */
+document.addEventListener('DOMContentLoaded', function () {
+  const { brands, categories, renderBrandCard, parsePriceLevels } = window.PlurBrandUI;
+
+  /* Canonical + og:url: always the unfiltered, extensionless URL (matches sitemap.xml) */
+  const CANONICAL = 'https://plurgasm.com/brands';
+  try {
+    document.getElementById('canonical-link').setAttribute('href', CANONICAL);
+    document.querySelector('meta[property="og:url"]').setAttribute('content', CANONICAL);
+  } catch (e) { console.error('canonical/og:url error:', e); }
+
+  const grid      = document.getElementById('brands-grid');
+  const countEl   = document.getElementById('brands-result-count');
+  const searchEl  = document.getElementById('brands-search');
+  const groupsEl  = document.getElementById('brands-filter-groups');
+  const clearBtn  = document.getElementById('brands-clear');
+  const toggleBtn = document.getElementById('brands-filter-toggle');
+  const rail      = document.getElementById('brands-rail');
+
+  /* Featured/partner brands first, then sortOrder, then A to Z */
+  const allBrands = brands.slice().sort((a, b) =>
+    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
+    (a.sortOrder || 0) - (b.sortOrder || 0) ||
+    a.name.localeCompare(b.name));
+
+  /* Only categories with at least one brand. brandInCategory also lists a
+     child category's brands under its parent (Light-Up Shoes under Shoes). */
+  const populated = categories
+    .map(c => ({ cat: c, count: allBrands.filter(b => brandInCategory(b, c.id)).length }))
+    .filter(x => x.count > 0);
+
+  const priceCounts = {};
+  allBrands.forEach(b => parsePriceLevels(b.price).forEach(l => { priceCounts[l] = (priceCounts[l] || 0) + 1; }));
+  const priceTiers = Object.keys(priceCounts).sort().map(l => ({ value: '$'.repeat(Number(l)), level: l, count: priceCounts[l] }));
+
+  /* ── STATE ── checks are OR within a group, AND across groups */
+  const state = { cat: new Set(), price: new Set(), q: '' };
+
+  function readUrl() {
+    const params = new URLSearchParams(location.search);
+    const list = key => params.getAll(key).join(',').split(',').map(v => v.trim()).filter(Boolean);
+    state.cat   = new Set(list('cat').filter(v => populated.some(x => x.cat.id === v)));
+    state.price = new Set(list('price').filter(v => priceTiers.some(t => t.value === v)));
+    state.q     = (params.get('q') || '').trim();
+  }
+
+  /* Written by hand so shared links stay readable (?price=$ rather than %24).
+     Unrelated params (utm_* etc.) are kept. */
+  function writeUrl() {
+    const other = new URLSearchParams(location.search);
+    ['cat', 'price', 'q'].forEach(k => other.delete(k));
+    const parts = [];
+    if (state.cat.size)   parts.push('cat=' + [...state.cat].map(encodeURIComponent).join(','));
+    if (state.price.size) parts.push('price=' + [...state.price].join(','));
+    if (state.q)          parts.push('q=' + encodeURIComponent(state.q));
+    if (other.toString()) parts.push(other.toString());
+    try {
+      history.replaceState(history.state, '', location.pathname + (parts.length ? '?' + parts.join('&') : '') + location.hash);
+    } catch (e) { console.error('replaceState failed:', e); }
+  }
+
+  function renderCategoryCards() {
+    document.getElementById('brands-cat-grid').innerHTML = populated.map(({ cat, count }) => {
+      const isImg = /\.(png|jpe?g|gif|webp|svg)$/i.test(cat.icon);
+      const iconHtml = isImg
+        ? `<img class="cat-icon-img" src="${cat.icon}" alt="" width="64" height="64">`
+        : `<span class="cat-icon">${cat.icon}</span>`;
+      return `
+        <a class="cat-card" href="/category?cat=${cat.id}">
+          ${iconHtml}
+          <span class="cat-name">${cat.label.toUpperCase()}</span>
+          <span class="cat-count">${count} Brand${count === 1 ? '' : 's'}</span>
+        </a>`;
+    }).join('');
+  }
+
+  function renderFilterGroups() {
+    const group = (key, label, options) => `
+      <details class="fgroup" open>
+        <summary class="fgroup-head">${label}<span class="fgroup-caret">▾</span></summary>
+        <div class="fgroup-opts">
+          ${options.map(o => `
+            <label class="fopt">
+              <input type="checkbox" data-group="${key}" value="${o.value}"${state[key].has(o.value) ? ' checked' : ''}>
+              <span class="fopt-label">${o.label}</span>
+              <span class="fopt-count">${o.count}</span>
+            </label>`).join('')}
+        </div>
+      </details>`;
+
+    groupsEl.innerHTML =
+      group('cat', 'Category', populated.map(x => ({ value: x.cat.id, label: x.cat.label, count: x.count }))) +
+      group('price', 'Price', priceTiers.map(t => ({ value: t.value, label: t.value, count: t.count })));
+  }
+
+  function matches(b) {
+    if (state.cat.size && ![...state.cat].some(id => brandInCategory(b, id))) return false;
+    if (state.price.size && !parsePriceLevels(b.price).some(l => state.price.has('$'.repeat(Number(l))))) return false;
+    if (!state.q) return true;
+    const catLabel = (categories.find(c => c.id === b.cat) || {}).label;
+    return [b.name, b.cat, catLabel, b.style, b.loc, b.desc, b.ig, ...(b.tags || [])]
+      .join(' ').toLowerCase().includes(state.q.toLowerCase());
+  }
+
+  function render() {
+    const list = allBrands.filter(matches);
+    grid.innerHTML = list.length ? list.map(renderBrandCard).join('') : `
+      <div class="empty-cat">
+        <span class="empty-cat-icon">🔍</span>
+        No brands match these filters. Try clearing one.<br>
+        <button type="button" class="fclear-inline" data-clear>Clear all filters</button>
+      </div>`;
+    countEl.textContent = 'Showing ' + list.length + ' brand' + (list.length === 1 ? '' : 's');
+
+    const active = state.cat.size + state.price.size + (state.q ? 1 : 0);
+    clearBtn.hidden = active === 0;
+    document.getElementById('brands-ft-count').textContent = active ? '· ' + active : '';
+  }
+
+  function update() {
+    writeUrl();
+    render();
+  }
+
+  function clearAll() {
+    state.cat.clear();
+    state.price.clear();
+    state.q = '';
+    searchEl.value = '';
+    groupsEl.querySelectorAll('input:checked').forEach(cb => { cb.checked = false; });
+    update();
+  }
+
+  groupsEl.addEventListener('change', e => {
+    const set = state[e.target.getAttribute('data-group')];
+    if (!set) return;
+    if (e.target.checked) set.add(e.target.value); else set.delete(e.target.value);
+    update();
+  });
+  searchEl.addEventListener('input', () => { state.q = searchEl.value.trim(); update(); });
+  clearBtn.addEventListener('click', clearAll);
+  grid.addEventListener('click', e => { if (e.target.closest('[data-clear]')) clearAll(); });
+
+  toggleBtn.addEventListener('click', () => {
+    const opening = !rail.classList.contains('open');
+    rail.classList.toggle('open', opening);
+    toggleBtn.classList.toggle('open', opening);
+    toggleBtn.setAttribute('aria-expanded', String(opening));
+  });
+
+  readUrl();
+  searchEl.value = state.q;
+  renderCategoryCards();
+  renderFilterGroups();
+  render();
+});
+</script>
+
+<div id="site-bottom-nav"></div>
+</body>
+</html>

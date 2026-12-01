@@ -4,7 +4,7 @@
   'use strict';
 
   var NAV_LINKS = [
-    { label: 'Shop Brands',      href: '/#brands' },
+    { label: 'Brands',           href: '/brands' },
     { label: 'Festivals',        href: '/#festivals' },
     { label: 'Calendar',         href: '/calendar' },
     { label: 'Creators',         href: '/social' },
@@ -14,7 +14,7 @@
   ];
 
   var MOBILE_LINKS = [
-    { label: 'Shop Rave Brands',  href: '/#brands' },
+    { label: 'Brands',            href: '/brands' },
     { label: 'Festivals',         href: '/#festivals' },
     { label: 'Festival Calendar', href: '/calendar' },
     { label: 'Creators',          href: '/social' },
@@ -26,7 +26,7 @@
   ];
 
   var BOTTOM_ITEMS = [
-    { label: 'Brands',   href: '/#brands',    icon: 'icon-nav-brands.webp' },
+    { label: 'Brands',   href: '/brands',     icon: 'icon-nav-brands.webp' },
     { label: 'Festivals',href: '/#festivals', icon: 'icon-nav-festivals.webp' },
     { label: 'Search',   href: null,          icon: 'icon-nav-search.webp',   isSearch: true },
     // icon-creator.webp has a real transparent bg — override the

@@ -20,7 +20,18 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
 - `blog.html` (`/blog`) all posts · `blog-post.html` = the post **template** + fallback renderer for old `/blog-post?id=…` links
 - `posts/<id>/index.html` (`/posts/<id>/`) — **generated** static page per published post (see Blog URLs below). Never hand-edit.
 - `es/posts/<id>/index.html` (`/es/posts/<id>/`) — **generated** Spanish version of a post that has an `es` field (see Spanish posts below). Never hand-edit.
-- `category.html` (`/category?cat=…`) — single brand-category page
+- `category.html` (`/category?cat=…`): single brand-category page, with a "Brands > <category>" breadcrumb back to `/brands`
+- `brands.html` (`/brands`): all-brands rollup: H1 "Rave Brands", a card per category that has at least one brand
+  (links to `/category?cat=…`), then every brand with a filter rail (collapses to a "Filters" button on mobile).
+  Everything comes from `BRANDS`/`CATEGORIES`. Sort: `featured` first, then `sortOrder`, then name.
+  **URL params** (shareable, kept in sync with `history.replaceState`; other params are left alone):
+  - `cat`: category id(s), comma-separated, OR (`?cat=shoes`, `?cat=shoes,kandi`). A parent includes its child's brands.
+  - `price`: tier(s) `$`, `$$`, `$$$`, `$$$$`, comma-separated, OR (`?price=$`). A range like `$–$$` matches both; `Varies` matches none.
+  - `q`: text search over name, category, style, location, description, IG and tags (`?q=led`).
+  - Params combine with AND. Unknown or empty-category values are ignored. Canonical is always `/brands`.
+- `css/brand-directory.css` + `js/brand-ui.js`: **shared by `category.html` and `brands.html`** (layout, filter rail,
+  brand card `renderBrandCard`, price parsing, brand modal, admin-brand merge). Change them there, not per page.
+  The homepage has its own card/modal in `main.js`.
 - `social.html` (`/social`) creators directory · `profile.html` (`/profile`) signed-in user's saved "rave calendar"
 - `admin.html` (`/admin`) — localStorage-based content editor (no real backend; writes to `pg_admin_*` keys)
 - `brand-partners.html` (`/brand-partners`) — Brand partners + discount codes. Rendered from BRAND_PARTNERS in data.js. Only list brands with a real active deal or referral link.
@@ -31,7 +42,8 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
   - `data.js` — **all site data** (festivals, brands, categories, socials, blog, item filters, etc.)
   - `main.js` — homepage rendering + interactions (the big one)
   - `nav.js` — header + bottom nav, single source of truth (see below)
-  - `search.js` — homepage hero search
+  - `search.js` — homepage hero search (indexes data entries, not pages)
+  - `brand-ui.js`: brand card + modal for the category and brands pages (load after `data.js`)
   - `auth.js` — Supabase Google login; exposes `window.sb`
   - `saves.js` — save/unsave festivals (`window.PlurSaves`)
   - `views.js` — blog post view counts (live Supabase, merged with the backup below)
@@ -62,7 +74,9 @@ Hero → Countdown strip → then sections:
    (both old anchors land here). Order: Brand of the Month (`#botw`) → category icon tiles (`#cat-grid`) →
    "What are you looking for?" item filters → `#brand-filter-status` → `#brand-grid`. The **tiles are the
    category filter**: clicking one calls `pickCategory(cat)` → `filterBrands(cat)` (click again = all); the tile
-   `href="/category?cat=…"` stays for crawlers and new-tab clicks. There are no text category buttons anymore
+   `href="/category?cat=…"` stays for crawlers and new-tab clicks. A "See all brands" link sits under the tiles, and
+   "Browse All Brands" (`#brands-all-link`) under the grid goes to `/brands`, carrying the active category/item filter
+   as `?cat=`/`?q=`. The homepage grid is a 6-card preview. There are no text category buttons anymore
    (`#brand-filters` was removed). Brand of the Month: visible label only; internal ids/classes/functions still
    use `botw` on purpose. Don't rename them.
 3. **SOCIAL SPOTLIGHT** `#social`: featured creators (one column) + **Influencer of the Week** (`#featured-influencer`) beside them
@@ -92,13 +106,16 @@ Renders are wired by ID — a typo'd/missing container makes that render silentl
 | `botw`, `botw-name`, `botw-cat`, `botw-desc`, `botw-ig`, `botw-url` | `renderBotw()` |
 | `featured-influencer` | `renderFeaturedInfluencer()` |
 | `item-filters`, `item-clear-btn` | `renderItemFilters()` |
-| `brand-grid`, `brand-filter-status`, `brands-expand` | `renderBrands()` / `filterBrands()` / `updateCategoryUI()` |
+| `brand-grid`, `brand-filter-status` | `renderBrands()` / `filterBrands()` / `updateCategoryUI()` |
+| `brands-all-link` | `updateBrandsAllLink()` |
 | `btn-grid`, `btn-cal` | view toggle |
 
 Other pages: `calendar.html` → `cal-output`, `fest-map`, `cal-vibe-select`, `cal-region-select`,
 `cal-month-select`, `cal-organizer-select`,
 `cal-near-me-btn/-controls/-status`, `artist-input/-results/-clear`, `fest-search-input/-results/-wrap/-cycle-text`.
 `category.html` → `cat-page`, `cat-search`, `cat-result-count`, `cat-brand-grid` (+ shared brand-modal IDs).
+`brands.html` → `brands-cat-grid`, `brands-grid`, `brands-result-count`, `brands-search`, `brands-filter-groups`,
+`brands-rail`, `brands-filter-toggle`, `brands-ft-count`, `brands-clear` (+ shared brand-modal IDs).
 `blog-post.html` → `post-main`, `post-body`, `more-section`, `more-posts-grid`.
 `profile.html` → `profile-root`, `pf-signin-btn`, `pf-content`, `pf-cal-root`, `pf-cal-title`, `pf-cal-grid`, `pf-cal-daypanel`.
 Nav (built by nav.js): `mobile-menu`, `hamburger`, `bottom-nav`, `auth-slot`.
@@ -116,7 +133,7 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
 - **Brands** (`PLURGASM_DATA.brands`): `id, name, badge, cat, badgeCls, priceCls, price, ship, loc,
   style, tags[], desc, ig, url, featured, sortOrder`. Optional: `logo` (img URL; falls back to `badge`
   on error), `note`, `warning`, `amazonAffiliate` (set `true` when `url` is an Amazon Associates link: both
-  brand modals, in main.js and category.html, then show the disclosure and mark the link `rel="sponsored"`).
+  brand modals, in main.js and brand-ui.js, then show the disclosure and mark the link `rel="sponsored"`).
   ⚠️ **`id` is required** — brand cards call `openBrandModal('${b.id}')`
   and the modal does `BRANDS.find(x => x.id === id)`; a brand with no `id` won't open. (Some legacy
   entries still omit it.)
@@ -199,7 +216,7 @@ Renderers: `renderFestivals`, `renderCalendar`, `renderFestFilterPills`, `render
 Festival logic: `getFilteredFests`, `getDaysBadge`, `festDetailHref`, `festPlaceholderClass`,
 `googleCalUrl`, `haversineDistance`, `getNextFestival`.
 Filters/handlers: `filterFests`, `filterGenre`, `filterRegion`, `filterMonth`, `filterBrands`, `pickCategory`, `updateCategoryUI`,
-`filterByItem`, `setView`, `refreshFestView`, `expandFests`, `expandBrands`, `toggleNearMe`,
+`filterByItem`, `setView`, `refreshFestView`, `expandFests`, `updateBrandsAllLink`, `toggleNearMe`,
 `setDistance`, `toggleItemGroup`, `priceChipClass`.
 Brand modal: `openBrandModal`, `closeBrandModal`, `shareBrand`.
 Creator voting (Supabase): `loadCreatorVotes`, `onCreatorVote`, `creatorVoteId` + upvote animations.
@@ -243,6 +260,7 @@ nav.js fills them on `DOMContentLoaded`. **Never edit nav markup in individual H
   Valley`, `Barry Can't Swim`). In single-quoted JS strings escape it (`d\'Huez`) or switch that
   string to double quotes. An unescaped apostrophe breaks the whole `data.js` parse → **every** render
   dies (blank homepage).
+- **No em dashes in copy** on the brands pages; brand text fields in `BRANDS` are em-dash free, keep them that way.
 - **Template-literal escaping.** Card/modal HTML is built with backtick templates. Don't put a raw
   backtick or unescaped `${` in user-facing strings, and remember onclick attributes embed values via
   `'${...}'` — an apostrophe in that value will break the attribute.
