@@ -87,6 +87,7 @@ function parseLocalDate(iso) {
 ════════════════════════════════════════════════ */
 function googleCalUrl(f) {
   try {
+    if (window.PLURGASM_DATA.isDateTBA?.(f)) return null;
     const start = f.sortDate.replace(/-/g, '');
     const end = new Date(f.endDate + 'T00:00:00Z');
     end.setUTCDate(end.getUTCDate() + 1);
@@ -224,7 +225,7 @@ function renderFestivals() {
     <div class="fest-card ${f.featured ? 'fest-featured' : ''}" data-id="${f.id}" onclick="window.open('${dest}','${target}')">
       <div class="fest-card-img ${hasImg ? 'has-photo' : festPlaceholderClass(f, i)}">
         ${cover}
-        ${getDaysBadge(f.sortDate)}
+        ${window.PLURGASM_DATA.isDateTBA?.(f) ? '<span class="fest-days-badge days-far">Dates TBA</span>' : getDaysBadge(f.sortDate)}
         <span class="fest-tag ${typeClass[f.type] || 't-reg'}">${TYPE_LABELS[f.type] || f.typeLabel}</span>
         ${f._distanceMiles != null ? `<span class="fest-distance-badge">${PIN_ICON_HTML} ${f._distanceMiles} mi away</span>` : ''}
         <div class="fest-card-info">
@@ -309,11 +310,12 @@ function renderCalendar() {
           const dayNum = f.sortDate ? parseInt(f.sortDate.split('-')[2]) : '?';
           const endNum = f.endDate  ? parseInt(f.endDate.split('-')[2])  : '';
           // Multi-day → "17 – 26" as one unit; single-day → just "17" (no dash).
-          const dayRange = (endNum && endNum !== dayNum) ? `${dayNum} – ${endNum}` : `${dayNum}`;
+          const tba = window.PLURGASM_DATA.isDateTBA?.(f);
+          const dayRange = tba ? 'TBA' : (endNum && endNum !== dayNum) ? `${dayNum} – ${endNum}` : `${dayNum}`;
           return `
             <div class="cal-row" onclick="window.open('${festDetailHref(f)}','${f.detailPage ? '_self' : '_blank'}')">
               <div class="cal-date-col">
-                <span class="cal-date-month">${monthName.slice(0,3).toUpperCase()}</span>
+                <span class="cal-date-month">${tba ? year : monthName.slice(0,3).toUpperCase()}</span>
                 <span class="cal-date-day">${dayRange}</span>
               </div>
               <div class="cal-info-col">
@@ -1189,7 +1191,7 @@ function getNextFestival() {
 
   const upcoming = (window.PLURGASM_DATA?.festivals || [])
     .filter(f => {
-      if (!f.sortDate) return false;
+      if (!f.sortDate || window.PLURGASM_DATA.isDateTBA?.(f)) return false;
       const festDate = parseLocalDate(f.endDate || f.sortDate);
       festDate.setHours(23, 59, 59, 999);
       return festDate >= today;

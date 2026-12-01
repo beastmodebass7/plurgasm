@@ -51,8 +51,9 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
   - `generate-sitemap.js` (repo root) — regenerates `sitemap.xml`, the crawl-link blocks, **and the `/posts/` pages**
   - `build-posts.js` (repo root) — called by generate-sitemap.js; builds `/posts/<id>/index.html` from `blog-post.html`
   - `build-schedule.js` (repo root) — called by generate-sitemap.js; builds the 2027 schedule on `calendar.html` from festival data.
-    Status comes from `dates`: "(est)" → Expected, "TBD" → Dates TBA, otherwise Confirmed. Only Confirmed festivals get
-    Event schema (never mark estimated dates as scheduled events). "Last updated" = last commit that touched js/data.js.
+    Status comes from `dates`: "TBA"/"TBD" → Dates TBA, "(est)" → Expected, otherwise Confirmed. Only Confirmed festivals get
+    Event schema (never mark unannounced dates as scheduled events). Don't invent or estimate dates: write
+    `2027 dates TBA`. "Last updated" = last commit that touched js/data.js.
     Link to it with keyword anchor text: `/calendar#rave-schedule-2027` ("2027 rave schedule").
   - `update-view-snapshot.js` (repo root) — copies `post_views` into `js/view-snapshot.js`
   - `ping-indexnow.js` (repo root) — tells IndexNow (Bing, Yandex, …) which public pages changed. Run by the
@@ -129,7 +130,8 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   organizer` (promoter string, e.g. `'Insomniac'` — or `null` when unknown; null never matches a
   specific organizer selection in the calendar filter, only "All organizers").
   Optional: `lat, lng` (needed for map + Near Me), `cardTheme{bg,border,glow,accent,label}`, `image`, `warning`.
-  `sortDate`/`endDate` are **`YYYY-MM-DD` strings**.
+  `sortDate`/`endDate` are **`YYYY-MM-DD` strings**. When `dates` says TBA they are only sort placeholders
+  (last edition + 1 year); check `PLURGASM_DATA.isDateTBA(f)` before showing days, countdowns or calendar links.
 - **Brands** (`PLURGASM_DATA.brands`): `id, name, badge, cat, badgeCls, priceCls, price, ship, loc,
   style, tags[], desc, ig, url, featured, sortOrder`. Optional: `logo` (img URL; falls back to `badge`
   on error), `note`, `warning`, `amazonAffiliate` (set `true` when `url` is an Amazon Associates link: both

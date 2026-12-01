@@ -13,6 +13,7 @@
 
   function defaultCalUrl(f) {
     try {
+      if (window.PLURGASM_DATA.isDateTBA?.(f)) return null;
       var start = f.sortDate.replace(/-/g, '');
       var end = new Date(f.endDate + 'T00:00:00Z');
       end.setUTCDate(end.getUTCDate() + 1);

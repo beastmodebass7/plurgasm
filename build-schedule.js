@@ -32,7 +32,7 @@ function esc(s) {
 // Festival names stay as stored (ALL CAPS is the site convention).
 const nice = name => String(name);
 function status(f) {
-  if (/TBD/i.test(f.dates)) return 'tbd';
+  if (/\bTB[AD]\b/i.test(f.dates)) return 'tbd';
   if (/\(est\)/i.test(f.dates)) return 'est';
   return 'ok';
 }
@@ -130,7 +130,7 @@ function buildBody(root, data, events) {
 <section class="sch" id="rave-schedule-${YEAR}" aria-labelledby="sch-title">
   <h2 id="sch-title" class="sch-title">${YEAR} Rave Schedule: Every Festival by Month</h2>
   <p class="sch-updated">Last updated <time datetime="${updated}">${prettyDate(updated)}</time> · ${events.length} festivals · ${confirmed} with confirmed dates</p>
-  <p class="sch-intro">Here is the full ${YEAR} rave and festival schedule, month by month. <strong>Confirmed</strong> means the festival has announced its ${YEAR} dates. <strong>Expected</strong> means dates are not official yet, so we list the weekend it usually lands on. Use the calendar above to filter by region, genre or distance, or tap a festival for the full guide.</p>
+  <p class="sch-intro">Here is the full ${YEAR} rave and festival schedule, month by month. <strong>Confirmed</strong> means the festival has announced its ${YEAR} dates. <strong>Dates TBA</strong> means the ${YEAR} dates are not official yet; those festivals sit in the month their last edition ran. Use the calendar above to filter by region, genre or distance, or tap a festival for the full guide.</p>
   <div class="sch-jump">${Object.keys(byMonth).map(Number).sort((a, b) => a - b).map(m => `<a href="#schedule-${MONTHS[m].toLowerCase()}">${MONTHS[m].slice(0, 3)}</a>`).join('')}</div>
   ${monthsHtml}
   ${skipHtml}

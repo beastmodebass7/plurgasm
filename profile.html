@@ -721,7 +721,7 @@
     var t = day.getTime();
     return _calList.filter(function (f) {
       var s = parseLocalDate(f.sortDate);
-      if (!s) return false;
+      if (!s || window.PLURGASM_DATA.isDateTBA?.(f)) return false;
       var e = parseLocalDate(f.endDate || f.sortDate) || s;
       return s.getTime() <= t && t <= e.getTime();
     });
@@ -733,7 +733,7 @@
     var last = dayStr(y, m, new Date(y, m + 1, 0).getDate());
     return _calList.some(function (f) {
       var s = f.sortDate, e = f.endDate || f.sortDate;
-      return s && s <= last && e >= first;
+      return s && !window.PLURGASM_DATA.isDateTBA?.(f) && s <= last && e >= first;
     });
   }
 
@@ -801,9 +801,10 @@
           _calYear = now.getFullYear();
           _calMonth = now.getMonth();
         } else {
-          var p = String(_calList[0].sortDate).split('-');
-          _calYear = parseInt(p[0], 10);
-          _calMonth = parseInt(p[1], 10) - 1;
+          var dated = _calList.filter(function (f) { return !window.PLURGASM_DATA.isDateTBA?.(f); })[0];
+          var p = dated ? String(dated.sortDate).split('-') : null;
+          _calYear = p ? parseInt(p[0], 10) : now.getFullYear();
+          _calMonth = p ? parseInt(p[1], 10) - 1 : now.getMonth();
         }
 
         mountCalendar(rootEl);
@@ -984,6 +985,7 @@
   function countdownHtml(f) {
     try {
       if (!f || !f.sortDate) return '';
+      if (window.PLURGASM_DATA.isDateTBA?.(f)) return '<span class="fest-countdown">DATES TBA</span>';
       var sp = String(f.sortDate).split('-').map(Number);
       var start = new Date(sp[0], sp[1] - 1, sp[2]);
       var ep = String(f.endDate || f.sortDate).split('-').map(Number);
