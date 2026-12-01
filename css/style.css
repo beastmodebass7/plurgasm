@@ -115,6 +115,17 @@ nav {
   transition: background 0.2s, color 0.2s;
 }
 .nav-cta:hover { background: var(--cyan); color: var(--black); }
+/* Eight header links don't fit at the full spacing below 1440px. */
+@media (min-width: 901px) and (max-width: 1439px) {
+  nav { padding: 0 20px; gap: 12px; }
+  .nav-links { gap: 18px; }
+  .nav-cta { white-space: nowrap; padding: 9px 14px; }
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 11px; letter-spacing: 1px; }
+  .nav-cta { display: none; }
+}
 
 /* ══════════════════════════════════════════════════
    HERO

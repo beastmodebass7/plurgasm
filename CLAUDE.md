@@ -17,6 +17,15 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
 - `calendar.html` — full festival calendar + map view (`/calendar`). Ranks #1 on Bing for "rave schedule 2027".
   Below the JS calendar is a **generated** static "2027 Rave Schedule" (`#rave-schedule-2027`) + Event JSON-LD
   in `<head>`, both filled by `build-schedule.js` between `GEN:SCHEDULE` / `GEN:SCHEDULE-SCHEMA` markers. Never hand-edit those.
+- `events.html` (`/events`): compact list of every festival **plus** the smaller `EVENTS` entries. Logic in
+  `js/events.js`; `js/events-data.js` maps both arrays to one shape (also used by the build). Load order:
+  `data.js` → `event-schema.js` → `events-data.js` → `events.js`. Its Event JSON-LD
+  (`GEN:EVENTS-SCHEMA`, upcoming events with real dates only) is **generated**; never hand-edit it.
+  **URL params** (shareable, kept in sync with `history.replaceState`; canonical is always `/events`):
+  `view` (`past`|`all`; upcoming is the default), `sort` (`name`|`city`|`state`; date is the default),
+  `state` (`FL,GA`), `tag` (`bass,club-show,drum-and-bass`), `org` (`insomniac`), `from`/`to`
+  (`YYYY-MM-DD`), `q` (name, artist, venue, city). Choices are OR within a row (Type, Genre, State,
+  Organizer) and AND across rows. TBA events sit after upcoming ones and are hidden while a date range is set.
 - `blog.html` (`/blog`) all posts · `blog-post.html` = the post **template** + fallback renderer for old `/blog-post?id=…` links
 - `posts/<id>/index.html` (`/posts/<id>/`) — **generated** static page per published post (see Blog URLs below). Never hand-edit.
 - `es/posts/<id>/index.html` (`/es/posts/<id>/`) — **generated** Spanish version of a post that has an `es` field (see Spanish posts below). Never hand-edit.
@@ -55,6 +64,18 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
     Event schema (never mark unannounced dates as scheduled events). Don't invent or estimate dates: write
     `2027 dates TBA`. "Last updated" = last commit that touched js/data.js.
     Link to it with keyword anchor text: `/calendar#rave-schedule-2027` ("2027 rave schedule").
+  - `event-schema.js`: `buildEventSchema(festival, organizers)`, the **only** place Event JSON-LD is built.
+    `build-schedule.js` uses it for the `/calendar` graph and for every detail page (`GEN:EVENT-SCHEMA`
+    markers before `</head>`, added automatically; empty while dates are TBA). Never hand-write or
+    hand-edit Event JSON-LD. It reads these data.js fields:
+    - `PLURGASM_DATA.organizers`: organizer name to official URL. Add only URLs you have opened and
+      confirmed; a missing name falls back to the festival's `url`.
+    - `tickets: { url, status, onSale, price }` (all optional): `status` is `onsale`, `presale`, `soldout`
+      or `notyet` (the last outputs no availability). Use official sources only, never guess, and update it
+      when sales change. `price` is a USD number, only if verified.
+    - `headliners` (first 15 become `performer`; none means the festival itself), `address: { venue,
+      street, locality, region, country }` (only when `location` isn't "Venue, City, ST"), and
+      `eventStatus: 'postponed' | 'cancelled'`.
   - `update-view-snapshot.js` (repo root) — copies `post_views` into `js/view-snapshot.js`
   - `ping-indexnow.js` (repo root) — tells IndexNow (Bing, Yandex, …) which public pages changed. Run by the
     sitemap Action after every push; only sitemap URLs are sent; post pages count as changed only if the
@@ -117,6 +138,8 @@ Other pages: `calendar.html` → `cal-output`, `fest-map`, `cal-vibe-select`, `c
 `category.html` → `cat-page`, `cat-search`, `cat-result-count`, `cat-brand-grid` (+ shared brand-modal IDs).
 `brands.html` → `brands-cat-grid`, `brands-grid`, `brands-result-count`, `brands-search`, `brands-filter-groups`,
 `brands-rail`, `brands-filter-toggle`, `brands-ft-count`, `brands-clear` (+ shared brand-modal IDs).
+`events.html` → `ev-list`, `ev-count`, `ev-more`, `ev-clear`, `ev-note`, `ev-search`, `ev-views`, `ev-sort`,
+`ev-from`, `ev-to`, `ev-groups`, `ev-panel`, `ev-filter-toggle`, `ev-filter-count`.
 `blog-post.html` → `post-main`, `post-body`, `more-section`, `more-posts-grid`.
 `profile.html` → `profile-root`, `pf-signin-btn`, `pf-content`, `pf-cal-root`, `pf-cal-title`, `pf-cal-grid`, `pf-cal-daypanel`.
 Nav (built by nav.js): `mobile-menu`, `hamburger`, `bottom-nav`, `auth-slot`.
@@ -129,9 +152,25 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   days, age, type, typeLabel, genres[], desc, headliners[], url, featured, detailPage, region,
   organizer` (promoter string, e.g. `'Insomniac'` — or `null` when unknown; null never matches a
   specific organizer selection in the calendar filter, only "All organizers").
-  Optional: `lat, lng` (needed for map + Near Me), `cardTheme{bg,border,glow,accent,label}`, `image`, `warning`.
+  Optional: `lat, lng` (needed for map + Near Me), `cardTheme{bg,border,glow,accent,label}`, `image`, `warning`
+  (year off, hiatus or shelved: /events shows it as a note and hides the Tickets button),
+  `address{venue,locality,region,country}` (when `location` doesn't parse as "Venue, City, ST").
+  Every festival also needs `tags[]` for /events (see Event tags below).
   `sortDate`/`endDate` are **`YYYY-MM-DD` strings**. When `dates` says TBA they are only sort placeholders
   (last edition + 1 year); check `PLURGASM_DATA.isDateTBA(f)` before showing days, countdowns or calendar links.
+- **Events** (`PLURGASM_DATA.events`, array `EVENTS`): smaller events for /events only (club shows, NYE
+  parties, boat parties, tour stops). **Never copy a festival into it**; /events adds every festival itself.
+  Fields: `id` (unique, kebab-case), `name`, `startDate`, `endDate` (optional), `venue`, `city`,
+  `state` (2-letter US state or Canadian province), `artists[]` (optional), `ticketUrl`, `infoUrl`,
+  `image` (optional, square), `tags[]`, `organizer` (string or `null`). Dates are `YYYY-MM-DD`; leave
+  `startDate` out if unannounced ("Dates TBA", no schema). **Only real, announced events.** There is a
+  commented example above the array. Tag an entry `Festival` to give it Festival schema instead of MusicEvent.
+- **Event tags** (`tags[]` on both `FESTIVALS` and `EVENTS`; exact spelling):
+  Type: `Festival`, `Club Show`, `NYE`, `Camping`, `Boat Party`, `Tour`.
+  Genre: `Bass`, `Dubstep`, `House`, `Techno`, `Trance`, `Drum & Bass` (not `DnB`, which is the
+  separate `genres` field). Any other tag appears in a "More" filter row. Don't guess: if a festival's genre
+  or camping isn't clear from its lineup, brand or official info, leave it at `Festival`.
+  Filter chips only appear for tags, states and organizers that exist in the data.
 - **Brands** (`PLURGASM_DATA.brands`): `id, name, badge, cat, badgeCls, priceCls, price, ship, loc,
   style, tags[], desc, ig, url, featured, sortOrder`. Optional: `logo` (img URL; falls back to `badge`
   on error), `note`, `warning`, `amazonAffiliate` (set `true` when `url` is an Amazon Associates link: both
@@ -254,6 +293,8 @@ nav.js fills them on `DOMContentLoaded`. **Never edit nav markup in individual H
   globals/`PLURGASM_DATA`, never the file.
 - **`calendar.html` reads `window.PLURGASM_DATA.festivals`, not a bare `FESTIVALS`.** The bare `const
   FESTIVALS` is scoped to data.js. On the calendar page use `(window.PLURGASM_DATA && PLURGASM_DATA.festivals) || []`.
+- **Header is full.** Eight desktop nav links only fit because of the 901 to 1439px rules under `.nav-cta`
+  in style.css. Check those widths before adding or renaming a link.
 - **UTC date off-by-one.** `new Date('2026-05-30')` parses as **UTC midnight**, so in US timezones it
   renders as the day *before*. Existing code dodges this by either appending `T00:00:00Z` and reading
   UTC parts, or by string-splitting (`f.sortDate.split('-')` → `[YYYY,MM,DD]`). When you display a

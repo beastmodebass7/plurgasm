@@ -25,7 +25,7 @@ require('./js/data.js');
 
 const data = global.PLURGASM_DATA || {};
 const { buildPosts, postPath, esPostPath } = require('./build-posts.js');
-const { buildSchedule } = require('./build-schedule.js');
+const { buildSchedule, buildDetailSchemas, buildEventsSchema } = require('./build-schedule.js');
 
 // --- Helpers --------------------------------------------------------------
 function xmlEscape(str) {
@@ -50,6 +50,7 @@ addUrl('/',                'daily',   '1.0');
 addUrl('/blog',            'daily',   '0.8');
 addUrl('/brands',          'weekly',  '0.8'); // All-brands directory
 addUrl('/calendar',        'weekly',  '0.8');
+addUrl('/events',          'daily',   '0.8'); // Event listing (festivals + shows)
 addUrl('/history',         'weekly',  '0.7'); // History of Rave timeline
 addUrl('/partners',        'monthly', '0.6');
 addUrl('/brand-partners', 'weekly', '0.7'); // Brand partners + discount codes
@@ -75,6 +76,10 @@ const builtIds = (data.blogPosts || []).filter(p => p && p.published && /^[a-z0-
 const built = buildPosts(__dirname, data);
 const sched = buildSchedule(__dirname, data);
 console.log('Built 2027 schedule on /calendar: ' + sched.festivals + ' festivals, ' + sched.schemaEvents + ' with Event schema.');
+const detail = buildDetailSchemas(__dirname, data);
+console.log('Event schema on ' + detail.withSchema.length + ' festival pages; ' + detail.skipped.length + ' skipped (no confirmed dates).');
+if (detail.missing.length) console.log('⚠ detailPage file not found for: ' + detail.missing.join(', '));
+console.log('Event schema on /events: ' + buildEventsSchema(__dirname, data).schemaEvents + ' upcoming events.');
 console.log('Built ' + built.length + ' post pages in /posts/.');
 built.forEach(id => addUrl(postPath(id), 'monthly', '0.7'));
 // Spanish versions (posts with an `es` field) at /es/posts/<id>/.

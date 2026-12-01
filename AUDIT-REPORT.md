@@ -12,6 +12,37 @@
 
 Status key: **OK** = matches the source. **FIXED** = changed in this audit using the source shown. **FLAGGED - needs Logan** = left unchanged (or only partly changed) because it could not be confirmed, or it needs your call.
 
+## New festivals added
+
+Added November 30, 2026, after the audit above (the Summary counts do not include them).
+
+| Festival (id) | Dates on site | Organizer | Venue / age | Lineup shown | Source URLs |
+|---|---|---|---|---|---|
+| FORBIDDEN KINGDOM (`forbidden-kingdom`) | Apr 23-25, 2027 (confirmed) | Insomniac (Bassrush) | Central Florida Fairgrounds, 4603 W Colonial Dr., Orlando FL; 18+; no camping | 2027, 129 billings from the official poster | https://www.forbiddenkingdomfestival.com/ ; https://www.forbiddenkingdomfestival.com/lineup/ ; poster https://d3vhc53cl8e8km.cloudfront.net/hello-staging/wp-content/uploads/sites/84/2026/11/09084350/fk_2027_mk_lu_full_soc_no_cta_1080x1350_r01.png ; https://www.forbiddenkingdomfestival.com/passes/ ; https://www.forbiddenkingdomfestival.com/stages/ ; https://www.forbiddenkingdomfestival.com/guide/hours-and-info/ ; https://www.forbiddenkingdomfestival.com/guide/amenities-services/ ; https://www.forbiddenkingdomfestival.com/guide/faq/ ; https://www.forbiddenkingdomfestival.com/travel/ ; https://press.insomniac.com/blog/forbidden-kingdom-reveals-100-artist-lineup-for-2027-edition-april-23---25 |
+| WAKAAN MUSIC FESTIVAL (`wakaan-music-festival`) | 2027 dates TBA (sort date 2027-10-01 to 10-03) | Liquid Stranger / WAKAAN | Mulberry Mountain, Ozark AR; 18+; camping | 2026 (past edition), 62 acts from the official poster | https://wakaanfestival.com/ ; poster https://wakaanfestival.com/wp-content/uploads/2026/08/Wakaan_MusicFestival_2026_Lineup_Final.png ; https://wakaanfestival.com/event-info/ ; https://wakaanfestival.com/festival-faqs/ ; https://wakaanfestival.com/ticket-faqs/ ; https://wakaanfestival.com/camping-and-rv-faq/ ; https://wakaanfestival.com/location-directions/ ; https://wakaanfestival.com/terms-conditions/ ; https://wakaanfestival.com/ada/ ; tier choice (backup): https://www.edmsauce.com/2026/08/20/wakaan-music-festival-2026-lineup-lands-with-liquid-stranger-flux-pavilion-and-doctor-p/ ; https://thedailyfrequency.com/2026/09/30/wakaan-fest-2026-set-times/ |
+| SUWANNEE HULAWEEN (`suwannee-hulaween`) | 2027 dates TBA (sort date 2027-10-22 to 10-25) | Hula V3 | Spirit of the Suwannee Music Park, Live Oak FL; all ages, under 18 with an adult; camping | 2026 (past edition), 82 acts from the official poster, poster tiers | https://hulaween.com/ ; poster https://hulaween.com/wp-content/uploads/2026/06/HulaLineup_6-23-26.png ; https://hulaween.com/faq/ ; https://hulaween.com/passes/ ; https://hulaween.com/kbyg/ ; https://hulaween.com/tou/ ; https://www.musicliveshere.com/ ; 2026 took place (backup): https://www.gratefulweb.com/articles/warren-haynes-string-cheese-highlight-hulaween-2026/ ; stage name spelling for Yousuke Yukimatsu (backup): https://www.jambase.com/festival/hulaween-2026 |
+
+Coordinates for the map: US Census geocoder (Forbidden Kingdom, Hulaween) and OpenStreetMap (Wakaan, which the Census geocoder could not match).
+
+### Open items for the new festivals
+
+| Festival | Item | What was found |
+|---|---|---|
+| Forbidden Kingdom | Venue | Official pages say "Orlando Amphitheater at the Central Florida Fairgrounds". Nothing official for this festival mentions Tinker Field. |
+| Forbidden Kingdom | Lineup sources differ | The poster has acts that the text on the lineup page omits (for example Audia b2b MadB, B-Rod b2b Xytron, Frizn b2b Persè, Malfunktion, Puffin). The poster was used. |
+| Forbidden Kingdom | Tiers and headliners | The poster is A-Z with no tiers. Tier 1 and `headliners` are the seven acts named first in Insomniac's announcement; tier 2 is its "highlights" list. No act is officially labelled a headliner. |
+| Forbidden Kingdom | Layaway deposit | Sources show $5, $10 and $20. Amount left off the page. |
+| Forbidden Kingdom | Prices | $249 / $289 / $439 all-in on the passes page on Nov 30, 2026. Tiers can sell out. |
+| Wakaan | 2027 | No official mention of 2027. |
+| Wakaan | 2026 edition | No post-event recap found, so the page says the lineup was "billed" for 2026. |
+| Wakaan | Tiers | The poster is A-Z. Tiers are an editorial read, and the page says so. |
+| Wakaan | Organizer | Name as requested; "Liquid Stranger Presents" is on the official home page. The terms name MW Musical Oddities, LLC as the contracting company. |
+| Wakaan | Rule conflicts | Gas generators: the festival FAQ bans external ones, the camping FAQ allows them in RV areas. Re-entry: the FAQ gives a 9am-4pm window, the terms say attendees may not exit and re-enter. The FAQ version is on the page. |
+| Hulaween | 2027 | Only "See You In 2027!" on the home page, with no date. |
+| Hulaween | Organizer | Official pages name Hula V3, LLC as promoter and Spirit of the Suwannee only as venue. SCI is not named as organizer, so "Hula V3" is used. |
+| Hulaween | Rule conflicts | Campground vehicle re-entry cutoff time differs between the FAQ and the guide, so no time is shown. |
+| All three | Region and type | Region `southeast` (including Arkansas) and type `regional` are site category choices, as are genre tags and taglines. |
+
 ## Cancellations and major changes
 
 | Festival | What changed |

@@ -2,7 +2,9 @@ name: Auto-update sitemap + IndexNow
 
 # On every push to main:
 #  1. Regenerate sitemap.xml, the pre-built blog post pages (/posts/<id>/),
-#     the 2027 schedule on /calendar and llms.txt (generate-sitemap.js).
+#     the 2027 schedule on /calendar, Event schema on festival pages and
+#     /events, and llms.txt
+#     (generate-sitemap.js).
 #  2. Commit anything that changed (its own commits use [skip ci], so no loop).
 #  3. Ping IndexNow (Bing, Yandex, …) with the public pages that changed.
 # Run it by hand from the Actions tab to send EVERY sitemap URL to IndexNow.
@@ -43,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          FILES="sitemap.xml robots.txt llms.txt posts es index.html blog.html blog-post.html calendar.html"
+          FILES="sitemap.xml robots.txt llms.txt posts es index.html blog.html blog-post.html calendar.html events.html festivals"
           if [ -z "$(git status --porcelain -- $FILES)" ]; then
             echo "No changes — nothing to commit."
           else

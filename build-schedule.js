@@ -6,7 +6,10 @@
  * data.js push). It fills two regions in calendar.html:
  *   <!-- GEN:SCHEDULE-SCHEMA -->  Event JSON-LD (confirmed dates only) in <head>
  *   <!-- GEN:SCHEDULE -->         month-by-month tables + quick lists in <body>
- * Never hand-edit inside those markers — they're overwritten.
+ * It also writes the same Event JSON-LD into each festivals/*.html detail page
+ * (<!-- GEN:EVENT-SCHEMA -->) and the /events graph into events.html
+ * (<!-- GEN:EVENTS-SCHEMA -->). All Event objects come from js/event-schema.js.
+ * Never hand-edit inside those markers: they're overwritten.
  *
  * Why: /calendar ranks for "rave schedule 2027", but the interactive calendar
  * is drawn by JS, so the raw HTML search engines read had almost no festivals.
@@ -16,6 +19,8 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
+const { buildEventSchema, eventSchemaScript } = require('./js/event-schema.js');
+const { buildEventList, isPast } = require('./js/events-data.js');
 
 const SITE = 'https://plurgasm.com';
 const YEAR = 2027;
@@ -72,26 +77,48 @@ function eventsFor(data) {
     .sort((a, b) => a.sortDate.localeCompare(b.sortDate) || a.name.localeCompare(b.name));
 }
 
-function buildSchema(root, events) {
-  const graph = events.filter(f => status(f) === 'ok').map(f => {
-    const ev = {
-      '@type': 'Festival',
-      name: nice(f.name) + ' ' + f.sortDate.slice(0, 4),
-      startDate: f.sortDate,
-      endDate: f.endDate,
-      eventStatus: 'https://schema.org/EventScheduled',
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: { '@type': 'Place', name: f.location, address: f.location },
-      description: (f.desc || f.tagline || '').slice(0, 300),
-      image: [f.image ? (/^https?:/.test(f.image) ? f.image : SITE + '/' + f.image.replace(/^\/+/, '')) : SITE + '/images/og-default.webp'],
-      url: /^https?:/.test(festHref(root, f)) ? festHref(root, f) : SITE + festHref(root, f)
-    };
-    if (f.organizer) ev.organizer = { '@type': 'Organization', name: f.organizer };
-    if (f.headliners && f.headliners.length) ev.performer = f.headliners.slice(0, 8).map(n => ({ '@type': 'MusicGroup', name: n }));
-    return ev;
+function buildSchema(data, events) {
+  const graph = events.map(f => buildEventSchema(f, data.organizers)).filter(Boolean);
+  return { html: eventSchemaScript({ '@context': 'https://schema.org', '@graph': graph }), count: graph.length };
+}
+
+// Event JSON-LD on each festival detail page, between GEN:EVENT-SCHEMA markers
+// just before </head> (added on first run). No confirmed dates = empty markers.
+function buildDetailSchemas(root, data) {
+  const withSchema = [], skipped = [], missing = [];
+  (data.festivals || []).filter(f => f && f.detailPage).forEach(f => {
+    const fp = path.join(root, f.detailPage.replace(/^\/+/, '').replace(/\.html$/, '') + '.html');
+    if (!fs.existsSync(fp)) { missing.push(f.id); return; }
+    const ev = buildEventSchema(f, data.organizers);
+    const inner = ev ? eventSchemaScript(Object.assign({ '@context': 'https://schema.org' }, ev)) : '';
+    let src = fs.readFileSync(fp, 'utf8');
+    if (src.includes('<!-- GEN:EVENT-SCHEMA -->')) {
+      src = fill(src, 'EVENT-SCHEMA', inner);
+    } else {
+      if (!src.includes('</head>')) throw new Error('build-schedule: no </head> in ' + fp);
+      const eol = src.includes('\r\n') ? '\r\n' : '\n';
+      src = src.replace('</head>', () => '<!-- GEN:EVENT-SCHEMA -->' + inner + '<!-- /GEN:EVENT-SCHEMA -->' + eol + '</head>');
+    }
+    fs.writeFileSync(fp, src, 'utf8');
+    (ev ? withSchema : skipped).push(f.id);
   });
-  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
-  return { html: '<script type="application/ld+json">' + json + '</script>', count: graph.length };
+  return { withSchema, skipped, missing };
+}
+
+// Event JSON-LD for /events: every upcoming festival and event with real dates.
+// TBA events are skipped (buildEventSchema also returns null for them).
+function buildEventsSchema(root, data) {
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const graph = buildEventList(data)
+    .filter(ev => !ev.tba && !isPast(ev, today))
+    .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.name.localeCompare(b.name))
+    .map(ev => buildEventSchema(ev.schemaSource, data.organizers))
+    .filter(Boolean);
+  const fp = path.join(root, 'events.html');
+  const inner = graph.length ? eventSchemaScript({ '@context': 'https://schema.org', '@graph': graph }) : '';
+  fs.writeFileSync(fp, fill(fs.readFileSync(fp, 'utf8'), 'EVENTS-SCHEMA', inner), 'utf8');
+  return { schemaEvents: graph.length };
 }
 
 function buildBody(root, data, events) {
@@ -155,7 +182,7 @@ function fill(src, name, inner) {
 function buildSchedule(root, data) {
   const fp = path.join(root, 'calendar.html');
   const events = eventsFor(data);
-  const schema = buildSchema(root, events);
+  const schema = buildSchema(data, events);
   let src = fs.readFileSync(fp, 'utf8');
   src = fill(src, 'SCHEDULE-SCHEMA', schema.html);
   src = fill(src, 'SCHEDULE', buildBody(root, data, events));
@@ -163,4 +190,4 @@ function buildSchedule(root, data) {
   return { festivals: events.length, schemaEvents: schema.count };
 }
 
-module.exports = { buildSchedule };
+module.exports = { buildSchedule, buildDetailSchemas, buildEventsSchema };
