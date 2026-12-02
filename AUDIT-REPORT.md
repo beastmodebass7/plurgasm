@@ -43,6 +43,41 @@ Coordinates for the map: US Census geocoder (Forbidden Kingdom, Hulaween) and Op
 | Hulaween | Rule conflicts | Campground vehicle re-entry cutoff time differs between the FAQ and the guide, so no time is shown. |
 | All three | Region and type | Region `southeast` (including Arkansas) and type `regional` are site category choices, as are genre tags and taglines. |
 
+### Added December 2, 2026 (7 festivals for Jan/Feb/Jun 2027)
+
+All seven have confirmed dates, so all seven get Event JSON-LD through `buildEventSchema()`. None were left TBA. Checked against official pages on Dec 2, 2026.
+
+| Festival (id) | Dates on site | Organizer | Venue / age | Source URLs |
+|---|---|---|---|---|
+| GROOVE CRUISE MIAMI (`groove-cruise-miami`) | Jan 21-25, 2027 (confirmed) | Whet Travel | Allure of the Seas, departs Miami FL, Royal Beach Club on Paradise Island; sold out, waitlist open; age not stated on the pages read | https://www.groovecruise.com/blog/groove-cruise-2027-announcement ; https://www.groovecruise.com/the-ship-2027 |
+| EDSEA (`edsea`) | Jan 26-31, 2027 (confirmed) | Insomniac | Norwegian Joy, Miami to Harvest Caye, Belize; 21+ | https://edsea.com/ |
+| EXCISION'S THUNDERDOME (`excision-thunderdome`) | Feb 5-7, 2027 (confirmed) | Excision | Tacoma Dome, 2727 East D St, Tacoma WA; 18+; lineup TBA | https://www.tacomadome.org/events/detail/excision-2027 ; https://excision.ca/tour-dates ; https://excision.ca/td27 |
+| SUNSET ON THE RIVER (`sunset-on-the-river`) | Feb 20-21, 2027 (confirmed) | Disco Presents (presented by Sunset Events and Disco Presents) | Julian B. Lane Riverfront Park, Tampa FL; 21+ | https://sunsetotr.com/ ; https://www.sunsetotr.com/lineup |
+| SKYLINE LOS ANGELES (`skyline-los-angeles`) | Feb 27-28, 2027 (confirmed) | Insomniac (Factory 93) | Ace*Mission, Los Angeles CA; 21+; lineup due Dec 4 | https://skylinefest.com/ |
+| BEYOND WONDERLAND MIDWEST (`beyond-wonderland-midwest`) | Jun 10-13, 2027 (see open items) | Insomniac | Chicagoland Speedway, Joliet IL; 18+; camping | https://midwest.beyondwonderland.com/ ; https://midwest.beyondwonderland.com/travel/location/ ; https://midwest.beyondwonderland.com/guide/faq/ ; https://press.insomniac.com/blog/beyond-wonderland-midwest-expands-to-three-days-debuts-new-venue-for-2027-edition |
+| BEYOND WONDERLAND AT THE GORGE (`beyond-wonderland-gorge`) | Jun 25-27, 2027 (confirmed) | Insomniac | The Gorge Amphitheatre, George WA; 18+; camping offered | https://pnw.beyondwonderland.com/ ; https://pnw.beyondwonderland.com/guide/faq/ ; https://beyondpnw.frontgatetickets.com/event/gnuyfknzuowasl2y |
+
+Verified vs left TBA: every date, venue and age above was read on an official page. Nothing was left TBA. Coordinates (Census geocoder) are set for the Thunderdome, Skyline, Midwest and Gorge venues. The two cruises have no map pin, and Sunset has none because no official street address was found.
+
+Bonnaroo: no change. bonnaroo.com says "Bonnaroo will be taking a much-needed year off in 2027" and shows no 2028 dates, so the existing "2028 dates TBA, no 2027 edition" entry is correct. Its `sortDate` of 2028-06-15 is only a sort placeholder.
+
+#### Open items for the December 2 festivals
+
+| Festival | Item | What was found |
+|---|---|---|
+| Bonnaroo | Brief vs official | The brief asked for a 2027 date. There is no 2027 edition, so none was set. |
+| EDSEA | Dates and port | The brief said "January, verify". Official page: Jan 26-31, 2027, Miami. |
+| EDSEA | Cruise line, sold out | The page links to NCL Sail & Sustain but does not name the cruise line in text. Sold-out status is not on the page, so no ticket status is set. |
+| Groove Cruise | Age, organizer | No age limit on the pages read. "Whet Travel" comes from the brief and the booking links (booking.whettravel.com); the pages name only Groove Cruise. Age shows "See official site". |
+| Thunderdome | Source | The brief named excision.ca or the Tacoma Dome site; both list Feb 5-7, 2027. Tacoma Dome says 18+. |
+| Sunset on the River | Lineup | Official text names Alesso, Disco Lines, ACRAZE and Alok. Lost Frequencies, from the brief, is not in that text (the lineup graphic could not be read), so it is not listed. |
+| Sunset on the River | Organizer | Stored as "Disco Presents" so it joins the existing organizer filter chip. The page says "presented by Sunset Events and Disco Presents". |
+| Skyline | Dates, age | Brief said "February, verify". Official site: Feb 27-28, 2027, 21+. |
+| Beyond Wonderland Midwest | Dates | Official site title and Front Gate overview say Jun 10-13. Insomniac's press release and the Front Gate header say Jun 11-13. The official site calls Jun 10 a camping and pre-party day. The entry uses Jun 10-13 and says so in the description. |
+| Beyond Wonderland Midwest | Venue, tags | Venue is Chicagoland Speedway in Joliet, not Chicago. Camping is officially offered, so it carries the `Camping` tag (the brief listed only `Festival`). |
+| Beyond Wonderland at the Gorge | Dates | The brief said Jun 26-27. The official site title says Jun 25+26+27; camping opens Thursday Jun 24. The entry uses Jun 25-27. |
+| Beyond Wonderland at the Gorge | Camping | Confirmed: Fox Den, Cheshire Cove, Acorn Village, Caterpillar Cove, Castle Crossing, glamping. Some tiers showed sold out. |
+
 ## Cancellations and major changes
 
 | Festival | What changed |

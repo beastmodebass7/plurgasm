@@ -49,6 +49,13 @@ const FESTIVALS = [
   { id:'to-the-future-nye', name:'TO THE FUTURE', tagline:'Nashville\'s biggest NYE rave', location:'The Warehouse at Nashville Fairgrounds, Nashville TN', dates:'Dec 30–31, 2026', sortDate:'2026-12-30', endDate:'2026-12-31', days:2, age:'21+', type:'regional', typeLabel:'Regional', genres:['Bass','Dubstep','EDM'], tags:['Festival','NYE','Bass','Dubstep'], desc:'BLNK CNVS\'s two-night New Year\'s Eve rave at The Warehouse at Nashville Fairgrounds, with GRiZ and Tape B on top.', headliners:['GRiZ','Tape B','TroyBoi','Kompany'], url:'https://tothefuturenye.com', featured:false, detailPage:null, region:'southeast', organizer:'BLNK CNVS', lat:36.1347, lng:-86.7604, image:null },
   { id:'proper-nye', name:'PROPER NYE / NYD', tagline:'House and techno at Petco Park', location:'Petco Park, San Diego CA', dates:'Dec 31, 2026 – Jan 1, 2027', sortDate:'2026-12-31', endDate:'2027-01-01', days:2, age:'21+', type:'regional', typeLabel:'Regional', genres:['House','Techno'], tags:['Festival','NYE','House','Techno'], desc:'FNGRS CRSSD\'s New Year\'s Eve and New Year\'s Day at Petco Park in San Diego. A Cloonee, KETTAMA and Josh Baker b3b, plus a Lane 8 This Never Happened takeover.', headliners:['Cloonee b3b KETTAMA b3b Josh Baker','Lane 8','Green Velvet','Sara Landry'], url:'https://www.propernye.com', featured:false, detailPage:null, region:'west', organizer:'FNGRS CRSSD', lat:32.7073, lng:-117.1566, image:null, tickets:{ url:'https://events.leapevents.com/event/fngrs-crssd-presents-proper-nye-nyd-2027/tag/website', status:'onsale' } },
   { id:'countdown-nye', name:'COUNTDOWN NYE', tagline:'Ring in the New Year', location:'NOS Events Center, San Bernardino CA', dates:'Dec 31, 2026 – Jan 1, 2027', sortDate:'2026-12-31', endDate:'2027-01-01', days:2, age:'18+', type:'mega', typeLabel:'Mega Festival', genres:['EDM','House','Techno','Bass','Trance'], tags:['Festival','NYE','House','Techno','Bass','Trance'], desc:'Insomniac\'s massive New Year\'s Eve festival, now two days (Dec 31 and Jan 1). Midnight countdown, confetti, and a stacked lineup. One of the largest NYE events in the US.', headliners: ['Alesso','DJ Snake','Marshmello','Subtronics','Tchami','DJ Diesel','S.Y.N (Svdden Death, YVM3, NIMDA)'], url:'https://countdownnye.com', featured:false, detailPage:null, region:'west', organizer:'Insomniac', lat:34.1967, lng:-117.3703, image:null, tickets:{ url:'https://countdownnye.com/tickets/', status:'onsale', onSale:'2026-04-24' } },
+  { id:'groove-cruise-miami', name:'GROOVE CRUISE MIAMI', tagline:'The 39th Sailing', location:'Allure of the Seas, Miami FL', dates:'Jan 21–25, 2027', sortDate:'2027-01-21', endDate:'2027-01-25', days:5, age:'See official site', type:'regional', typeLabel:'Regional', genres:['House','Techno','EDM'], tags:['Festival','Cruise','House','Techno'], desc:'A five-day house and techno cruise on Royal Caribbean\'s Allure of the Seas, sailing round trip from Miami with a private day at the new Royal Beach Club, Paradise Island, Bahamas. The 2027 sailing is sold out; a waitlist is open on the official site.', headliners:[], url:'https://www.groovecruise.com/blog/groove-cruise-2027-announcement', featured:false, detailPage:null, region:'southeast', organizer:'Whet Travel', image:null, address:{ venue:'Allure of the Seas', locality:'Miami', region:'FL', country:'US' }, tickets:{ url:'https://www.groovecruise.com/blog/groove-cruise-2027-announcement', status:'soldout' } },
+  { id:'edsea', name:'EDSEA', tagline:'Electric Daisy Carnival at Sea', location:'Norwegian Joy, Miami FL', dates:'Jan 26–31, 2027', sortDate:'2027-01-26', endDate:'2027-01-31', days:6, age:'21+', type:'regional', typeLabel:'Regional', genres:['EDM'], tags:['Festival','Cruise'], desc:'Insomniac and Sixthman\'s five-night festival at sea aboard the Norwegian Joy, sailing round trip from Miami to Harvest Caye, Belize. The fourth EDSea voyage.', headliners:[], url:'https://edsea.com/', featured:false, detailPage:null, region:'southeast', organizer:'Insomniac', image:null, address:{ venue:'Norwegian Joy', locality:'Miami', region:'FL', country:'US' } },
+  { id:'excision-thunderdome', name:'EXCISION\'S THUNDERDOME', tagline:'Excision\'s Biggest Indoor Show', location:'Tacoma Dome, Tacoma WA', dates:'Feb 5–7, 2027', sortDate:'2027-02-05', endDate:'2027-02-07', days:3, age:'18+', type:'regional', typeLabel:'Regional', genres:['Bass','Dubstep'], tags:['Festival','Bass','Dubstep'], desc:'Three nights of bass music at the Tacoma Dome, hosted by Excision. Lineup TBA.', headliners:[], url:'https://excision.ca/td27', featured:false, detailPage:null, region:'west', organizer:'Excision', lat:47.2374, lng:-122.4287, image:null, tickets:{ url:'https://excision.ca/td27', status:'onsale' } },
+  { id:'sunset-on-the-river', name:'SUNSET ON THE RIVER', tagline:'Tampa\'s Waterfront Dance Weekend', location:'Julian B. Lane Riverfront Park, Tampa FL', dates:'Feb 20–21, 2027', sortDate:'2027-02-20', endDate:'2027-02-21', days:2, age:'21+', type:'regional', typeLabel:'Regional', genres:['House','EDM'], tags:['Festival','House'], desc:'The renamed Sunset Music Festival, a 21+ waterfront festival on the Hillsborough River presented by Sunset Events and Disco Presents. Alesso, Disco Lines, ACRAZE and Alok lead the lineup.', headliners:['Alesso','Disco Lines','ACRAZE','Alok'], url:'https://sunsetotr.com/', featured:false, detailPage:null, region:'southeast', organizer:'Disco Presents', image:null, address:{ venue:'Julian B. Lane Riverfront Park', locality:'Tampa', region:'FL', country:'US' }, tickets:{ url:'https://wl.eventim.us/event/Sunset-On-The-River-Music-and-Arts-Festival/691219' } },
+  { id:'skyline-los-angeles', name:'SKYLINE LOS ANGELES', tagline:'Underground Dance Music, Street and Digital Art', location:'Ace*Mission Studios, Los Angeles CA', dates:'Feb 27–28, 2027', sortDate:'2027-02-27', endDate:'2027-02-28', days:2, age:'21+', type:'regional', typeLabel:'Regional', genres:['House','Techno'], tags:['Festival','House','Techno'], desc:'Factory 93\'s two-day festival dedicated to underground dance music, street and digital art, at Ace*Mission in Los Angeles. Lineup TBA.', headliners:[], url:'https://skylinefest.com/', featured:false, detailPage:null, region:'west', organizer:'Insomniac', lat:34.0401, lng:-118.2266, image:null, address:{ venue:'Ace*Mission Studios', locality:'Los Angeles', region:'CA', country:'US' }, tickets:{ url:'https://skylinela.frontgatetickets.com/' } },
+  { id:'beyond-wonderland-midwest', name:'BEYOND WONDERLAND MIDWEST', tagline:'Down the Rabbit Hole, Now With Camping', location:'Chicagoland Speedway, Joliet IL', dates:'Jun 10–13, 2027', sortDate:'2027-06-10', endDate:'2027-06-13', days:4, age:'18+', type:'regional', typeLabel:'Regional', genres:['EDM'], tags:['Festival','Camping'], desc:'Insomniac\'s Alice in Wonderland festival for the Midwest, moving to Chicagoland Speedway in Joliet and adding on-site camping. Thursday, Jun 10 is a camping and pre-party day; the festival runs Jun 11-13. Lineup TBA.', headliners:[], url:'https://midwest.beyondwonderland.com/', featured:false, detailPage:null, region:'midwest', organizer:'Insomniac', lat:41.4666, lng:-88.0695, image:null, address:{ venue:'Chicagoland Speedway', locality:'Joliet', region:'IL', country:'US' }, tickets:{ url:'https://beyondmidwest.frontgatetickets.com/', status:'onsale' } },
+  { id:'beyond-wonderland-gorge', name:'BEYOND WONDERLAND AT THE GORGE', tagline:'Wonderland Above the Columbia River', location:'The Gorge Amphitheatre, George WA', dates:'Jun 25–27, 2027', sortDate:'2027-06-25', endDate:'2027-06-27', days:3, age:'18+', type:'regional', typeLabel:'Regional', genres:['EDM'], tags:['Festival','Camping'], desc:'Insomniac\'s Beyond Wonderland at the Gorge Amphitheatre in George, Washington, with on-site camping and glamping. Camp opens Thursday, Jun 24. Lineup TBA.', headliners:[], url:'https://pnw.beyondwonderland.com/', featured:false, detailPage:null, region:'west', organizer:'Insomniac', lat:47.0999, lng:-119.9826, image:null, address:{ venue:'The Gorge Amphitheatre', locality:'George', region:'WA', country:'US' }, tickets:{ url:'https://beyondpnw.frontgatetickets.com/', status:'onsale' } },
 ];
 
 /* Smaller events for /events: club shows, NYE parties, boat parties, tour stops.
@@ -268,6 +275,79 @@ const BRANDS = [
 ];
 
 PLURGASM_DATA.blogPosts = [
+  {
+    id: 'backlinks-for-rave-brands-vendors',
+    title: 'Backlinks for Rave Brands and Vendors: How to Earn Good Ones',
+    seoTitle: 'Backlinks for Rave Brands and Vendors',
+    slug: 'backlinks-for-rave-brands-vendors',
+    author: 'PLURGASM',
+    authorHandle: '@plurgasm',
+    date: '2026-12-01',
+    category: 'culture',
+    coverImage: '/images/og-default.webp',
+    excerpt: 'What backlinks are, why they matter, and how rave brands and festival vendors can earn good ones without getting into trouble with Google.',
+    published: true,
+    featured: false,
+    body: `
+<p>You make great festival outfits, light-up gear or late-night food. But when a raver searches for what you sell, does your site show up? A big part of that answer comes down to backlinks. Here's what they are, why they matter, and how to earn good ones in the rave scene without getting into trouble with Google.</p>
+
+<h2>What is a backlink?</h2>
+<p>A backlink is a link from someone else's website to yours. If a festival blog writes about your kandi shop and links to it, that's a backlink.</p>
+<p>Search engines treat links a bit like recommendations. Google describes links as one of the ways it discovers new pages and figures out which pages are relevant.<sup class="fn"><a href="#src-1">[1]</a></sup> A link from a site that's trusted and on-topic tells Google your site is worth showing to people who care about that topic.</p>
+
+<h2>What backlinks actually do for you</h2>
+<ul>
+  <li><strong>Help Google find you.</strong> New sites with no links pointing to them can take a long time to get noticed.</li>
+  <li><strong>Build trust over time.</strong> Links from real, relevant sites help show that people in your scene vouch for you.</li>
+  <li><strong>Send real visitors.</strong> This is the part people forget. A link in front of the right audience sends people who already want what you sell, whether or not it helps your Google ranking.</li>
+  <li><strong>Give you proof to share.</strong> Being featured somewhere gives you something to post, pin, or send to festival organizers when you apply to vend.</li>
+</ul>
+
+<h2>A quick word on "domain authority"</h2>
+<p>You'll see SEO tools give sites an "authority" score. Those scores come from third-party SEO companies, not from Google. They're useful for comparing sites, but they aren't something Google uses. Focus on getting links from sites your customers actually read, and the scores tend to follow.</p>
+
+<h2>The links that can hurt you</h2>
+<p>Not every link helps. Google's spam policies call out links made mainly to manipulate rankings. That includes:<sup class="fn"><a href="#src-2">[2]</a></sup></p>
+<ul>
+  <li>Paying for links, or trading free products for links, without labeling them</li>
+  <li>Heavy "you link to me, I'll link to you" swaps</li>
+  <li>Low-quality directories and spammy link networks</li>
+  <li>Sponsored posts that pass ranking credit or stuff keywords into the link text</li>
+</ul>
+<p>Paid placements themselves are fine. Google says buying ads and sponsorships is a normal part of the web, as long as the links are marked with <code>rel="sponsored"</code> or <code>rel="nofollow"</code>.<sup class="fn"><a href="#src-2">[2]</a></sup><sup class="fn"><a href="#src-3">[3]</a></sup> Those labeled links still send traffic and get your name out. They just don't pass ranking credit, and that's how it should be.</p>
+<p>So be careful with anyone who promises "dofollow backlinks" for a fee. That's the kind of deal Google's policy warns against.</p>
+
+<h2>How to earn good backlinks in the rave scene</h2>
+<p>The best links come from people who genuinely want to talk about you. A few ideas that work well for rave brands and vendors:</p>
+<ul>
+  <li><strong>Get listed where ravers look.</strong> Rave brand directories, festival vendor pages and local scene guides are natural places for a link.</li>
+  <li><strong>Work with creators.</strong> Send gear to rave TikTokers or Instagram creators you actually like. If they post about it on their own sites or link trees, great. Just make sure any paid or gifted posts are disclosed.</li>
+  <li><strong>Vend and get named.</strong> Festivals and promoters often list vendors on their sites or socials. Ask to be included, and link back to that page from your own site.</li>
+  <li><strong>Support the community.</strong> Sponsoring a local rave meetup, a kandi-making night or a harm reduction table often earns a thank-you link and goodwill.</li>
+  <li><strong>Make something worth linking to.</strong> A sizing guide for rave outfits, a festival packing checklist or a behind-the-scenes post about your food truck gives other sites a reason to link to you.</li>
+  <li><strong>Pitch local press.</strong> Local news and city blogs love stories about small businesses at big events.</li>
+</ul>
+
+<h2>Festival food vendors: this applies to you too</h2>
+<p>If you run a food truck or vendor booth, festival organizers often search you up before they book you. A website with a few real features and mentions, plus links from event pages you've worked, looks a lot more established than an Instagram page alone. Keep a "Featured In" or "Where We've Served" section on your site and link to each one.</p>
+
+<h2>How to work with PLURGASM</h2>
+<p>PLURGASM covers US festivals, rave culture and the brands that keep the scene going. Here's how you can get in front of our readers:</p>
+<ul>
+  <li><strong>Free brand directory listing.</strong> <a href="/submit">Submit your brand</a> for a free review. If it's a fit for the rave community, we'll add you to our <a href="/brands">brand directory</a> with a link to your site.</li>
+  <li><strong>Paid features and partner tiers.</strong> Want more visibility? Our paid options include featured placements and festival spotlight articles. Paid links are marked as sponsored, as Google requires. You still get exposure to ravers, a link people can click, and content you can share on your own channels. See <a href="/partners">Partner With Us</a>.</li>
+  <li><strong>Write for us.</strong> Have a story about rave culture, festival life or the scene? <a href="/submit-article">Pitch us an article</a>. We publish pieces on their merit, not as link placements.</li>
+</ul>
+<p>We'll always be upfront about what we can and can't do. We can't get you booked at a festival or guarantee a Google ranking. What we can do is put your brand in front of people who love this scene.</p>
+
+<h3>Sources</h3>
+<ol class="sources">
+<li id="src-1">Google Search Central, "SEO link best practices for Google": <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener">developers.google.com</a></li>
+<li id="src-2">Google Search Central, "Spam policies for Google web search" (Link spam): <a href="https://developers.google.com/search/docs/essentials/spam-policies#link-spam" target="_blank" rel="noopener">developers.google.com</a></li>
+<li id="src-3">Google Search Central, "Qualify your outbound links to Google": <a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links" target="_blank" rel="noopener">developers.google.com</a></li>
+</ol>
+`
+  },
   {
     id: 'this-month-in-edm-november-2026',
     title: 'This Month in EDM: November 2026',
