@@ -173,7 +173,8 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   Filter chips only appear for tags, states and organizers that exist in the data.
 - **Brands** (`PLURGASM_DATA.brands`): `id, name, badge, cat, badgeCls, priceCls, price, ship, loc,
   style, tags[], desc, ig, url, featured, sortOrder`. Optional: `logo` (img URL; falls back to `badge`
-  on error), `note`, `warning`, `amazonAffiliate` (set `true` when `url` is an Amazon Associates link: both
+  on error), `logoBlend` (CSS `mix-blend-mode` for that logo only, e.g. `'screen'` for art on a black
+  background; homepage card and modal), `note`, `warning`, `amazonAffiliate` (set `true` when `url` is an Amazon Associates link: both
   brand modals, in main.js and brand-ui.js, then show the disclosure and mark the link `rel="sponsored"`).
   ⚠️ **`id` is required** — brand cards call `openBrandModal('${b.id}')`
   and the modal does `BRANDS.find(x => x.id === id)`; a brand with no `id` won't open. (Some legacy

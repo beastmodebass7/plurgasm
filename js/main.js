@@ -589,7 +589,7 @@ function renderBrands(cat) {
   grid.innerHTML = visible.map(b => {
     const catLabel = (CATEGORIES.find(c => c.id === b.cat) || {}).label || b.cat;
     const badgeHTML = b.logo
-      ? `<img src="${b.logo}" alt="${b.name}" style="width:100%;height:100%;object-fit:contain;padding:4px;" onerror="this.style.display='none';this.parentElement.innerHTML='${b.badge}';">`
+      ? `<img src="${b.logo}" alt="${b.name}" style="width:100%;height:100%;object-fit:contain;padding:4px;${b.logoBlend ? `mix-blend-mode:${b.logoBlend};` : ''}" onerror="this.style.display='none';this.parentElement.innerHTML='${b.badge}';">`
       : b.badge;
     return `
     <div class="brand-card${b.featured ? ' brand-card-featured' : ''}" onclick="openBrandModal('${b.id}')">
@@ -672,7 +672,7 @@ function openBrandModal(id) {
   const catLabel  = (CATEGORIES.find(c => c.id === b.cat) || {}).label || b.cat;
 
   const modalBadgeHTML = b.logo
-    ? `<img src="${b.logo}" alt="${b.name}" style="width:100%;height:100%;object-fit:contain;padding:4px;" onerror="this.style.display='none';this.parentElement.innerHTML='${b.badge}';">`
+    ? `<img src="${b.logo}" alt="${b.name}" style="width:100%;height:100%;object-fit:contain;padding:4px;${b.logoBlend ? `mix-blend-mode:${b.logoBlend};` : ''}" onerror="this.style.display='none';this.parentElement.innerHTML='${b.badge}';">`
     : b.badge;
   document.getElementById('brand-modal-content').innerHTML = `
     <div class="bm-header">
