@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script src="/js/festival-map.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Flow Star Tutorial Guide: Every Trick from Beginner to Advanced","description":"The complete flow star trick progression, from your first Pizza Toss to advanced barrel rolls and color switches, plus the master video library to learn every…","inLanguage":"en","image":["https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80"],"datePublished":"2026-06-16","dateModified":"2026-06-16","author":{"@type":"Organization","name":"PLURGASM","url":"https://plurgasm.com"},"publisher":{"@type":"Organization","name":"PLURGASM","url":"https://plurgasm.com","logo":{"@type":"ImageObject","url":"https://plurgasm.com/favicon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://plurgasm.com/posts/flowstar-guide/"},"articleSection":"Culture","wordCount":585,"url":"https://plurgasm.com/posts/flowstar-guide/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Flow Star Tutorial Guide: Every Trick from Beginner to Advanced","description":"The complete flow star trick progression, from your first Pizza Toss to advanced barrel rolls and color switches, plus the master video library to learn every…","inLanguage":"en","image":["https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80"],"datePublished":"2026-06-16","dateModified":"2026-06-16","author":{"@type":"Organization","name":"PLURGASM","url":"https://plurgasm.com"},"publisher":{"@type":"Organization","name":"PLURGASM","url":"https://plurgasm.com","logo":{"@type":"ImageObject","url":"https://plurgasm.com/favicon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://plurgasm.com/posts/flowstar-guide/"},"articleSection":"Culture","wordCount":648,"url":"https://plurgasm.com/posts/flowstar-guide/"}</script>
 <script>window.PLURGASM_POST_ID="flowstar-guide";</script>
 </head>
 <body>
@@ -68,12 +68,29 @@
     <div style="display:flex;align-items:center;gap:10px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:40px;flex-wrap:wrap;">
       <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">By PLURGASM</span>
       <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--cyan);">@plurgasm</span>
-      <span class="read-time-badge">⏱ 3 min read</span>
+      <span class="read-time-badge">⏱ 4 min read</span>
       <button class="share-btn" onclick="sharePost()" style="margin-left:auto;">Share Article</button>
     </div>
 
     <div id="post-body" class="post-body">
     <p>Of all the flow props, the flow star might be the most beginner-friendly and the most addictive. It is a soft, weighted fabric prop you spin from the wrist, letting momentum and gravity carry it as it folds, floats, and glides through the air. The modern flow star grew out of Chinese handkerchief spinning and took off after catching on in Spain in the 2010s, and today it is one of the fastest-spreading props in the festival scene.</p>
+    <aside class="squid-deal" aria-label="Trippy Squid flowstar discount">
+      <div class="squid-deal__inner">
+        <span class="squid-deal__badge">Plurgasm reader deal</span>
+        <img loading="lazy" class="squid-deal__logo" src="/images/brands/trippysquid.webp" alt="Trippy Squid" width="600" height="300">
+        <p class="squid-deal__title">Need a star? Get <span>10% off</span> at Trippy Squid</p>
+        <p class="squid-deal__sub">Handmade, UV-reactive flowstars from a founder-run Seattle brand. Free US shipping.</p>
+        <div class="squid-deal__actions">
+          <button type="button" class="squid-deal__code" data-copy="PLURGASM" aria-label="Copy discount code PLURGASM">
+            <span class="squid-deal__code-label">Code</span>
+            <strong>PLURGASM</strong>
+            <span class="squid-deal__copy" data-copied="Copied!">Tap to copy</span>
+          </button>
+          <a class="squid-deal__cta" href="https://trippysquid.com/?ref=Plurgasm" target="_blank" rel="noopener sponsored" data-deal="trippysquid-top">Shop flowstars &rarr;</a>
+        </div>
+        <p class="squid-deal__note">Affiliate link. Plurgasm earns a small commission at no extra cost to you.</p>
+      </div>
+    </aside>
     <p>The best part: you get instant fun on day one, but the trick ceiling is sky-high. Below is the full progression, from your first Pizza Toss to advanced barrel rolls and color switches, so you always know what to learn next.</p>
 
     <h2>The Master Class: The Flowstar Tricktionary</h2>
@@ -179,6 +196,7 @@
 
     <h2>How to Use This Progression</h2>
     <p>Work top to bottom. Nail the beginner foundations &mdash; the tosses, spins, basic figure 8s and color switches &mdash; before chasing the flashy advanced combos, because almost everything later is built from those fundamentals. Practice with both hands, ride the momentum instead of forcing it, and film yourself to catch what to clean up.</p>
+    <p class="squid-deal-inline">Still need your first star? <a href="https://trippysquid.com/?ref=Plurgasm" target="_blank" rel="noopener sponsored" data-deal="trippysquid-end">Trippy Squid</a> makes handmade UV flowstars, and code <strong>PLURGASM</strong> takes 10% off. (Affiliate link.)</p>
   </div>
   </div>
 
@@ -694,5 +712,27 @@ function sharePost() {
 </script>
 
 <div id="site-bottom-nav"></div>
+<script>
+/* Partner deal cards in post bodies: copy-to-clipboard code + GA click tracking. */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-copy]');
+  if (btn) {
+    const code = btn.getAttribute('data-copy');
+    const done = () => {
+      btn.classList.add('is-copied');
+      const label = btn.querySelector('[data-copied]');
+      if (label) { label.dataset.orig = label.dataset.orig || label.textContent; label.textContent = label.dataset.copied; }
+      setTimeout(() => { btn.classList.remove('is-copied'); if (label) label.textContent = label.dataset.orig; }, 2000);
+    };
+    try { navigator.clipboard.writeText(code).then(done, done); } catch (err) { done(); }
+    try { if (window.gtag) gtag('event', 'deal_code_copy', { code: code, post: window.PLURGASM_POST_ID || '' }); } catch (err) {}
+    return;
+  }
+  const deal = e.target.closest('a[data-deal]');
+  if (deal) {
+    try { if (window.gtag) gtag('event', 'deal_click', { deal: deal.getAttribute('data-deal'), post: window.PLURGASM_POST_ID || '' }); } catch (err) {}
+  }
+});
+</script>
 </body>
 </html>

@@ -1787,6 +1787,23 @@ PLURGASM_DATA.blogPosts = [
     featured: false,
     body: `
     <p>Of all the flow props, the flow star might be the most beginner-friendly and the most addictive. It is a soft, weighted fabric prop you spin from the wrist, letting momentum and gravity carry it as it folds, floats, and glides through the air. The modern flow star grew out of Chinese handkerchief spinning and took off after catching on in Spain in the 2010s, and today it is one of the fastest-spreading props in the festival scene.</p>
+    <aside class="squid-deal" aria-label="Trippy Squid flowstar discount">
+      <div class="squid-deal__inner">
+        <span class="squid-deal__badge">Plurgasm reader deal</span>
+        <img class="squid-deal__logo" src="/images/brands/trippysquid.webp" alt="Trippy Squid" width="600" height="300">
+        <p class="squid-deal__title">Need a star? Get <span>10% off</span> at Trippy Squid</p>
+        <p class="squid-deal__sub">Handmade, UV-reactive flowstars from a founder-run Seattle brand. Free US shipping.</p>
+        <div class="squid-deal__actions">
+          <button type="button" class="squid-deal__code" data-copy="PLURGASM" aria-label="Copy discount code PLURGASM">
+            <span class="squid-deal__code-label">Code</span>
+            <strong>PLURGASM</strong>
+            <span class="squid-deal__copy" data-copied="Copied!">Tap to copy</span>
+          </button>
+          <a class="squid-deal__cta" href="https://trippysquid.com/?ref=Plurgasm" target="_blank" rel="noopener sponsored" data-deal="trippysquid-top">Shop flowstars &rarr;</a>
+        </div>
+        <p class="squid-deal__note">Affiliate link. Plurgasm earns a small commission at no extra cost to you.</p>
+      </div>
+    </aside>
     <p>The best part: you get instant fun on day one, but the trick ceiling is sky-high. Below is the full progression, from your first Pizza Toss to advanced barrel rolls and color switches, so you always know what to learn next.</p>
 
     <h2>The Master Class: The Flowstar Tricktionary</h2>
@@ -1892,6 +1909,7 @@ PLURGASM_DATA.blogPosts = [
 
     <h2>How to Use This Progression</h2>
     <p>Work top to bottom. Nail the beginner foundations &mdash; the tosses, spins, basic figure 8s and color switches &mdash; before chasing the flashy advanced combos, because almost everything later is built from those fundamentals. Practice with both hands, ride the momentum instead of forcing it, and film yourself to catch what to clean up.</p>
+    <p class="squid-deal-inline">Still need your first star? <a href="https://trippysquid.com/?ref=Plurgasm" target="_blank" rel="noopener sponsored" data-deal="trippysquid-end">Trippy Squid</a> makes handmade UV flowstars, and code <strong>PLURGASM</strong> takes 10% off. (Affiliate link.)</p>
   `
   },
 

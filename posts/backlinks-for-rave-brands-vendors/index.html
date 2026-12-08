@@ -645,5 +645,27 @@ function sharePost() {
 </script>
 
 <div id="site-bottom-nav"></div>
+<script>
+/* Partner deal cards in post bodies: copy-to-clipboard code + GA click tracking. */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-copy]');
+  if (btn) {
+    const code = btn.getAttribute('data-copy');
+    const done = () => {
+      btn.classList.add('is-copied');
+      const label = btn.querySelector('[data-copied]');
+      if (label) { label.dataset.orig = label.dataset.orig || label.textContent; label.textContent = label.dataset.copied; }
+      setTimeout(() => { btn.classList.remove('is-copied'); if (label) label.textContent = label.dataset.orig; }, 2000);
+    };
+    try { navigator.clipboard.writeText(code).then(done, done); } catch (err) { done(); }
+    try { if (window.gtag) gtag('event', 'deal_code_copy', { code: code, post: window.PLURGASM_POST_ID || '' }); } catch (err) {}
+    return;
+  }
+  const deal = e.target.closest('a[data-deal]');
+  if (deal) {
+    try { if (window.gtag) gtag('event', 'deal_click', { deal: deal.getAttribute('data-deal'), post: window.PLURGASM_POST_ID || '' }); } catch (err) {}
+  }
+});
+</script>
 </body>
 </html>
