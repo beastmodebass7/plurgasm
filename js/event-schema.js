@@ -106,7 +106,14 @@
     if (AVAILABILITY[t.status]) offer.availability = AVAILABILITY[t.status];
     if (t.onSale) offer.validFrom = t.onSale;
     // Only a price stored in data.js and checked against an official source.
-    if (typeof t.price === 'number') { offer.price = t.price; offer.priceCurrency = 'USD'; }
+    // Currency comes from tickets.currency. USD is assumed only when the event is
+    // in the US or has no known country; a non-US event with no currency gets no price.
+    if (typeof t.price === 'number') {
+      var country = place(f).address.addressCountry;
+      var currency = /^[A-Z]{3}$/.test(t.currency || '') ? t.currency
+        : (!country || country === 'US') ? 'USD' : '';
+      if (currency) { offer.price = t.price; offer.priceCurrency = currency; }
+    }
     return offer;
   }
 
