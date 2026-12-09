@@ -5510,3 +5510,23 @@ a.fci-name:hover, a.cal-name:hover { color: var(--cyan); }
   .squid-deal, .squid-deal::before, .squid-deal__inner::after,
   .squid-deal__logo, .post-body a.squid-deal__cta { animation: none; }
 }
+
+/* Blog posts: affiliate disclosure box + neon CTA button */
+.post-body > p.disclosure {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 1.8em;
+}
+.post-body a.btn {
+  display: inline-block; text-decoration: none;
+  font: 12px var(--mono); letter-spacing: 2px; text-transform: uppercase;
+  color: #06060c; background: #00e5ff; border-radius: 6px; padding: 12px 22px;
+  box-shadow: 0 0 18px rgba(0,229,255,0.35);
+  transition: background .2s, box-shadow .2s, transform .2s;
+}
+.post-body a.btn:hover { background: #fff; color: #06060c; box-shadow: 0 0 26px rgba(0,229,255,0.6); transform: translateY(-2px); }
