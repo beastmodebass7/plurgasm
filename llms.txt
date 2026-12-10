@@ -23,6 +23,7 @@ Plurgasm is a guide to the American rave and electronic music scene. It maps out
 ## Blog Posts
 
 <!-- GEN:LLMS-POSTS -->
+- [January 2027 Raves: Every Big US Event to Start the Year](https://plurgasm.com/posts/january-2027-raves/): January is not a dead month. New Year's Day at Countdown and Proper, a hard techno takeover in San Francisco, and two rave cruises out of Miami. Dates, lineups and what you need to know.
 - [PLURGASM Picks on Temu: Rave Gear Without the Markup](https://plurgasm.com/posts/plurgasm-temu-rave-picks/): Tons of ravers already shop Temu. We dug through the noise and built a storefront of well-reviewed rave pieces so you can skip the scroll and the markup.
 - [Backlinks for Rave Brands and Vendors: How to Earn Good Ones](https://plurgasm.com/posts/backlinks-for-rave-brands-vendors/): What backlinks are, why they matter, and how rave brands and festival vendors can earn good ones without getting into trouble with Google.
 - [This Month in EDM: November 2026](https://plurgasm.com/posts/this-month-in-edm-november-2026/): John Summit doubles up at the LA Coliseum, Spotify fights AI fakes, Justice scores GTA VI, Armin Only returns and more. Here's everything that mattered in dance music this November.

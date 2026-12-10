@@ -276,6 +276,107 @@ const BRANDS = [
 ];
 
 PLURGASM_DATA.blogPosts = [
+  {
+    id: 'january-2027-raves',
+    title: 'January 2027 Raves: Every Big US Event to Start the Year',
+    seoTitle: 'January 2027 Raves: Every Big US Rave and Festival',
+    slug: 'january-2027-raves',
+    author: 'PLURGASM',
+    authorHandle: '@plurgasm',
+    date: '2026-12-10',
+    category: 'festival-news',
+    coverImage: '/images/blog/january-2027-raves.webp',
+    excerpt: 'January is not a dead month. New Year\'s Day at Countdown and Proper, a hard techno takeover in San Francisco, and two rave cruises out of Miami. Dates, lineups and what you need to know.',
+    published: true,
+    featured: true,
+    body: `
+<p>Most people think rave season shuts down after New Year's Eve. It doesn't. January 2027 opens with two festivals still going on New Year's Day, then a hard techno takeover in San Francisco, and it ends with back-to-back rave cruises out of Miami. Here is every big US event this January, with dates, lineups and what to know before you go.</p>
+<p>Still planning New Year's Eve? Our <a href="/posts/december-2026-raves-nye-festivals/">December 2026 rave guide</a> covers every NYE festival in the country.</p>
+
+<div class="post-toc">
+  <p class="post-toc-title">In This Guide</p>
+  <ul>
+    <li><a href="#at-a-glance">At a Glance</a></li>
+    <li><a href="#new-years-day">New Year's Day</a></li>
+    <li><a href="#fresh-start">Fresh Start x Teletech</a></li>
+    <li><a href="#rave-cruises">Rave Cruise Season</a></li>
+    <li><a href="#worth-the-trip">Worth the Trip: Igloofest</a></li>
+    <li><a href="#january-tips">January Rave Tips</a></li>
+  </ul>
+</div>
+
+<h2 id="at-a-glance">At a Glance</h2>
+<table class="sch-table">
+  <thead><tr><th>Dates</th><th>Event</th><th>City</th><th>Top of the Bill</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Dates">Jan 1</td><td data-l="Event">Countdown NYE (Day 2)</td><td data-l="City">San Bernardino, CA</td><td data-l="Top of the Bill">Alesso, Marshmello, Seven Lions, TroyBoi</td></tr>
+    <tr><td data-l="Dates">Jan 1</td><td data-l="Event">Proper NYE / NYD (Day 2)</td><td data-l="City">San Diego, CA</td><td data-l="Top of the Bill">FISHER, Kaskade, Lane 8, Sara Landry</td></tr>
+    <tr><td data-l="Dates">Jan 2</td><td data-l="Event">Fresh Start x Teletech</td><td data-l="City">San Francisco, CA</td><td data-l="Top of the Bill">I Hate Models, Eli Brown, Nico Moreno, Kruelty</td></tr>
+    <tr><td data-l="Dates">Jan 21–25</td><td data-l="Event">Groove Cruise Miami</td><td data-l="City">Miami, FL (at sea)</td><td data-l="Top of the Bill">Adam Beyer, Eli Brown, KETTAMA, BUNT., Disco Lines</td></tr>
+    <tr><td data-l="Dates">Jan 26–31</td><td data-l="Event">EDSea</td><td data-l="City">Miami, FL (at sea)</td><td data-l="Top of the Bill">Fatboy Slim, SLANDER, NGHTMRE, Boys Noize</td></tr>
+  </tbody>
+</table>
+<p>Every event here is also on the <a href="/calendar">PLURGASM festival calendar</a>, where you can filter by month, region or sound.</p>
+
+<h2 id="new-years-day">New Year's Day</h2>
+<p>Two of California's biggest NYE festivals now run a second day, so your first rave of 2027 can happen on January 1.</p>
+
+<h3>Countdown NYE: January 1, San Bernardino</h3>
+<p>Insomniac expanded Countdown back to two days this year, the first time since 2023, and moved it home to the NOS Events Center.<sup class="fn"><a href="#src-1">[1]</a></sup> The January 1 bill is a big one. Alesso, Marshmello, Seven Lions, Flosstradamus and TroyBoi top the day, with BUNT., Jessica Audiffred, Space Laces, Ranger Trucco and Of The Trees also on the schedule.<sup class="fn"><a href="#src-2">[2]</a></sup> Two-day GA, GA+ and VIP passes are sold through Front Gate.<sup class="fn"><a href="#src-2">[2]</a></sup> It is 18+.<sup class="fn"><a href="#src-3">[3]</a></sup></p>
+<p><strong>Best for:</strong> Bass and big-room fans who want one more mainstage day before the holidays end.</p>
+
+<h3>Proper NYE / NYD: January 1, San Diego</h3>
+<p>FNGRS CRSSD's two-day party at Petco Park leans house and techno. The full bill includes FISHER, Kaskade, Lane 8, Sara Landry, I Hate Models, Green Velvet, Eli Brown and a Cloonee, KETTAMA and Josh Baker b3b.<sup class="fn"><a href="#src-4">[4]</a></sup><sup class="fn"><a href="#src-5">[5]</a></sup> New Year's Day runs 2 p.m. to 10 p.m., and the event is 21+.<sup class="fn"><a href="#src-6">[6]</a></sup></p>
+<p><strong>Best for:</strong> House heads who want a daytime set under the San Diego skyline.</p>
+
+<h2 id="fresh-start">Fresh Start x Teletech: January 2, San Francisco</h2>
+<p>This is the new one to watch. San Francisco's Fresh Start, which has run New Year's parties at The Midway since 2019, teamed up with hard techno brand Teletech for a single day on January 2.<sup class="fn"><a href="#src-7">[7]</a></sup> The party spreads across three venues: Pier 80 Warehouse, The Midway and 888 Garage.<sup class="fn"><a href="#src-8">[8]</a></sup></p>
+<p>The lineup is heavy. I Hate Models, Eli Brown, Nico Moreno, Kruelty, Restricted, Onlynumbers and MADGRRL are all booked, and Samuel Moriero makes his San Francisco debut.<sup class="fn"><a href="#src-7">[7]</a></sup> A mystery artist is still under wraps.<sup class="fn"><a href="#src-8">[8]</a></sup></p>
+<p><strong>Best for:</strong> Anyone who wants to start 2027 at 150 BPM. Check the age policy on the ticket page before you buy.</p>
+
+<h2 id="rave-cruises">Rave Cruise Season</h2>
+<p>The last two weeks of January belong to the boats. Two festivals at sea leave Miami just days apart.</p>
+
+<h3>Groove Cruise Miami: January 21–25</h3>
+<p>Groove Cruise, which calls itself the world's largest floating music festival, sails on Royal Caribbean's Allure of the Seas.<sup class="fn"><a href="#src-9">[9]</a></sup> This year's stop is Royal Beach Club on Paradise Island in the Bahamas, Royal Caribbean's new private beach.<sup class="fn"><a href="#src-10">[10]</a></sup> Adam Beyer, Eli Brown and KETTAMA lead the techno side, while BUNT. and Disco Lines bring the feel-good house.<sup class="fn"><a href="#src-9">[9]</a></sup></p>
+<p>Here is the catch: it is sold out. Every cabin was gone 11 months early, before a single artist was named. Groove Cruise runs paid priority and free waitlists if you still want a shot.<sup class="fn"><a href="#src-9">[9]</a></sup></p>
+
+<h3>EDSea: January 26–31</h3>
+<p>Insomniac's EDC at sea skipped 2026 entirely and moved to January for steadier weather.<sup class="fn"><a href="#src-11">[11]</a></sup> The fourth sailing leaves Miami on the Norwegian Joy, runs nine stages and stops at Harvest Caye in Belize.<sup class="fn"><a href="#src-12">[12]</a></sup> The lineup mixes bass and house: Fatboy Slim, SLANDER, NGHTMRE, San Holo, Crankdat, Chris Lorenzo, Tape B, Matroda, Boys Noize, Walker &amp; Royce and ACRAZE.<sup class="fn"><a href="#src-12">[12]</a></sup> It is 21+.<sup class="fn"><a href="#src-13">[13]</a></sup></p>
+<p>The ship was full when the lineup dropped, but cabins sometimes open up through Insomniac's First Available Program before sail date.<sup class="fn"><a href="#src-12">[12]</a></sup></p>
+<p><strong>Which boat?</strong> Groove Cruise is the move for house and techno. EDSea is the one if you want SLANDER and bass drops on the pool deck.</p>
+
+<h2 id="worth-the-trip">Worth the Trip: Igloofest</h2>
+<p>If you can handle the cold, Montreal's <a href="/festivals/igloofest">Igloofest</a> runs outdoors in the Old Port from January 14 to February 6.<sup class="fn"><a href="#src-14">[14]</a></sup> January nights include Kaytranada on opening night (Jan 14), James Hype (Jan 15), Chris Lorenzo (Jan 16), Fatboy Slim (Jan 21), KETTAMA (Jan 22), Ninajirachi (Jan 23), Mosimann (Jan 28) and deadmau5 (Jan 30).<sup class="fn"><a href="#src-14">[14]</a></sup> Snowsuits are basically the dress code.</p>
+
+<h2 id="january-tips">January Rave Tips</h2>
+<ul>
+  <li><strong>Pace yourself after NYE.</strong> Back-to-back nights on December 31 and January 1 are a lot. Sleep, eat a real meal and drink water between days.</li>
+  <li><strong>On a cruise, the sun is the sneaky part.</strong> Pool decks and beach days add sun and heat on top of late nights. Wear sunscreen, keep water on you and take breaks in the shade.</li>
+  <li><strong>At a winter outdoor event, dress in layers.</strong> Cold hides how much you're sweating, and dehydration can still happen. Keep your hands and feet warm and know where the warming areas are.</li>
+  <li><strong>Find medical and harm reduction first.</strong> Every big event has a medical tent. Know where it is before the headliner, and never let a friend go it alone. Our <a href="/safety">safety guide</a> has more.</li>
+</ul>
+<p>That's January. February picks up with even more festivals, so keep an eye on the <a href="/calendar">calendar</a>. See you on the dance floor.</p>
+
+<h3>Sources</h3>
+<ol class="sources">
+<li id="src-1">Insomniac, "Countdown NYE Will Expand to Two Days and Return to NOS Event Center for 2026 Festival": <a href="https://press.insomniac.com/blog/countdown-nye-will-expand-to-two-days-and-return-to-nos-event-center-for-2026-festival" target="_blank" rel="noopener">press.insomniac.com</a></li>
+<li id="src-2">EDM Identity, "The Countdown NYE 2026 Lineup by Day Has Landed": <a href="https://edmidentity.com/2026/11/02/countdown-nye-2026-lineup-by-day/" target="_blank" rel="noopener">edmidentity.com</a></li>
+<li id="src-3">Insomniac, Countdown event listing: <a href="https://www.insomniac.com/events/our-world/countdown/" target="_blank" rel="noopener">insomniac.com</a></li>
+<li id="src-4">EDM Identity, "PROPER NYE/NYD 2026 Lineup: Lane 8, Cloonee, Sara Landry, and More": <a href="https://edmidentity.com/2026/09/01/proper-nye-nyd-2026-lineup/" target="_blank" rel="noopener">edmidentity.com</a></li>
+<li id="src-5">EDM Identity, "PROPER NYE/NYD Reveals Phase Two Lineup for 2026 Edition": <a href="https://edmidentity.com/2026/10/15/proper-nye-nyd-2026-phase-2-lineup/" target="_blank" rel="noopener">edmidentity.com</a></li>
+<li id="src-6">KPBS, "FNGRS CRSSD presents PROPER NYE/NYD 2027": <a href="https://www.kpbs.org/events/ongoing/fngrs-crssd-presents-proper-nye-nyd-2027" target="_blank" rel="noopener">kpbs.org</a></li>
+<li id="src-7">EDM Identity, "Fresh Start x Teletech 2027 Announces Massive Hard Techno Lineup": <a href="https://edmidentity.com/2026/09/15/fresh-start-x-teletech-2027-lineup/" target="_blank" rel="noopener">edmidentity.com</a></li>
+<li id="src-8">EDM.com, "Teletech and Fresh Start to Kick Off 2027 With Massive Techno Takeover in San Francisco": <a href="https://edm.com/events/teletech-fresh-start-takeover-san-francisco-2027-lineup/" target="_blank" rel="noopener">edm.com</a></li>
+<li id="src-9">Groove Cruise, "Set Sail with the Sound of 2027: Groove Cruise Lineup Revealed": <a href="https://www.groovecruise.com/blog/groove-cruise-2027-lineup-announcement" target="_blank" rel="noopener">groovecruise.com</a></li>
+<li id="src-10">Groove Cruise, 2027 itinerary: <a href="https://www.groovecruise.com/itinerary-2027" target="_blank" rel="noopener">groovecruise.com</a></li>
+<li id="src-11">EDM Identity, "EDSea to Skip 2026, Will Return in 2027 with January Dates": <a href="https://edmidentity.com/?p=270352" target="_blank" rel="noopener">edmidentity.com</a></li>
+<li id="src-12">EDM.com, "Boys Noize, Fatboy Slim, NGHTMRE and More Setting Sail for EDSea 2027": <a href="https://edm.com/events/edsea-lineup-2027" target="_blank" rel="noopener">edm.com</a></li>
+<li id="src-13">Insomniac, Miami 21+ festival listings (EDSea 2027): <a href="https://www.insomniac.com/events/miami-fl/21/" target="_blank" rel="noopener">insomniac.com</a></li>
+<li id="src-14">The Music Universe, "Igloofest Unleashes 2027 Montreal Lineup": <a href="https://themusicuniverse.com/igloofest-unleashes-2027-montreal-lineup/" target="_blank" rel="noopener">themusicuniverse.com</a></li>
+</ol>
+`
+  },
 {
   id: 'plurgasm-temu-rave-picks',
   title: 'PLURGASM Picks on Temu: Rave Gear Without the Markup',
@@ -415,7 +516,7 @@ PLURGASM_DATA.blogPosts = [
     coverImage: '/images/blog/this-month-in-edm-november-2026.webp',
     excerpt: 'John Summit doubles up at the LA Coliseum, Spotify fights AI fakes, Justice scores GTA VI, Armin Only returns and more. Here\'s everything that mattered in dance music this November.',
     published: true,
-    featured: true,
+    featured: false,
     body: `
 <p>November was a big month for dance music. A house DJ is now selling out stadiums, the biggest video game in years shipped with an electronic score, and two of the scene's legends got major news. Here's your recap of what mattered this month.</p>
 
