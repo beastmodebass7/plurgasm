@@ -308,6 +308,14 @@ select option { background: #15152a; color: var(--white); }
   opacity: 0.88;
   box-shadow: 0 0 40px rgba(0,229,255,0.2);
 }
+.submit-btn:disabled { opacity: 0.5; cursor: wait; box-shadow: none; }
+.submit-error {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--pink);
+  line-height: 1.6;
+  margin-top: 16px;
+}
 .submit-note {
   font-family: 'DM Mono', monospace;
   font-size: 10px;
@@ -432,8 +440,17 @@ footer {
     <div class="form-card" id="form-card">
       <form id="submit-form" onsubmit="handleSubmit(event)">
 
+        <input type="hidden" name="_subject" value="PLURGASM: New Brand Submission">
+        <input type="hidden" name="form_type" value="brand-submission">
+        <!-- Honeypot: bots fill this, Formspree ignores the submission -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
         <div class="form-section">
           <p class="form-section-title"><span>01</span> Brand Info</p>
+          <div class="form-row">
+            <label for="sb-email">Your email <span class="req">*</span></label>
+            <input type="email" id="sb-email" name="email" placeholder="we'll only use this to follow up" autocomplete="email" required>
+          </div>
           <div class="form-grid-2">
             <div class="form-row">
               <label for="sb-name">Brand Name <span class="req">*</span></label>
@@ -525,6 +542,7 @@ footer {
           <button type="submit" class="submit-btn">Submit for Review →</button>
           <p class="submit-note">We review all submissions manually.<br>No spam, no dropshippers, no fast fashion.</p>
         </div>
+        <p class="submit-error" id="submit-error" role="alert" hidden>Something went wrong. Please try again, or email beastmodebass7@gmail.com.</p>
 
       </form>
     </div>
@@ -562,24 +580,48 @@ footer {
 </footer>
 
 <script>
-function handleSubmit(e) {
+async function handleSubmit(e) {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target));
+  const form = e.target;
+  const btn = form.querySelector('.submit-btn');
+  const error = document.getElementById('submit-error');
+  const btnText = btn.textContent;
 
-  // Save to localStorage so admin panel can review later
-  const submissions = JSON.parse(localStorage.getItem('pg_submissions') || '[]');
-  submissions.push({
-    id: 'sub-' + Date.now(),
-    submittedAt: new Date().toISOString(),
-    status: 'pending',
-    ...data
-  });
-  localStorage.setItem('pg_submissions', JSON.stringify(submissions));
+  error.hidden = true;
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
 
-  // Show success
-  document.getElementById('form-card').style.display = 'none';
-  document.getElementById('success-msg').style.display = 'block';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  try {
+    const data = Object.fromEntries(new FormData(form));
+
+    // Save to localStorage so admin panel can review later
+    const submissions = JSON.parse(localStorage.getItem('pg_submissions') || '[]');
+    submissions.push({
+      id: 'sub-' + Date.now(),
+      submittedAt: new Date().toISOString(),
+      status: 'pending',
+      ...data
+    });
+    localStorage.setItem('pg_submissions', JSON.stringify(submissions));
+
+    // Send to Formspree
+    const response = await fetch('https://formspree.io/f/mlgvqnoj', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error('Formspree responded ' + response.status);
+
+    document.getElementById('form-card').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof gtag === 'function') gtag('event', 'brand_submit');
+  } catch (err) {
+    console.error('Brand submission failed:', err);
+    btn.disabled = false;
+    btn.textContent = btnText;
+    error.hidden = false;
+  }
 }
 </script>
 <script>
