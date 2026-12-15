@@ -1308,7 +1308,7 @@ function renderBlog() {
       <a class="blog-feat" href="/posts/${featured.id}/">
         <div class="blog-feat-img">
           ${featured.coverImage
-            ? `<img src="${featured.coverImage}" alt="${featured.title}">`
+            ? `<img src="${featured.coverImage}" alt="${featured.title}" onerror="this.remove()">`
             : `<div class="blog-feat-placeholder"
                 style="background:linear-gradient(135deg,${color(featured)}18,transparent);">
                 <span style="font-family:'Bebas Neue',sans-serif;font-size:80px;
@@ -1340,7 +1340,7 @@ function renderBlog() {
           <a class="blog-thumb" href="/posts/${p.id}/">
             <div class="blog-thumb-img">
               ${p.coverImage
-                ? `<img src="${p.coverImage}" alt="${p.title}">`
+                ? `<img src="${p.coverImage}" alt="${p.title}" onerror="this.remove()">`
                 : `<div class="blog-thumb-placeholder"
                     style="background:linear-gradient(135deg,${color(p)}18,transparent);">
                     <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;

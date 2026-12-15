@@ -158,7 +158,7 @@ function renderMoreCard(p, lang) {
       <a class="blog-card" href="${pathFor(p.id, lang)}">
         <div class="blog-card-top">
           ${p.coverImage
-            ? `<img src="${escAttr(absPath(p.coverImage))}" alt="${escAttr(plainText(p.title))}" class="blog-cover" loading="lazy">`
+            ? `<img src="${escAttr(absPath(p.coverImage))}" alt="${escAttr(plainText(p.title))}" class="blog-cover" loading="lazy" onerror="this.remove()">`
             : `<div class="blog-cover-placeholder" style="background:linear-gradient(135deg,${c}22,transparent);">
                 <span style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:${c};opacity:0.2;">${escText(l[0])}</span>
                </div>`}

@@ -277,6 +277,78 @@ const BRANDS = [
 
 PLURGASM_DATA.blogPosts = [
   {
+    id: 'tomorrowland-thailand-ticket-supplier-scam',
+    title: 'Tomorrowland Thailand Ticket Scam: Hundreds of Fans Left Without Passes as Losses Top 10 Million Baht',
+    seoTitle: 'Tomorrowland Thailand Ticket Scam: Fans Left Without Passes',
+    slug: 'tomorrowland-thailand-ticket-supplier-scam',
+    author: 'PLURGASM',
+    authorHandle: '@plurgasm',
+    date: '2026-12-14',
+    category: 'festival-news',
+    coverImage: '/images/blog/tomorrowland-thailand-ticket-supplier-scam.webp',
+    excerpt: 'A ticket supplier allegedly took full payment and never delivered hundreds of passes for Tomorrowland\'s first Asian edition. Here\'s what happened in Pattaya, who got burned, and how to protect yourself next year.',
+    published: true,
+    featured: true,
+    body: `<p>Tomorrowland's first full-scale Asian edition was supposed to be a victory lap. All 150,000 passes for the December 11 to 13 debut at Wisdom Valley, near Pattaya, sold out shortly after sales opened.<sup><a href="#src-10">[10]</a></sup> But in the days before the gates opened, a very different story was playing out at Pattaya City Police Station.</p>
+
+<p>Several event and travel companies say a third-party ticket supplier took their money and never delivered the passes. The result: hundreds of fans, many of them foreign tourists who had already flown in, arrived in Thailand with no way into the festival.</p>
+
+<h2>The 10 million baht complaint</h2>
+
+<p>Pattaya-based Zenith Global Events &amp; DMC filed a police complaint on December 9 against its supplier, GOD Solution, reporting losses of more than 10 million baht.<sup><a href="#src-1">[1]</a></sup> Speaking to reporters on December 10, Zenith director Silaporn Daowong said the company and a partner firm had paid the supplier in full for passes that were meant to go to hundreds of travel agents and foreign visitors.<sup><a href="#src-3">[3]</a></sup></p>
+
+<p>According to local reporting, the supplier missed its December 5 deadline for e-tickets, offered to hand over wristbands on December 9 and 10 instead, and then stopped answering calls around December 7.<sup><a href="#src-3">[3]</a></sup> Zenith says it is a victim too and has promised to refund its customers.<sup><a href="#src-1">[1]</a></sup></p>
+
+<h2>A second complaint: 1,300 tickets, 17.56 million baht</h2>
+
+<p>Zenith was not alone. Two other travel companies filed a separate complaint at the same station, saying they paid an agency 17.56 million baht (about US$540,000) for 1,300 Tomorrowland Thailand tickets.<sup><a href="#src-2">[2]</a></sup> One firm ordered 950 tickets, paid 12.8 million baht, and received none. The other ordered 350, paid 4.76 million baht, and received only 83. Some of the wristbands that did arrive carried names that did not match the buyers' details.<sup><a href="#src-2">[2]</a></sup> That report did not name the agency involved, and police said they were gathering evidence to trace the people responsible.<sup><a href="#src-2">[2]</a></sup></p>
+
+<h2>Indian tourists at the police station at 2:30am</h2>
+
+<p>The fallout hit fans directly. In the early hours of December 11, opening day, more than 20 Indian tourists went to Pattaya City Police Station to report that they had paid for Tomorrowland packages that never came through.<sup><a href="#src-4">[4]</a></sup> The group said they had each paid more than 50,000 baht to an agency before flying to Thailand.<sup><a href="#src-5">[5]</a></sup> On top of the tickets, they said they were now out their travel costs as well.<sup><a href="#src-4">[4]</a></sup></p>
+
+<h2>Facebook resale groups and gate scalpers</h2>
+
+<p>The supplier complaints were the biggest cases, but not the only ones. Thai and foreign fans reported sending money to sellers in Facebook buy-and-sell groups and never getting a ticket or a refund.<sup><a href="#src-9">[9]</a></sup> Over the festival weekend, a video of people offering tickets outside the sold-out venue also spread online, though reporters could not confirm whether those tickets were real.<sup><a href="#src-7">[7]</a></sup></p>
+
+<p>The Royal Thai Police warned fans not to buy from unverified sellers or social media accounts.<sup><a href="#src-6">[6]</a></sup> Tomorrowland Thailand had already told festivalgoers that passes bought through unauthorized channels could be cancelled or rejected.<sup><a href="#src-7">[7]</a></sup></p>
+
+<h2>Is Tomorrowland at fault?</h2>
+
+<p>Based on what has been reported so far, no. The complaints target third-party suppliers and agencies, and Tomorrowland itself has not been accused of wrongdoing.<sup><a href="#src-6">[6]</a></sup> These are still allegations under police investigation, and no charges had been reported at the time of writing.</p>
+
+<p>That does not make it hurt any less if you are the person standing in Pattaya with a flight receipt and no wristband.</p>
+
+<h2>How to avoid getting burned at Tomorrowland Thailand 2027</h2>
+
+<p>Thailand has a five-year deal to host the festival, so this will come up again.<sup><a href="#src-10">[10]</a></sup> A few rules that would have saved most of these fans:</p>
+
+<ul>
+  <li><strong>Buy from Tomorrowland or a reseller it lists as official.</strong> If a package seller cannot point you to their authorization on Tomorrowland's own site, walk away.</li>
+  <li><strong>Know that passes are personal.</strong> Tomorrowland Thailand passes are tied to a registered account and must match the holder's passport or ID at entry, so a "transfer" from a stranger in a Facebook group is not going to scan.<sup><a href="#src-8">[8]</a></sup></li>
+  <li><strong>Get your ticket before you book flights.</strong> If a travel package bundles the pass, ask for proof the pass is already in your name before paying in full.</li>
+  <li><strong>Skip the gate scalpers.</strong> Sold out means sold out. A wristband from a stranger outside the venue is a gamble you will probably lose.</li>
+  <li><strong>If you get scammed, document everything.</strong> Save bank transfer slips and chat logs, file a police report, and alert the festival.<sup><a href="#src-8">[8]</a></sup></li>
+</ul>
+
+<p>Tomorrowland's Asian debut was a massive moment for the scene. Let's make sure next year the only thing people lose is their voice on the Mainstage. PLUR.</p>
+
+<h2>Sources</h2>
+<ol class="sources">
+  <li id="src-1"><a href="https://thethaiger.com/news/national/tomorrowland-thailand-ticket-scam-tourists" target="_blank" rel="noopener">The Thaiger: Suspected scam leaves foreign tourists without Tomorrowland tickets</a></li>
+  <li id="src-2"><a href="https://thethaiger.com/news/pattaya/tomorrowland-ticket-complaint-pattaya-travel-firms" target="_blank" rel="noopener">The Thaiger: 2 travel firms report 17.56m baht loss over Tomorrowland tickets in Pattaya</a></li>
+  <li id="src-3"><a href="https://www.chiangraitimes.com/pattaya/tomorrowland-ticket-scam/" target="_blank" rel="noopener">Chiang Rai Times: Tomorrowland Ticket Scam: Firms Lose Millions of Baht</a></li>
+  <li id="src-4"><a href="https://www.khaosodenglish.com/news/2026/12/11/indian-tourists-report-tomorrowland-ticket-scam-in-pattaya/" target="_blank" rel="noopener">Khaosod English: More than 20 Indian tourists report Tomorrowland ticket scam in Pattaya</a></li>
+  <li id="src-5"><a href="https://www.pattayamail.com/news/pattaya-police-probe-alleged-tomorrowland-ticket-scam-targeting-indian-tourists-574648" target="_blank" rel="noopener">Pattaya Mail: Pattaya police probe alleged Tomorrowland ticket scam targeting Indian tourists</a></li>
+  <li id="src-6"><a href="https://www.meetings-conventions-asia.com/News/Whats-On/tomorrowland-tests-thailands-mega-event-ambitions" target="_blank" rel="noopener">Meetings &amp; Conventions Asia: Tomorrowland tests Thailand's mega-event ambitions</a></li>
+  <li id="src-7"><a href="https://www.nationthailand.com/life/entertainment/40074563" target="_blank" rel="noopener">The Nation: Ticket resellers spotted outside sold-out Tomorrowland Thailand</a></li>
+  <li id="src-8"><a href="https://www.chiangraitimes.com/pattaya/tomorrowland-ticket-scams/" target="_blank" rel="noopener">Chiang Rai Times: Tomorrowland ticket scams in Facebook resale groups</a></li>
+  <li id="src-9"><a href="https://aseannow.com/thailand-news/festivalgoers-report-tomorrowland-thailand-ticket-scams-r5333/" target="_blank" rel="noopener">ASEAN NOW: Festivalgoers report Tomorrowland Thailand ticket scams</a></li>
+  <li id="src-10"><a href="https://www.khaosodenglish.com/life/2026/07/07/tomorrowland-thailand-sells-out-150000-tickets-expected-to-generate-6-billion-baht/" target="_blank" rel="noopener">Khaosod English: Tomorrowland Thailand sells out 150,000 tickets</a></li>
+</ol>`
+  },
+
+  {
     id: 'january-2027-raves',
     title: 'January 2027 Raves: Every Big US Event to Start the Year',
     seoTitle: 'January 2027 Raves: Every Big US Rave and Festival',
