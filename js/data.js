@@ -299,6 +299,118 @@ const BRANDS = [
 
 PLURGASM_DATA.blogPosts = [
   {
+    id: 'clubstudiotime-denver-white-room',
+    title: 'Inside the White Room: How Club Studio Time Became a Home for Riddim on YouTube',
+    seoTitle: 'Club Studio Time: Inside the White Room in Denver',
+    slug: 'clubstudiotime-denver-white-room',
+    author: 'PLURGASM',
+    authorHandle: '@plurgasm',
+    date: '2026-12-15',
+    category: 'culture',
+    coverImage: 'images/blog/clubstudiotime-denver.webp',
+    excerpt: 'A plain white room in Denver has hosted SVDDEN DEATH, Infekt, FuntCase, and a wave of rising riddim artists. Here is how Club Studio Time got here.',
+    published: true,
+    featured: false,
+    body: `
+<p>No lasers. No LED wall. Just a white room in Denver, a set of decks, and a crowd packed in close enough to lean on the table.</p>
+
+<p>That is the whole setup at <a href="https://www.clubstudiotime.com/" target="_blank" rel="noopener">Club Studio Time</a>, and if riddim is anywhere near your algorithm, you have probably seen it. The <a href="https://www.youtube.com/@clubstudiotime" target="_blank" rel="noopener">clubstudiotime YouTube channel</a> has passed 34,000 subscribers and 6.1 million views, with 194 full-length uploads and well over a thousand Shorts.<sup><a href="#src-1">[1]</a></sup></p>
+
+<p>It can feel like the channel came out of nowhere. It didn't. This one took more than three years.</p>
+
+<h2>It started with a white wall</h2>
+
+<p>Club Studio Time was founded in 2023 by a group of visual and audio artists.<sup><a href="#src-2">[2]</a></sup> In a 2024 interview with Electric Hawk, founders Bondok, Kai, and Elan said they began recording that February and started posting in April.<sup><a href="#src-3">[3]</a></sup> The oldest set still on the channel, from <a href="https://www.youtube.com/watch?v=Bsz3IjrMU3I" target="_blank" rel="noopener">THRASHA</a>, went up on April 30, 2023.<sup><a href="#src-1">[1]</a></sup></p>
+
+<p>The look was partly practical. Kai said a white wall was the easy option. It also turned out to be the hook, because most bass content is dark and full of flashing lights. A bright white room stops your thumb.<sup><a href="#src-3">[3]</a></sup></p>
+
+<p>The first sign of something bigger came from a TikTok clip with spellthief, which the team says was their first video to break six figures in views.<sup><a href="#src-3">[3]</a></sup> He has been a big part of the story ever since.</p>
+
+<h2>Riddim XXL is the main event</h2>
+
+<p>Once a year, spellthief brings in four rising riddim artists and puts them in the room together for about an hour. Club Studio Time calls Riddim XXL its biggest video of the year.<sup><a href="#src-4">[4]</a></sup> The numbers agree. All three editions have passed 100,000 views:<sup><a href="#src-1">[1]</a></sup></p>
+
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=g87MH_7N_LY" target="_blank" rel="noopener">Riddim XXL (2023)</a>: 136,000 views</li>
+  <li><a href="https://www.youtube.com/watch?v=kv7Kyh0x2Ww" target="_blank" rel="noopener">Riddim XXL 2024</a> with crysomemore, Mile32, Rane, and Yunit: 114,000 views</li>
+  <li><a href="https://www.youtube.com/watch?v=AQ-j2zq6s-E" target="_blank" rel="noopener">Riddim XXL 2025</a> with Joust, Ophion, Roi*, and Warlord: 108,000 views</li>
+</ul>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;margin:24px 0;"><iframe src="https://www.youtube-nocookie.com/embed/AQ-j2zq6s-E" title="Riddim XXL 2025, Live From Denver" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<p>It also works as a launchpad. <a href="https://www.youtube.com/watch?v=7fbbqMwM2MQ" target="_blank" rel="noopener">Rane</a> and <a href="https://www.youtube.com/watch?v=KBfCalypaV4" target="_blank" rel="noopener">Yunit</a> were both in the 2024 class. Both have had their own solo sets posted in the past few weeks.<sup><a href="#src-1">[1]</a></sup></p>
+
+<p>One thing to watch: every edition so far has landed in the last four days of December.<sup><a href="#src-1">[1]</a></sup> We haven't seen a 2026 edition announced, but the timing is worth noting.</p>
+
+<h2>Then the big names walked in</h2>
+
+<p>The channel's top video is <a href="https://www.youtube.com/watch?v=5xAsYMKg0dk" target="_blank" rel="noopener">SVDDEN DEATH b2b Prosecute</a>. It was posted in November 2024 and has more than 185,000 views.<sup><a href="#src-1">[1]</a></sup></p>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;margin:24px 0;"><iframe src="https://www.youtube-nocookie.com/embed/5xAsYMKg0dk" title="SVDDEN DEATH b2b Prosecute, Live From Denver" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<p>The rest of the guest list reads like a bass festival poster:<sup><a href="#src-1">[1]</a></sup></p>
+
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=RDJtPrStaZo" target="_blank" rel="noopener">Samplifire</a>: 118,000 views</li>
+  <li><a href="https://www.youtube.com/watch?v=r4B_lg315oA" target="_blank" rel="noopener">Infekt</a>: 100,000 views</li>
+  <li><a href="https://www.youtube.com/watch?v=lHY1UP7oN0w" target="_blank" rel="noopener">ALLEYCVT</a>: 59,000 views</li>
+  <li><a href="https://www.youtube.com/watch?v=V2IIVr0o7Pg" target="_blank" rel="noopener">Jessica Audiffred</a>: 57,000 views</li>
+  <li><a href="https://www.youtube.com/watch?v=SbBK1lF2xcg" target="_blank" rel="noopener">Flux Pavilion b2b Doctor P</a>: 52,000 views</li>
+  <li><a href="https://www.youtube.com/watch?v=0jwovlw-UKA" target="_blank" rel="noopener">Midnight Tyrannosaurus</a>: 40,000 views</li>
+  <li><a href="https://www.youtube.com/watch?v=GYnlAhT_YcY" target="_blank" rel="noopener">FuntCase</a>: 38,000 views</li>
+</ul>
+
+<p>But smaller names can outdraw the headliners here. <a href="https://www.youtube.com/watch?v=6AR_bcZaNaI" target="_blank" rel="noopener">Usaybflow</a> has 124,000 views, <a href="https://www.youtube.com/watch?v=td-XWwA7Ev0" target="_blank" rel="noopener">Hamro</a> has 112,000, and <a href="https://www.youtube.com/watch?v=lsTGAxHhCsI" target="_blank" rel="noopener">Izzy Vadim</a> has 108,000.<sup><a href="#src-1">[1]</a></sup> The channel's tagline is "Discover your next favorite artist." The view counts back it up.</p>
+
+<h2>The Red Rocks connection</h2>
+
+<p>Red Rocks Amphitheatre is just outside the city in Morrison, and the two scenes keep crossing paths.</p>
+
+<p>SVDDEN DEATH played Red Rocks on November 13 and 14, 2025, for Valley of Darkness III.<sup><a href="#src-5">[5]</a></sup> The next month, Club Studio Time posted <a href="https://www.youtube.com/watch?v=zJm9In2vkS4" target="_blank" rel="noopener">After The Valley Of Darkness</a>, a four-way b2b with SVDDEN DEATH, Nimda, Prosecute, and YVM3. That one left the white room behind. It was filmed at Lost Lake in Denver.<sup><a href="#src-6">[6]</a></sup></p>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;margin:24px 0;"><iframe src="https://www.youtube-nocookie.com/embed/zJm9In2vkS4" title="SVDDEN DEATH b2b Nimda b2b Prosecute b2b YVM3, After The Valley Of Darkness" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<p>This fall brought a run of sets presented with Deadbeats, the label run by Zeds Dead. <a href="https://www.youtube.com/watch?v=74-tZ-oORiM" target="_blank" rel="noopener">Marah</a>, <a href="https://www.youtube.com/watch?v=VIjjHSSm6oU" target="_blank" rel="noopener">Hydraulix</a>, <a href="https://www.youtube.com/watch?v=8mzRa9uhCRg" target="_blank" rel="noopener">Axel Boy</a>, and <a href="https://www.youtube.com/watch?v=wgbpOHOIPb0" target="_blank" rel="noopener">Neumonic</a> all got videos.<sup><a href="#src-1">[1]</a></sup> All four were also on the Deadrocks XII lineup at Red Rocks on July 2 and 3.<sup><a href="#src-7">[7]</a></sup></p>
+
+<p>A giant amphitheater one night, a crowd right up against the decks another. Same artists, very different view.</p>
+
+<h2>Why it works</h2>
+
+<p>Denver already had the crowd. Promoter Sub.mission has been building the city's dubstep scene since 2007, and Westword has called Denver the country's bass capital.<sup><a href="#src-8">[8]</a></sup> Club Studio Time gave that scene a camera and a look you can spot in half a second.</p>
+
+<p>The money side is just as interesting. "We do it all for free too," Kai told Electric Hawk in 2024, explaining that the founders were paying out of their own pockets.<sup><a href="#src-3">[3]</a></sup> Video descriptions still say the team does not directly monetize its YouTube content because of music copyright, and that it is made "as artists for artists."<sup><a href="#src-9">[9]</a></sup></p>
+
+<p>And it isn't only riddim. <a href="https://www.youtube.com/watch?v=2lLIRVv7914" target="_blank" rel="noopener">The Glitch Mob</a>, <a href="https://www.youtube.com/watch?v=03-B2G0rqrE" target="_blank" rel="noopener">Truth</a>, and <a href="https://www.youtube.com/watch?v=Jqx_0B7VHwg" target="_blank" rel="noopener">EAZYBAKED</a> have all come through.<sup><a href="#src-1">[1]</a></sup> Riddim just happens to own the top of the chart.</p>
+
+<h2>Where to start</h2>
+
+<ul>
+  <li><strong>New to riddim:</strong> <a href="https://www.youtube.com/watch?v=g87MH_7N_LY" target="_blank" rel="noopener">the first Riddim XXL</a></li>
+  <li><strong>Want the heaviest room:</strong> <a href="https://www.youtube.com/watch?v=5xAsYMKg0dk" target="_blank" rel="noopener">SVDDEN DEATH b2b Prosecute</a></li>
+  <li><strong>Want something fresh:</strong> <a href="https://www.youtube.com/watch?v=g4Q-e02keak" target="_blank" rel="noopener">Trench Time</a>, which passed 42,000 views in about three weeks, or <a href="https://www.youtube.com/watch?v=nhLZUfS9EbU" target="_blank" rel="noopener">THA4SAKEN</a>, posted December 13</li>
+</ul>
+
+<p>Do you produce or DJ? Club Studio Time takes artist submissions through its <a href="https://www.clubstudiotime.com/playwithus" target="_blank" rel="noopener">Play With Us</a> page. You can also follow along on <a href="https://www.instagram.com/clubstudiotime/" target="_blank" rel="noopener">Instagram</a> or grab a shirt from the <a href="https://store.clubstudiotime.com" target="_blank" rel="noopener">store</a>.</p>
+
+<p>Who should play the white room next? Tell us at <a href="https://x.com/plurgasmhq" target="_blank" rel="noopener">@plurgasmhq</a>.</p>
+
+<p><em>View and subscriber counts were checked on December 15, 2026, and will change.</em></p>
+
+<h2>Sources</h2>
+<ol class="sources">
+  <li id="src-1"><a href="https://www.youtube.com/@clubstudiotime/videos" target="_blank" rel="noopener">clubstudiotime, YouTube channel and video pages</a></li>
+  <li id="src-2"><a href="https://www.clubstudiotime.com/about" target="_blank" rel="noopener">Club Studio Time, About</a></li>
+  <li id="src-3"><a href="https://theelectrichawk.com/clubstudiotime-spotlight/" target="_blank" rel="noopener">Electric Hawk, "Step into Your Club Studio Time," July 2024</a></li>
+  <li id="src-4"><a href="https://www.clubstudiotime.com/" target="_blank" rel="noopener">Club Studio Time, homepage</a></li>
+  <li id="src-5"><a href="https://nysmusic.com/2025/11/19/svdden-death-performs-a-doubleheader-at-red-rocks-amphitheater/" target="_blank" rel="noopener">NYS Music, "SVDDEN DEATH Performs a Doubleheader at Red Rocks," November 2025</a></li>
+  <li id="src-6"><a href="https://www.youtube.com/watch?v=zJm9In2vkS4" target="_blank" rel="noopener">clubstudiotime, "After The Valley Of Darkness," video description</a></li>
+  <li id="src-7"><a href="https://www.edmtunes.com/2026/06/zeds-dead-reveals-lineup-for-deadrocks-xii/" target="_blank" rel="noopener">EDMTunes, "Zeds Dead Reveals Lineup for Deadrocks XII," June 2026</a></li>
+  <li id="src-8"><a href="https://www.westword.com/music/how-denver-became-the-us-bass-capital-and-breeding-ground-for-dubstep-19378937/" target="_blank" rel="noopener">Westword, "How Denver Became the U.S. Bass Capital"</a></li>
+  <li id="src-9"><a href="https://www.youtube.com/watch?v=g4Q-e02keak" target="_blank" rel="noopener">clubstudiotime, "Trench Time," video description</a></li>
+</ol>
+`
+  },
+  {
     id: 'tomorrowland-thailand-ticket-supplier-scam',
     title: 'Tomorrowland Thailand Ticket Scam: Hundreds of Fans Left Without Passes as Losses Top 10 Million Baht',
     seoTitle: 'Tomorrowland Thailand Ticket Scam: Fans Left Without Passes',
