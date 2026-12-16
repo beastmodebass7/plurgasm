@@ -120,6 +120,9 @@ Everything is scoped to `<body class="home">`; CSS is the last block in style.cs
 - **Guides**: 4 shown, soonest first; the rest get `.guide-extra` (hidden by CSS only, links stay in the HTML).
 - **More Recent Posts**: first 3 of the generated list, with thumbnail and date added by `decorateRecentPosts()`.
   One "All Posts" button under it (the header and sidebar links are hidden).
+- **Shop Rave Brands**: compact by CSS only (short Brand of the Month, category tiles as rows, brand cards without
+  description or IG button; the brand modal has both). `.botw > *` is what lifts text above the card's animated
+  border, so anything inside the `display: contents` wrapper needs its own `z-index: 1`.
 - **Phone-only elements** use class `.home-m`.
 - 769 to 900px keeps the older `applyMobile*Limit()` behavior (3 festivals).
 - The Creators bottom-nav icon is `images/nav/icon-nav-creators.webp` (artwork about 65% of a 96px box, like the

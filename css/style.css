@@ -5651,3 +5651,56 @@ a.fci-name:hover, a.cal-name:hover { color: var(--cyan); }
   .home #blog .rp-date { display: block !important; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--faint); }
   .home .home-all-posts { min-height: 44px; text-align: center; box-sizing: border-box; text-decoration: none; }
 }
+
+/* ── Mobile homepage: compact Shop Rave Brands ──
+   Short Brand of the Month, category tiles as rows, brand cards without the
+   description and IG button (both are in the brand modal the card opens). */
+@media (max-width: 768px) {
+  .home #brands { padding-top: 40px; padding-bottom: 40px; }
+  .home #brands .shop-botw { margin: 14px 0 20px; }
+
+  .home #botw.botw-has-image { grid-template-columns: 96px minmax(0, 1fr); align-items: start; padding: 0; gap: 0; }
+  .home #botw .botw-image-wrap { padding: 14px 0 0 12px; border: 0; background: none; }
+  .home #botw .botw-image { max-height: 96px; }
+  .home #botw .botw-content { padding: 14px 12px; gap: 8px; }
+  .home #botw .botw-eyebrow { font-size: 11px; letter-spacing: 2px; margin-bottom: 4px; }
+  .home #botw .botw-name { font-size: 30px; line-height: 1; }
+  .home #botw .botw-tagline,
+  .home #botw .botw-cat { font-size: 10px; letter-spacing: 1px; margin: 4px 0 0; }
+  .home #botw .botw-desc {
+    font-size: 14px; line-height: 1.5;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+  .home #botw .botw-ig { display: none; }
+  .home #botw .botw-links { margin-top: 0; gap: 8px; }
+  .home #botw .botw-link-btn { min-height: 44px; padding: 0 14px; box-sizing: border-box; }
+  /* links span the full card, under the logo too */
+  .home #botw.botw-has-image .botw-content { display: contents; }
+  .home #botw.botw-has-image .botw-content > * { position: relative; z-index: 1; grid-column: 1 / -1; margin-left: 12px; margin-right: 12px; }
+  .home #botw.botw-has-image .botw-content > div:first-child { grid-column: 2; grid-row: 1; padding-top: 14px; }
+  .home #botw.botw-has-image .botw-image-wrap { grid-column: 1; grid-row: 1; }
+  .home #botw.botw-has-image .botw-desc { margin-top: 10px; margin-bottom: 0; }
+  .home #botw.botw-has-image .botw-links { margin-top: 12px; margin-bottom: 14px; }
+
+  .home #cat-grid { gap: 8px; }
+  .home #cat-grid .cat-card {
+    display: grid; grid-template-columns: 30px minmax(0, 1fr); align-content: center;
+    column-gap: 8px; row-gap: 2px; padding: 8px; min-height: 64px;
+  }
+  .home #cat-grid .cat-card > :first-child { grid-row: 1 / span 2; align-self: center; }
+  .home #cat-grid .cat-icon-img { width: 30px; height: 30px; }
+  .home #cat-grid .cat-name { font-size: 17px; letter-spacing: 1px; line-height: 1.05; }
+  .home #cat-grid .cat-count { font-size: 10px; letter-spacing: 1px; }
+
+  .home #brands .item-filter-wrap { margin-top: 20px; margin-bottom: 20px; padding-top: 16px; padding-bottom: 16px; }
+
+  .home #brand-grid { gap: 8px; }
+  .home #brand-grid .brand-card { padding: 12px 14px; gap: 6px; height: auto; }
+  .home #brand-grid .brand-card-head { gap: 12px; padding-right: 18px; }
+  .home #brand-grid .brand-badge { width: 40px; height: 40px; }
+  .home #brand-grid .brand-meta { flex-wrap: wrap; row-gap: 2px; }
+  .home #brand-grid .brand-ship,
+  .home #brand-grid .brand-desc,
+  .home #brand-grid .brand-ig-btn { display: none; }
+  .home #brands .shop-browse-all { margin-top: 16px; }
+}
