@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script src="js/nav.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/js/auth.js" defer></script>
@@ -106,7 +106,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 
 <!-- SCROLL PROGRESS BAR -->
 <div id="scroll-progress"></div>
@@ -275,13 +275,18 @@
   </div>
 </div>
 
+<!-- home-flow: on phones CSS `order` moves the blog up (see style.css) -->
+<div class="home-flow">
+
 <!-- FESTIVALS -->
 <section class="section" id="festivals">
   <div class="section-header" style="align-items:flex-start;flex-direction:column;gap:16px;">
-    <div style="display:flex;align-items:flex-end;justify-content:space-between;width:100%;gap:16px;flex-wrap:wrap;">
-      <h2 class="section-title" style="margin-bottom:0;">FESTIVALS</h2>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <div class="filters" style="margin-bottom:0;">
+    <div class="fest-head-row" style="display:flex;align-items:flex-end;justify-content:space-between;width:100%;gap:16px;flex-wrap:wrap;">
+      <h2 class="section-title" id="fest-heading" style="margin-bottom:0;">FESTIVALS</h2>
+      <div class="fest-controls" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="home-m fest-filter-toggle" id="fest-filter-toggle" aria-expanded="false" aria-controls="fest-type-filters fest-filter-row near-me-btn near-me-controls fest-filter-actions" onclick="toggleFestFilters()">Filter festivals</button>
+        <p class="home-m fp-item fp-label fp-label-type">Type</p>
+        <div class="filters fp-item" id="fest-type-filters" style="margin-bottom:0;">
           <button class="filter-btn active" onclick="filterFests('all',this)" data-type="all">All</button>
           <button class="filter-btn" onclick="filterFests('mega',this)" data-type="mega" title="The biggest flagship festivals">Mega</button>
           <button class="filter-btn" onclick="filterFests('regional',this)" data-type="regional" title="Smaller and local festivals">Regional</button>
@@ -291,14 +296,15 @@
           <button class="view-btn active" id="btn-grid" onclick="setView('grid')">⊞ Grid</button>
           <button class="view-btn" id="btn-cal"  onclick="setView('cal')">≡ Calendar</button>
         </div>
-        <button class="filter-btn near-me-btn" id="near-me-btn" onclick="toggleNearMe()"><img src="images/icons/icon-pin.webp" class="icon-pin-inline" alt="location"> Near Me</button>
+        <p class="home-m fp-item fp-label fp-label-near">Near Me</p>
+        <button class="filter-btn near-me-btn fp-item" id="near-me-btn" onclick="toggleNearMe()"><img src="images/icons/icon-pin.webp" class="icon-pin-inline" alt="location"> Near Me</button>
       </div>
     </div>
     <div class="fest-filters-wrap">
       <!-- Filter dropdowns (Vibe / Region populated from festival data, in sync
            with calendar.html) — native <select> so every option is reachable on
            mobile with no hidden horizontal scrolling. -->
-      <div class="cal-filter-row" id="fest-filter-row">
+      <div class="cal-filter-row fp-item" id="fest-filter-row">
         <label class="cal-select-field">
           <span class="cal-select-label">Vibe</span>
           <select id="fest-vibe-select" class="cal-select" onchange="filterGenre(this.value)">
@@ -332,7 +338,7 @@
           </select>
         </label>
       </div>
-      <div class="near-me-controls" id="near-me-controls" style="display:none;">
+      <div class="near-me-controls fp-item" id="near-me-controls" style="display:none;">
         <div class="near-me-distance">
           <span class="near-me-label">Within</span>
           <button class="dist-btn active" data-miles="100" onclick="setDistance(100, this)">100mi</button>
@@ -342,7 +348,11 @@
         </div>
         <p class="near-me-status" id="near-me-status">Getting your location...</p>
       </div>
-      <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);margin-top:6px;">US regions · International listed separately</p>
+      <p class="fp-item fp-note" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);margin-top:6px;">US regions · International listed separately</p>
+      <div class="home-m fp-item" id="fest-filter-actions">
+        <button type="button" class="fp-clear" onclick="clearFestFilters()">Clear all</button>
+        <button type="button" class="fp-done" onclick="showFestResults()">Show results</button>
+      </div>
     </div>
   </div>
 
@@ -373,9 +383,10 @@
     </button>
   </div>
 
-  <nav class="crawl-links" aria-label="Festival guides">
+  <nav class="crawl-links" id="fest-guides" aria-label="Festival guides">
     <h3 class="crawl-links-title">Festival Guides</h3>
     <!-- GEN:FEST-GUIDES --><ul><li><a href="/festivals/igloofest">IGLOOFEST</a></li><li><a href="/festivals/ubbi-dubbi">UBBI DUBBI</a></li><li><a href="/festivals/forbidden-kingdom">FORBIDDEN KINGDOM</a></li><li><a href="/festivals/edc-las-vegas">EDC LAS VEGAS</a></li><li><a href="/festivals/movement-detroit">MOVEMENT DETROIT</a></li><li><a href="/festivals/project-glow">PROJECT GLOW</a></li><li><a href="/festivals/electric-forest">ELECTRIC FOREST</a></li><li><a href="/festivals/tomorrowland">TOMORROWLAND</a></li><li><a href="/festivals/veld-music-festival">VELD MUSIC FESTIVAL</a></li><li><a href="/festivals/osheaga">OSHEAGA</a></li><li><a href="/festivals/elements-music-arts-festival">ELEMENTS FESTIVAL</a></li><li><a href="/festivals/up-in-the-sky">UP IN THE SKY</a></li><li><a href="/festivals/bass-canyon">BASS CANYON</a></li><li><a href="/festivals/breakaway-massachusetts">BREAKAWAY MASSACHUSETTS</a></li><li><a href="/festivals/basscon-wasteland">BASSCON WASTELAND</a></li><li><a href="/festivals/north-coast-music-festival">NORTH COAST MUSIC FESTIVAL</a></li><li><a href="/festivals/bridge-city-block-party">BRIDGE CITY BLOCK PARTY</a></li><li><a href="/festivals/lost-lands">LOST LANDS</a></li><li><a href="/festivals/nocturnal-wonderland">NOCTURNAL WONDERLAND</a></li><li><a href="/festivals/wakaan-music-festival">WAKAAN MUSIC FESTIVAL</a></li><li><a href="/festivals/suwannee-hulaween">SUWANNEE HULAWEEN</a></li></ul><!-- /GEN:FEST-GUIDES -->
+    <button type="button" class="home-m mobile-more-btn" id="guides-more-btn" aria-expanded="false" aria-controls="fest-guides">View All Guides</button>
   </nav>
 
   <!-- CALENDAR VIEW -->
@@ -468,12 +479,12 @@
     <h3 class="crawl-links-title">More Recent Posts</h3>
     <!-- GEN:HOME-POSTS --><ul><li><a href="/posts/this-month-in-edm-november-2026/">This Month in EDM: November 2026</a></li><li><a href="/posts/hottest-djs-2026-top-5-men-women/">The Hottest DJs of 2026: Our Top 5 Men and Top 5 Women</a></li><li><a href="/posts/december-2026-raves-nye-festivals/">December 2026 Raves &amp; NYE Festivals: Every Big US Event Left This Year</a></li><li><a href="/posts/edc-orlando-2026-review-best-sets/">EDC Orlando 2026 in Review: Best Sets, Big Upgrades and What Needs Fixing</a></li><li><a href="/posts/what-genre-is-bass-artist-directory/">What Genre Is Your Favorite Bass Artist? The Dubstep, Riddim &amp; Melodic Bass Artist Directory</a></li><li><a href="/posts/canadian-rave-festival-guide/">The Ultimate Guide to Canadian Rave &amp; Festival Culture: By Season and Province</a></li><li><a href="/posts/us-rave-festival-season-2027-dates/">US Rave &amp; Festival Season 2027: Dates to Know</a></li><li><a href="/posts/rave-harm-reduction-organizations/">The Harm Reduction Heroes of Rave Culture: Who They Are and How They Keep Us Alive</a></li><li><a href="/posts/tomorrowland-2026-fireworks-ban/">Tomorrowland Hit With Fireworks Ban for Weekend 1 as Drought Grips Belgium</a></li><li><a href="/posts/post-014/">Where to Party in Cape Verde: A Festival &amp; Nightlife Guide</a></li></ul><!-- /GEN:HOME-POSTS -->
   </nav>
+  <a href="/blog" class="home-m mobile-more-btn home-all-posts">All Posts</a>
 </section>
 
 <div class="divider"></div>
 
-
-
+</div><!-- /.home-flow -->
 
 <!-- FOOTER -->
 <footer>
@@ -508,7 +519,7 @@
 <div id="site-bottom-nav"></div>
 
 <script src="js/data.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=2" defer></script>
 <script src="js/search.js" defer></script>
 <script src="js/hero-fx.js" defer></script>
 <script>

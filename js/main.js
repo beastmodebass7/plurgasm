@@ -20,6 +20,14 @@ let _userLat = null;
 let _userLng = null;
 let _nearMeActive = false;
 let _maxMiles = 100;
+let _nearMeReq = 0; // bumped by "Clear all" so a late location reply is ignored
+
+/* The mobile homepage layout (body.home at 768px and below; CSS block at the end
+   of style.css). Other pages that load main.js never match. */
+const HOME_MQ = window.matchMedia('(max-width: 768px)');
+function isHomeMobile() {
+  return HOME_MQ.matches && document.body.classList.contains('home');
+}
 
 function toggleNearMe() {
   const btn      = document.getElementById('near-me-btn');
@@ -32,6 +40,8 @@ function toggleNearMe() {
     _userLng = null;
     btn.classList.remove('active');
     controls.style.display = 'none';
+    controls.classList.remove('is-on');
+    _festMobileExpanded = false;
     refreshFestView();
     return;
   }
@@ -40,6 +50,7 @@ function toggleNearMe() {
   btn.classList.add('active');
   status.textContent = 'Getting your location...';
 
+  const req = ++_nearMeReq;
   if (!navigator.geolocation) {
     status.textContent = 'Location not supported by your browser.';
     return;
@@ -47,6 +58,9 @@ function toggleNearMe() {
 
   navigator.geolocation.getCurrentPosition(
     (pos) => {
+      if (req !== _nearMeReq) return;
+      controls.classList.add('is-on');
+      _festMobileExpanded = false;
       _userLat = pos.coords.latitude;
       _userLng = pos.coords.longitude;
       _nearMeActive = true;
@@ -54,9 +68,11 @@ function toggleNearMe() {
       refreshFestView();
     },
     () => {
+      if (req !== _nearMeReq) return;
       status.textContent = 'Location access denied. Enable location in your browser settings.';
       btn.classList.remove('active');
-      controls.style.display = 'none';
+      // phones keep the message on screen (distance buttons stay hidden without .is-on)
+      if (!isHomeMobile()) controls.style.display = 'none';
     },
     { timeout: 10000 }
   );
@@ -64,6 +80,7 @@ function toggleNearMe() {
 
 function setDistance(miles, btn) {
   _maxMiles = miles;
+  _festMobileExpanded = false;
   document.querySelectorAll('.dist-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   const status = document.getElementById('near-me-status');
@@ -110,6 +127,8 @@ let _festRegion = '';
 let _festMonth  = '';
 let _festView   = 'grid';
 let _festLimit  = 6;
+let _festMobileExpanded = false; // mobile homepage "View All Festivals"
+const MOBILE_FEST_SHOW = 2;
 
 const typeClass = { mega:'t-mega', underground:'t-under', regional:'t-reg', playa:'t-playa', international:'t-intl' };
 // The card badge always matches the filter buttons: Mega / Regional / International.
@@ -139,6 +158,18 @@ function getFilteredFests() {
     }
     return new Date(a.sortDate) - new Date(b.sortDate);
   });
+}
+
+// Mobile order: next upcoming first, then TBA placeholders, then past editions.
+function mobileFestRank(f) {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  if (parseLocalDate(f.endDate || f.sortDate || '2099-01-01') < today) return 2;
+  return window.PLURGASM_DATA.isDateTBA?.(f) ? 1 : 0;
+}
+function byUpcoming(a, b) {
+  return mobileFestRank(a) - mobileFestRank(b) ||
+    parseLocalDate(a.sortDate || '2099-01-01') - parseLocalDate(b.sortDate || '2099-01-01');
 }
 
 /* ════════════════════════════════════════════════
@@ -212,7 +243,8 @@ function renderFestivals() {
     });
     const expandEl = document.getElementById('fests-expand');
     if (expandEl) expandEl.style.display = fullList.length > _festLimit ? '' : 'none';
-    const list = fullList.slice(0, _festLimit);
+    // Phones render every match (applyMobileFestLimit hides all but two).
+    const list = isHomeMobile() ? fullList.slice().sort(byUpcoming) : fullList.slice(0, _festLimit);
     grid.innerHTML = list.map((f, i) => {
       const dest   = festDetailHref(f);
       const target = f.detailPage ? '_self' : '_blank';
@@ -251,19 +283,36 @@ function renderFestivals() {
 }
 
 function applyMobileFestLimit() {
-  if (window.innerWidth > 900) return;
   const grid = document.getElementById('fest-grid');
   if (!grid) return;
-  const cards = [...grid.children];
+  document.getElementById('fest-more-btn')?.remove();
+  const expandEl  = document.getElementById('fests-expand');
+  const expandBtn = expandEl && expandEl.querySelector('button');
+  const cards = [...grid.querySelectorAll(':scope > .fest-card')];
+  cards.forEach(c => c.style.display = '');
+
+  // Phone homepage: two cards, then a View All / Show Less toggle.
+  if (isHomeMobile()) {
+    if (!_festMobileExpanded) cards.slice(MOBILE_FEST_SHOW).forEach(c => c.style.display = 'none');
+    if (expandEl) expandEl.style.display = _festView === 'grid' && cards.length > MOBILE_FEST_SHOW ? '' : 'none';
+    if (expandBtn) {
+      expandBtn.textContent = _festMobileExpanded ? 'Show Less' : 'View All Festivals';
+      expandBtn.setAttribute('aria-expanded', String(_festMobileExpanded));
+    }
+    return;
+  }
+  if (expandBtn) {
+    expandBtn.textContent = 'View All Festivals ↓';
+    expandBtn.removeAttribute('aria-expanded');
+  }
+
+  if (window.innerWidth > 900) return;
   const SHOW = 3;
   if (cards.length <= SHOW) return;
 
   cards.forEach((card, i) => {
     if (i >= SHOW) card.style.display = 'none';
   });
-
-  const existing = document.getElementById('fest-more-btn');
-  if (existing) existing.remove();
 
   const btn = document.createElement('button');
   btn.id = 'fest-more-btn';
@@ -272,7 +321,6 @@ function applyMobileFestLimit() {
   btn.onclick = () => {
     cards.forEach(c => c.style.display = '');
     btn.remove();
-    applyMobileFestLimit.expanded = true;
   };
   grid.parentElement.appendChild(btn);
 }
@@ -285,6 +333,7 @@ const MONTH_NAMES = ['January','February','March','April','May','June','July','A
 function renderCalendar() {
   const expandEl = document.getElementById('fests-expand');
   if (expandEl) expandEl.style.display = 'none';
+  document.getElementById('fest-more-btn')?.remove();
   const list = getFilteredFests();
   const byMonth = {};
   list.forEach(f => {
@@ -375,14 +424,21 @@ function renderFestFilterPills() {
 ════════════════════════════════════════════════ */
 function filterFests(type, btn) {
   _festType   = type;
-  _festRegion = '';
-  _festMonth  = '';
   _festLimit  = 6;
-  document.querySelectorAll('#festivals .filter-btn').forEach(b => b.classList.remove('active'));
+  _festMobileExpanded = false;
+  // In the phone filter panel every group stacks, so picking a type keeps
+  // Region / Month (and the Near Me highlight). Desktop resets them.
+  const mobile = isHomeMobile();
+  document.querySelectorAll(mobile ? '#festivals .filter-btn[data-type]' : '#festivals .filter-btn')
+    .forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  // Reset the region/month dropdowns to "All" so they reflect the cleared state.
-  const regionSel = document.getElementById('fest-region-select'); if (regionSel) regionSel.value = '';
-  const monthSel  = document.getElementById('fest-month-select');  if (monthSel)  monthSel.value  = '';
+  if (!mobile) {
+    _festRegion = '';
+    _festMonth  = '';
+    // Reset the region/month dropdowns to "All" so they reflect the cleared state.
+    const regionSel = document.getElementById('fest-region-select'); if (regionSel) regionSel.value = '';
+    const monthSel  = document.getElementById('fest-month-select');  if (monthSel)  monthSel.value  = '';
+  }
   refreshFestView();
 }
 
@@ -392,12 +448,14 @@ function filterFests(type, btn) {
 function filterGenre(genre) {
   _festGenre = genre;
   _festLimit = 6;
+  _festMobileExpanded = false;
   refreshFestView();
 }
 
 function filterRegion(region) {
   _festRegion = region;
   _festLimit  = 6;
+  _festMobileExpanded = false;
   refreshFestView();
 }
 
@@ -406,10 +464,18 @@ function filterMonth(month) {
   // number 1-12 that getFilteredFests() compares against (strict ===).
   _festMonth = (month === '' || month == null) ? '' : parseInt(month, 10);
   _festLimit = 6;
+  _festMobileExpanded = false;
   refreshFestView();
 }
 
 function expandFests() {
+  if (isHomeMobile()) {
+    _festMobileExpanded = !_festMobileExpanded;
+    applyMobileFestLimit();
+    // collapsing from far down the list: bring the two cards back into view
+    if (!_festMobileExpanded) document.getElementById('fest-grid').scrollIntoView({ block: 'start' });
+    return;
+  }
   _festLimit = 999;
   renderFestivals();
   document.getElementById('fests-expand').style.display = 'none';
@@ -427,6 +493,143 @@ function setView(view) {
 function refreshFestView() {
   if (_festView === 'grid') renderFestivals();
   else renderCalendar();
+  updateFestFilterCount();
+}
+
+/* ════════════════════════════════════════════════
+   MOBILE HOMEPAGE — filter panel, guides, recent posts
+   The panel is the same controls as desktop, shown/hidden by CSS with the
+   .filters-open class on #festivals. There is no second filter system.
+════════════════════════════════════════════════ */
+function updateFestFilterCount() {
+  const btn = document.getElementById('fest-filter-toggle');
+  if (!btn) return;
+  const n = [_festType !== 'all', _festGenre !== '', _festRegion !== '', _festMonth !== '', _nearMeActive]
+    .filter(Boolean).length;
+  btn.textContent = n ? `Filter festivals (${n})` : 'Filter festivals';
+}
+
+function toggleFestFilters(force) {
+  const section = document.getElementById('festivals');
+  const btn = document.getElementById('fest-filter-toggle');
+  if (!section || !btn) return;
+  const open = typeof force === 'boolean' ? force : !section.classList.contains('filters-open');
+  section.classList.toggle('filters-open', open);
+  btn.setAttribute('aria-expanded', String(open));
+}
+
+function showFestResults() {
+  toggleFestFilters(false);
+  const btn = document.getElementById('fest-filter-toggle');
+  if (btn) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: 'start' }); }
+}
+
+function clearFestFilters() {
+  _nearMeReq++;
+  _nearMeActive = false;
+  _userLat = _userLng = null;
+  _maxMiles = 100;
+  _festType = 'all';
+  _festGenre = _festRegion = _festMonth = '';
+  _festLimit = 6;
+  _festMobileExpanded = false;
+  document.getElementById('near-me-btn')?.classList.remove('active');
+  const controls = document.getElementById('near-me-controls');
+  if (controls) { controls.style.display = 'none'; controls.classList.remove('is-on'); }
+  document.querySelectorAll('.dist-btn').forEach(b => b.classList.toggle('active', b.dataset.miles === '100'));
+  document.querySelectorAll('#festivals .filter-btn[data-type]')
+    .forEach(b => b.classList.toggle('active', b.dataset.type === 'all'));
+  ['fest-vibe-select', 'fest-region-select', 'fest-month-select'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  refreshFestView();
+}
+
+// Show the 4 most relevant guides on phones. Every link stays in the HTML; the
+// rest are only hidden with CSS. --guide-order is read by the mobile CSS only.
+function applyMobileGuideLimit() {
+  const nav = document.getElementById('fest-guides');
+  const list = nav && nav.querySelector('ul');
+  if (!list) return;
+  const byHref = new Map(FESTIVALS.filter(f => f.detailPage).map(f => [festDetailHref(f), f]));
+  const fest = li => byHref.get(li.querySelector('a')?.getAttribute('href'));
+  [...list.children]
+    .sort((a, b) => fest(a) && fest(b) ? byUpcoming(fest(a), fest(b)) : !!fest(b) - !!fest(a))
+    .forEach((li, i) => {
+      li.style.setProperty('--guide-order', i);
+      li.classList.toggle('guide-extra', i >= 4);
+    });
+  const btn = document.getElementById('guides-more-btn');
+  if (!btn) return;
+  btn.onclick = () => {
+    const open = nav.classList.toggle('expanded');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Show Less' : 'View All Guides';
+    if (!open) nav.scrollIntoView({ block: 'nearest' });
+  };
+}
+
+// Adds a thumbnail and date to the 3 "More Recent Posts" rows phones show.
+// Desktop hides both, so its list looks the same.
+function decorateRecentPosts() {
+  const links = document.querySelectorAll('.home #blog .crawl-links li:nth-child(-n+3) a');
+  const posts = window.PLURGASM_DATA?.blogPosts || [];
+  links.forEach(a => {
+    const post = posts.find(p => a.getAttribute('href') === `/posts/${p.id}/`);
+    if (!post || a.querySelector('.rp-title')) return;
+    const text = document.createElement('span');
+    text.className = 'rp-text';
+    const title = document.createElement('span');
+    title.className = 'rp-title';
+    title.textContent = a.textContent;
+    const date = document.createElement('span');
+    date.className = 'rp-date';
+    date.textContent = new Date(post.date).toLocaleDateString('en-US',
+      { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    text.append(title, date);
+    a.textContent = '';
+    if (post.coverImage) {
+      const img = document.createElement('img');
+      img.className = 'rp-thumb';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = post.coverImage;
+      img.onerror = () => img.remove();
+      a.append(img);
+    }
+    a.append(text);
+  });
+}
+
+function setFestHeading() {
+  const h = document.getElementById('fest-heading');
+  if (h) h.textContent = isHomeMobile() ? 'FIND YOUR FESTIVAL' : 'FESTIVALS';
+}
+
+function initHomeMobile() {
+  if (!document.body.classList.contains('home')) return;
+  try {
+    setFestHeading();
+    applyMobileGuideLimit();
+    decorateRecentPosts();
+    // Crossing a breakpoint (rotate / resize): re-render so each limit is
+    // re-applied or lifted.
+    const relayout = () => {
+      setFestHeading();
+      _festMobileExpanded = false;
+      toggleFestFilters(false);
+      refreshFestView();
+      renderCategories();
+      renderBrands(window._currentCat || 'all');
+      updateCategoryUI(window._currentCat || 'all');
+      renderSocials();
+    };
+    [HOME_MQ, window.matchMedia('(max-width: 900px)')]
+      .forEach(mq => mq.addEventListener('change', relayout));
+  } catch (e) {
+    console.error('[main.js] initHomeMobile', e);
+  }
 }
 
 /* ════════════════════════════════════════════════
@@ -1755,6 +1958,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBlog();
   renderItemFilters();
   renderArtist();             // artist.html only — no-ops when #artist-main is absent
+  initHomeMobile();           // homepage only
   // stamp data-id on fest cards after render for search highlight
   setTimeout(() => {
     document.querySelectorAll('.fest-card').forEach((card, i) => {

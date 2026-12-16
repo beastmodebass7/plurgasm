@@ -31,9 +31,10 @@
     { label: 'Brands',   href: '/brands',     icon: 'icon-nav-brands.webp' },
     { label: 'Festivals',href: '/#festivals', icon: 'icon-nav-festivals.webp' },
     { label: 'Search',   href: null,          icon: 'icon-nav-search.webp',   isSearch: true },
-    // icon-creator.webp has a real transparent bg — override the
-    // .bn-icon-img screen blend meant for the black-bg nav icons.
-    { label: 'Creators', href: '/social', icon: '/images/icons/icon-creator.webp', imgStyle: 'mix-blend-mode:normal;' },
+    // icon-nav-creators.webp is icon-creator.webp re-padded to match the other
+    // nav icons (art ~65% of the box). It keeps its true colors, so override the
+    // .bn-icon-img screen blend meant for the other nav icons.
+    { label: 'Creators', href: '/social', icon: 'icon-nav-creators.webp?v=2', imgStyle: 'mix-blend-mode:normal;' },
     { label: 'Blog',     href: '/blog',      icon: 'icon-nav-blog.webp' },
     { label: 'Calendar', href: '/calendar', icon: 'icon-nav-calendar.webp' },
   ];

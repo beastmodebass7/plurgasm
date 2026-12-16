@@ -107,6 +107,24 @@ Hero → Countdown strip → then sections:
 > don't reintroduce them. The `.eyebrow` class itself is still used for non-numbered labels
 > (e.g. "From the Community").
 
+## Mobile homepage (768px and below)
+Everything is scoped to `<body class="home">`; CSS is the last block in style.css, JS is `initHomeMobile()`,
+`isHomeMobile()` and `applyMobileFestLimit()` in main.js. Desktop and other pages must not change.
+- **Order** (CSS `order` inside `.home-flow`): Festivals, Blog, Shop Rave Brands, Social, then footer. DOM order is
+  still the desktop order. A new homepage section needs an `order` there.
+- **Filters**: one set of controls for both layouts. `#fest-filter-toggle` shows/hides every `.fp-item` in
+  `#festivals` (class `.filters-open`). On phones, picking a Type keeps Region/Month (desktop resets them), and
+  "Clear all" is `clearFestFilters()`. A new filter needs: `.fp-item`, an `order`, a line in
+  `updateFestFilterCount()` and in `clearFestFilters()`, and a `_festMobileExpanded = false` in its handler.
+- **Cards**: 2 next upcoming (dated before TBA), `#fests-expand` toggles View All Festivals / Show Less.
+- **Guides**: 4 shown, soonest first; the rest get `.guide-extra` (hidden by CSS only, links stay in the HTML).
+- **More Recent Posts**: first 3 of the generated list, with thumbnail and date added by `decorateRecentPosts()`.
+  One "All Posts" button under it (the header and sidebar links are hidden).
+- **Phone-only elements** use class `.home-m`.
+- 769 to 900px keeps the older `applyMobile*Limit()` behavior (3 festivals).
+- The Creators bottom-nav icon is `images/nav/icon-nav-creators.webp` (artwork about 65% of a 96px box, like the
+  others). Don't point the nav back at `images/icons/icon-creator.webp`, whose art fills its whole box.
+
 ## Element-ID table (verified against current HTML)
 Renders are wired by ID — a typo'd/missing container makes that render silently no-op.
 
@@ -119,6 +137,8 @@ Renders are wired by ID — a typo'd/missing container makes that render silentl
 | `search-wrap`, `search-input`, `search-results`, `search-cycle-text` | hero search |
 | `countdown`, `countdown-fest-name`, `countdown-fest-loc`, `countdown-fest-date`, `countdown-fest-link` | `initCountdown()` |
 | `fest-grid`, `cal-view`, `fests-expand` | `renderFestivals()` / `renderCalendar()` |
+| `fest-heading`, `fest-filter-toggle`, `fest-filter-actions`, `fest-type-filters`, `fest-filter-row` | mobile filter panel |
+| `fest-guides`, `guides-more-btn` | `applyMobileGuideLimit()` |
 | `fest-vibe-select`, `fest-region-select`, `fest-month-select` | festival filter dropdowns (Vibe/Region populated by `renderFestFilterPills()`; Month is static) |
 | `near-me-btn`, `near-me-controls`, `near-me-status` | `toggleNearMe()` |
 | `rave-cal-cta`, `rave-cal-cta-text`, `rave-cal-cta-link` | inline rave-calendar CTA (uses `window.sb`) |
@@ -265,7 +285,7 @@ Creator voting (Supabase): `loadCreatorVotes`, `onCreatorVote`, `creatorVoteId` 
 Init (in `DOMContentLoaded`): merges `pg_admin_*` localStorage data, applies admin ordering, then
 `renderFestFilterPills → renderFestivals → renderCategories → renderBrands → … → initCountdown,
 initCountUp, initScrollAnimations, initBottomNav`. Mobile-only `applyMobile*Limit()`
-helpers cap visible cards.
+helpers cap visible cards (see "Mobile homepage").
 
 ## Nav — single source of truth
 Header, mobile menu, and bottom nav are defined **only in `js/nav.js`** (`NAV_LINKS`, `MOBILE_LINKS`,

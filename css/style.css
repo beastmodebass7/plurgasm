@@ -3708,6 +3708,7 @@ footer {
 .bn-icon-img {
   width: 28px;
   height: 28px;
+  max-width: none; /* short labels ("Blog") would squeeze the box to 24px */
   object-fit: contain;
   mix-blend-mode: screen;
   opacity: 0.65;
@@ -5530,3 +5531,123 @@ a.fci-name:hover, a.cal-name:hover { color: var(--cyan); }
   transition: background .2s, box-shadow .2s, transform .2s;
 }
 .post-body a.btn:hover { background: #fff; color: #06060c; box-shadow: 0 0 26px rgba(0,229,255,0.6); transform: translateY(-2px); }
+
+/* ══════════════════════════════════════════════════
+   MOBILE HOMEPAGE (body.home, 768px and below)
+   Shorter page: collapsed festival filters, 2 cards, 4 guides, blog above the
+   brands, 3 recent posts. .home-m = elements that only exist on phones.
+   JS counterpart: initHomeMobile() / applyMobileFestLimit() in main.js.
+══════════════════════════════════════════════════ */
+.home-m, .rp-thumb, .rp-date { display: none !important; }
+
+@media (max-width: 768px) {
+
+  body.home { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .home .home-m { display: block !important; }
+
+  /* ── Section order: festivals, blog, brands, social ── */
+  .home-flow { display: flex; flex-direction: column; }
+  .home-flow > * { width: 100%; min-width: 0; box-sizing: border-box; }
+  .home-flow > #festivals              { order: 1; }
+  .home-flow > #festivals + .divider   { order: 2; }
+  .home-flow > #blog                   { order: 3; }
+  .home-flow > #blog + .divider        { order: 4; }
+  .home-flow > #categories             { order: 5; }
+  .home-flow > #categories + .divider  { order: 6; }
+  .home-flow > #social                 { order: 7; }
+  .home-flow > #social + .divider      { order: 8; }
+  .home-flow > .section { padding-top: 40px; padding-bottom: 40px; }
+  .home .section, .home .section-full,
+  .home #fest-filter-toggle, .home #fest-grid, .home #fest-guides { scroll-margin-top: 76px; }
+
+  /* ── Festival header: heading, filter button, panel, small view toggle ──
+     The wrappers dissolve so the existing controls can be ordered as one list. */
+  .home #festivals > .section-header { gap: 0 !important; align-items: stretch !important; margin-bottom: 16px; }
+  .home #festivals .fest-head-row,
+  .home #festivals .fest-controls,
+  .home #festivals .fest-filters-wrap { display: contents !important; }
+  .home #fest-heading          { order: 1; margin-bottom: 14px !important; }
+  .home #fest-filter-toggle    { order: 2; }
+  .home #festivals .fp-label-type   { order: 3; }
+  .home #fest-type-filters     { order: 4; }
+  .home #fest-filter-row       { order: 5; }
+  .home #festivals .fp-label-near   { order: 6; }
+  .home #near-me-btn           { order: 7; }
+  .home #near-me-controls      { order: 8; }
+  .home #festivals .fp-note    { order: 9; }
+  .home #fest-filter-actions   { order: 10; }
+  .home #festivals .view-toggle     { order: 11; }
+  .home #festivals:not(.filters-open) .fp-item { display: none !important; }
+
+  .home .fest-filter-toggle,
+  .home #fest-filter-actions button {
+    min-height: 48px; width: 100%; cursor: pointer;
+    font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    background: rgba(0,229,255,0.06); border: 1px solid rgba(0,229,255,0.45); color: var(--cyan);
+  }
+  .home .fest-filter-toggle::after { content: ' \25BE'; }
+  .home .fest-filter-toggle[aria-expanded="true"]::after { content: ' \25B4'; }
+  .home #festivals .fp-label,
+  .home #fest-filter-row .cal-select-label {
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--muted); margin: 16px 0 8px;
+  }
+  .home #fest-type-filters {
+    display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px;
+    overflow: visible !important; padding: 0;
+  }
+  .home #fest-type-filters .filter-btn { width: 100%; min-height: 44px; }
+  .home #fest-filter-row { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
+  .home #fest-filter-row .cal-select-field { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+  .home #fest-filter-row .cal-select-label { margin-top: 12px; }
+  .home #fest-filter-row .cal-select { width: 100%; min-height: 44px; font-size: 16px; }
+  .home #near-me-btn { width: 100%; min-height: 44px; }
+  .home #near-me-controls .near-me-distance { flex-wrap: wrap; }
+  .home #near-me-controls:not(.is-on) .near-me-distance { display: none; }
+  .home #near-me-controls .dist-btn { min-height: 44px; min-width: 60px; }
+  .home #fest-filter-actions.home-m { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .home #festivals:not(.filters-open) #fest-filter-actions.home-m { display: none !important; }
+  .home #fest-filter-actions .fp-clear { background: transparent; border-color: var(--border); color: var(--muted); }
+  .home #festivals .view-toggle { display: flex !important; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+  .home #festivals .view-btn { min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 10px; }
+
+  /* ── Cards, View All, calendar link, then guides ── */
+  .home #festivals { display: flex; flex-direction: column; }
+  .home #festivals > * { min-width: 0; }
+  .home #festivals > #fest-guides { order: 1; }
+  .home #fests-expand { margin-top: 12px !important; }
+  .home #fests-expand button {
+    width: 100%; min-height: 52px;
+    background: rgba(182,77,255,0.16) !important; border-color: var(--purple) !important; color: var(--white) !important;
+  }
+
+  .home #fest-guides ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .home #fest-guides li { order: var(--guide-order, 0); min-width: 0; }
+  .home #fest-guides:not(.expanded) .guide-extra { display: none; }
+  .home #fest-guides a { display: flex; align-items: center; min-height: 44px; height: 100%; box-sizing: border-box; }
+  .home #guides-more-btn { min-height: 44px; }
+
+  /* ── Blog: tighter featured cards, 3 compact recent posts ── */
+  .home #blog > .section-header .nav-cta,
+  .home #blog .blog-sidebar-more { display: none; }
+  .home #blog .blog-feat-excerpt,
+  .home #blog .blog-feat-author,
+  .home #blog .blog-thumb-author,
+  .home #blog .read-time-badge { display: none; }
+  .home #blog .blog-feat-img { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+  .home #blog .blog-feat-body { padding: 14px 16px; gap: 6px; }
+  .home #blog .blog-feat-title { font-size: 24px; line-height: 1.1; margin: 0; }
+  .home #blog .blog-thumb { padding: 10px 12px; align-items: center; }
+  .home #blog .blog-thumb-img { width: 70px; height: 56px; }
+  .home #blog .blog-thumb-title,
+  .home #blog .rp-title {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+  .home #blog .crawl-links li:nth-child(n+4) { display: none; }
+  .home #blog .crawl-links ul { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .home #blog .crawl-links a { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px; box-sizing: border-box; }
+  .home #blog .rp-thumb { display: block !important; width: 64px; height: 48px; object-fit: cover; flex-shrink: 0; }
+  .home #blog .rp-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .home #blog .rp-date { display: block !important; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--faint); }
+  .home .home-all-posts { min-height: 44px; text-align: center; box-sizing: border-box; text-decoration: none; }
+}
