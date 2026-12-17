@@ -306,6 +306,11 @@ nav.js fills them on `DOMContentLoaded`. **Never edit nav markup in individual H
   The script never lowers a backed-up number. Don't hand-edit the snapshot. Pages that show counts
   (`blog.html`, `blog-post.html`, `partners.html`) load `view-snapshot.js` then `views.js`.
   The partners page "Article Views" stat (`#p-stat-views`) stays hidden until a real total exists.
+- **Partners page stats must come from real data.** Never estimate or round up. "Monthly Search Impressions"
+  (16K+) is Google Search Console + Bing Webmaster Tools, last updated December 17, 2026. Impressions are
+  search result appearances: never call them visitors, visits, views, users or reach. Update the date range
+  under the stats along with the number. Brand and festival counts are hardcoded round-downs of unique ids
+  in `PLURGASM_DATA.brands` / `.festivals` (44 and 64 on December 17, 2026), since the page doesn't load data.js.
 
 ---
 

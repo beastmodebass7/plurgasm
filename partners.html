@@ -368,6 +368,13 @@ nav {
   text-transform: uppercase;
   color: var(--muted);
 }
+.p-stats-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 20px;
+}
 
 /* ── DIVIDER LINE ── */
 .p-divider {
@@ -891,15 +898,15 @@ footer {
   </p>
   <div class="p-stats">
     <div class="p-stat">
-      <span class="p-stat-num" style="color:var(--cyan);">5K+</span>
-      <span class="p-stat-label">Monthly Visitors</span>
+      <span class="p-stat-num" style="color:var(--cyan);">16K+</span>
+      <span class="p-stat-label">Monthly Search Impressions</span>
     </div>
     <div class="p-stat">
-      <span class="p-stat-num" style="color:var(--pink);">35+</span>
+      <span class="p-stat-num" style="color:var(--pink);">40+</span>
       <span class="p-stat-label">Curated Brands</span>
     </div>
     <div class="p-stat">
-      <span class="p-stat-num" style="color:var(--purple);">23+</span>
+      <span class="p-stat-num" style="color:var(--purple);">60+</span>
       <span class="p-stat-label">Festivals Tracked</span>
     </div>
     <div class="p-stat" id="p-stat-views" style="display:none;">
@@ -907,6 +914,7 @@ footer {
       <span class="p-stat-label">Article Views</span>
     </div>
   </div>
+  <p class="p-stats-note">Google and Bing search impressions, mid-November to mid-December 2026.</p>
 </div>
 
 <!-- CURATION STATEMENT -->
@@ -1206,7 +1214,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const wrap = document.getElementById('p-stat-views');
     const num  = document.getElementById('p-stat-views-num');
     if (!wrap || !num) return;
-    num.textContent = PlurViews.formatCount(total).toUpperCase() + (total >= 1000 ? '+' : '');
+    // Round down, never up: 1,190 shows as 1.1K+.
+    num.textContent = total >= 1000 ? (Math.floor(total / 100) / 10) + 'K+' : String(total);
     wrap.title = total.toLocaleString() + ' total blog article views';
     wrap.style.display = "";
   } catch (e) { console.error('views stat error:', e); }
