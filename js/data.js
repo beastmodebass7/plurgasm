@@ -1520,6 +1520,11 @@ PLURGASM_DATA.blogPosts = [
 <p>A regional nonprofit serving the Kansas City and St. Louis areas, providing naloxone education, fentanyl test strip information, and festival outreach at the local level, the grassroots backbone of this movement.</p>
 </details>
 
+<details class="org-accordion">
+<summary>PLURderapolis</summary>
+<p>A Minnesota harm reduction crew, run by ravers for ravers. Their site offers harm reduction resources, education, and support for Minnesota's electronic music community, including an overdose response guide, a test strip guide, and a night out checklist. They also run a harm reduction booth at warehouse shows, clubs, and events. Visit <a href="https://plurderapolis.org" target="_blank" rel="noopener">plurderapolis.org</a> or follow <a href="https://www.instagram.com/plurderapolis" target="_blank" rel="noopener">@plurderapolis</a> on Instagram.</p>
+</details>
+
 <h2>What you'll see at festivals</h2>
 
 <p>Increasingly, festivals themselves are embracing this. Naloxone is now as standard on-site as first aid kits, medics carry it, and some events have installed Narcan vending machines.<sup>3</sup> Drug checking is more contested, some promoters allow DanceSafe or similar groups to run fentanyl-testing tents, while others still won't, wary of appearing to condone drug use.<sup>9</sup> You'll also see peer support and welfare teams (sometimes called sanctuary or ground control spaces) trained to help someone having a hard time.</p>
@@ -1793,6 +1798,8 @@ PLURGASM_DATA.blogPosts = [
 <li><strong>Test kit / fent strips</strong>: Reagent kits and fentanyl test strips used to check what a substance actually is. The single most important harm-reduction tool at any event.</li>
 <li><strong>Harm reduction</strong>: The whole philosophy in two words. Hydrate, know your limits, never use alone, test everything, and watch out for the people next to you.</li>
 </ul>
+
+<p>Want to see harm reduction run by ravers for ravers? Minnesota crew <a href="https://plurderapolis.org" target="_blank" rel="noopener">PLURderapolis</a> shares harm reduction resources, education, and support for the state's electronic music community.</p>
 
 <p>Did we miss one? The scene is always inventing new slang, so if there is a phrase you swear by that is not here, send it our way and we will keep this dictionary growing. Until then: stay hydrated, trade some kandi, and we will see you on the rail. PLUR.</p>`
   },
@@ -3313,6 +3320,12 @@ PLURGASM_DATA.blogPosts = [
     When a stranger sits with someone who is having a hard time
     instead of stepping over them and walking on.</p>
 
+    <p>Some crews make that second kind of moment their whole mission.
+    <a href="https://plurderapolis.org" target="_blank" rel="noopener">PLURderapolis</a>
+    describes itself as a Minnesota harm reduction crew, run by ravers for ravers,
+    sharing harm reduction resources, education, and support
+    with the state's electronic music community.</p>
+
     <p>Those moments do not happen because of a shirt or a bracelet or a phrase.
     They happen because someone in the room chose to act that way,
     and someone else saw it and did the same,
@@ -4744,6 +4757,26 @@ const BRAND_PARTNERS = [
   },
 ];
 window.PLURGASM_DATA.brandPartners = BRAND_PARTNERS;
+
+/* ════════════════════════════════════════════════
+   COMMUNITY PARTNERS — renders the "Community Partners" section on /brand-partners
+   Rave community groups we cross-promote. NOT paid, no codes, no referral links.
+   Use only facts from the group's own site. logo: local /images/brands/ path
+   (or null for a text badge). ig is optional and includes the leading @.
+════════════════════════════════════════════════ */
+const COMMUNITY_PARTNERS = [
+  {
+    id: 'plurderapolis',
+    name: 'PLURderapolis',
+    logo: '/images/brands/plurderapolis.webp',
+    tagline: 'Harm reduction for Minnesota ravers',
+    blurb: "A Minnesota harm reduction crew, run by ravers for ravers, offering harm reduction resources, education, and support for Minnesota's electronic music community.",
+    url: 'https://plurderapolis.org',
+    ig: '@plurderapolis',
+    igUrl: 'https://www.instagram.com/plurderapolis',
+  },
+];
+window.PLURGASM_DATA.communityPartners = COMMUNITY_PARTNERS;
 
 window.PLURGASM_DATA.featuredInfluencer = {
   handle: '@impeakingpod',

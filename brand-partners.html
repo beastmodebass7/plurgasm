@@ -109,6 +109,25 @@
 }
 .bp-cta a:hover { background: rgba(182,77,255,0.08); }
 
+/* community partners: free cross-promotion, separate from the brand cards above */
+.cp-section { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border); }
+.cp-title { font-family: var(--display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--white); margin: 0 0 12px; letter-spacing: 1px; }
+.cp-title span { color: var(--green); }
+.cp-intro { max-width: 640px; font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0 0 32px; }
+.cp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.cp-card { display: flex; flex-direction: column; gap: 14px; padding: 28px; background: var(--surface); border: 1px solid var(--border-hi); border-top: 3px solid var(--green); }
+.cp-logo { width: 96px; height: 96px; object-fit: contain; display: block; border: 1px solid var(--border-hi); background: var(--black); }
+.cp-badge { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; font-family: var(--display); font-size: 40px; color: var(--white); border: 1px solid var(--border-hi); background: var(--black); }
+.cp-name { font-family: var(--display); font-weight: 400; font-size: 36px; line-height: 1; color: var(--white); margin: 0; letter-spacing: 1px; }
+.cp-tagline { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); margin: 0; }
+.cp-blurb { font-size: 15px; line-height: 1.65; color: var(--muted); margin: 0; flex: 1; }
+.cp-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 1px; }
+.cp-visit { padding: 10px 20px; border: 1px solid rgba(61,255,133,0.5); color: var(--green); text-decoration: none; letter-spacing: 2px; text-transform: uppercase; }
+.cp-visit:hover { background: rgba(61,255,133,0.08); }
+.cp-links a.cp-ig { color: var(--cyan); text-decoration: none; }
+.cp-links a.cp-ig:hover { text-decoration: underline; }
+@media (max-width: 560px) { .cp-grid { grid-template-columns: 1fr; } .cp-title { font-size: 40px; } }
+
 @media (max-width: 900px) {
   .bp-card { grid-template-columns: 140px 1fr; gap: 20px 24px; padding: 24px; }
   .bp-logo, .bp-wordmark { width: 140px; height: 70px; }
@@ -135,7 +154,14 @@
     <noscript><p class="bp-intro">Turn on JavaScript to see our partner codes, or shop <a href="https://trippysquid.com/?ref=Plurgasm" rel="sponsored noopener">Trippy Squid</a> with code PLURGASM for 10% off.</p></noscript>
   </div>
 
-  <p class="bp-disclosure">Heads up: links on this page are referral links. If you buy through them or use our codes, PLURGASM may earn a small commission at no extra cost to you. It never changes which brands we recommend.</p>
+  <p class="bp-disclosure">Heads up: links in the brand list above are referral links. If you buy through them or use our codes, PLURGASM may earn a small commission at no extra cost to you. It never changes which brands we recommend.</p>
+
+  <section class="cp-section" id="community-partners" aria-labelledby="cp-heading">
+    <p class="bp-kicker">Free Cross-Promotion · Not a Paid Tier</p>
+    <h2 class="cp-title" id="cp-heading">COMMUNITY <span>PARTNERS</span></h2>
+    <p class="cp-intro">Rave community groups we link to, and who link back. No codes, no referral links, no payment either way.</p>
+    <div class="cp-grid" id="cp-grid"></div>
+  </section>
 
   <section class="bp-cta">
     <div>
@@ -274,7 +300,33 @@ function renderBrandPartners() {
     if (a && typeof gtag === 'function') gtag('event', 'partner_click', { partner: a.getAttribute('data-partner') });
   });
 }
+function renderCommunityPartners() {
+  try {
+    const grid = document.getElementById('cp-grid');
+    const items = (window.PLURGASM_DATA && window.PLURGASM_DATA.communityPartners) || [];
+    const section = document.getElementById('community-partners');
+    if (!grid) return;
+    if (!items.length) { if (section) section.hidden = true; return; }
+    grid.innerHTML = items.map(p => {
+      const igUrl = p.igUrl || (p.ig ? 'https://www.instagram.com/' + String(p.ig).replace(/^@/, '') : '');
+      return `
+      <article class="cp-card" id="${bpEsc(p.id)}">
+        ${p.logo
+          ? `<img class="cp-logo" src="${bpEsc(p.logo)}" alt="${bpEsc(p.name)} logo" loading="lazy" width="96" height="96">`
+          : `<span class="cp-badge" aria-hidden="true">${bpEsc(String(p.name).charAt(0))}</span>`}
+        <h3 class="cp-name">${bpEsc(p.name)}</h3>
+        <p class="cp-tagline">${bpEsc(p.tagline || '')}</p>
+        <p class="cp-blurb">${bpEsc(p.blurb || '')}</p>
+        <div class="cp-links">
+          <a class="cp-visit" href="${bpEsc(p.url)}" target="_blank" rel="noopener">Visit site</a>
+          ${igUrl ? `<a class="cp-ig" href="${bpEsc(igUrl)}" target="_blank" rel="noopener">${bpEsc(p.ig || 'Instagram')} ↗</a>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+  } catch (e) { console.error('renderCommunityPartners failed', e); }
+}
 document.addEventListener('DOMContentLoaded', renderBrandPartners);
+document.addEventListener('DOMContentLoaded', renderCommunityPartners);
 </script>
 </body>
 </html>
