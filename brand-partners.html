@@ -140,12 +140,62 @@
   .bp-logo, .bp-wordmark { width: 160px; height: 80px; }
   .bp-name { font-size: 38px; }
 }
+/* === RESUBMIT NOTICE (reusable snippet: css) === */
+.rn-wrap { margin: 0 0 32px; }
+.rn-box {
+  position: relative; display: flex; align-items: flex-start; gap: 16px;
+  padding: 22px 56px 22px 22px; border: 2px solid transparent; border-radius: 8px;
+  background:
+    linear-gradient(#0b0b14, #0b0b14) padding-box,
+    linear-gradient(90deg, #ffb800, #ff2d78, #b64dff, #ff2d78, #ffb800) border-box;
+  background-size: 100% 100%, 200% 100%;
+  box-shadow: 0 0 24px rgba(255,45,120,0.12);
+  animation: rn-slide .6s cubic-bezier(.2,.8,.2,1) both, rn-border 5s linear infinite alternate;
+}
+.rn-pill {
+  flex: none; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: #ffb800; background: rgba(255,184,0,0.1);
+  border: 1px solid rgba(255,184,0,0.6); border-radius: 999px; padding: 4px 10px;
+  animation: rn-pulse 1.8s ease-in-out infinite;
+}
+.rn-body { min-width: 0; }
+.rn-title { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: 1px; color: #f0eeff; margin: 0 0 8px; }
+.rn-text { font-family: 'Chakra Petch', sans-serif; font-size: 16px; line-height: 1.6; color: rgba(240,238,255,0.8); margin: 0 0 16px; }
+.rn-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.rn-btn {
+  display: inline-block; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 2px;
+  text-transform: uppercase; text-decoration: none; color: #06060c; background: #ffb800;
+  padding: 12px 22px; border-radius: 4px; font-weight: 500;
+}
+.rn-btn:hover, .rn-btn:focus-visible { background: #ffc933; }
+.rn-mail { font-family: 'Chakra Petch', sans-serif; font-size: 14px; color: rgba(240,238,255,0.6); text-decoration: underline; }
+.rn-mail:hover { color: #f0eeff; }
+.rn-close {
+  position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: transparent;
+  color: rgba(240,238,255,0.7); font-size: 26px; line-height: 1; cursor: pointer; border-radius: 4px;
+}
+.rn-close:hover, .rn-close:focus-visible { color: #f0eeff; background: rgba(255,255,255,0.08); }
+@keyframes rn-slide { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes rn-border { to { background-position: 0 0, 100% 0; } }
+@keyframes rn-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,184,0,0.5); } 50% { box-shadow: 0 0 0 7px rgba(255,184,0,0); } }
+@media (max-width: 560px) {
+  .rn-box { flex-direction: column; gap: 12px; padding: 20px 16px; }
+  .rn-title { font-size: 28px; padding-right: 36px; }
+  .rn-close { top: 4px; right: 4px; }
+  .rn-btn { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rn-box { animation: none; background: #0b0b14; border-color: #ffb800; }
+  .rn-pill { animation: none; }
+}
+/* === END RESUBMIT NOTICE css === */
 </style>
 </head>
 <body>
 <div id="site-nav"></div>
 
 <main class="bp-page">
+  <div id="resubmit-notice"></div>
   <p class="bp-kicker">Brand Partners · Deals for the Fam</p>
   <h1 class="bp-title">BRAND<br><span>PARTNERS</span></h1>
   <p class="bp-intro">These are the brands we actually work with. Some come with a code that saves you money, and every order through our links helps keep PLURGASM running. We only partner with brands we'd send our own friends to.</p>
@@ -196,6 +246,43 @@
   </div>
 </footer>
 
+<script>
+/* === RESUBMIT NOTICE (reusable snippet: js) ===
+   Needs <div id="resubmit-notice"></div> on the page. Add data-hide-cta="1" to hide the button. */
+function renderResubmitNotice() {
+  try {
+    var slot = document.getElementById('resubmit-notice');
+    if (!slot) return;
+    var KEY = 'pg_resubmit_notice_dismissed';
+    if (new Date() >= new Date(2027, 3, 1)) return; // auto-hide after March 31, 2027
+    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+    var hideCta = slot.getAttribute('data-hide-cta') === '1';
+    slot.innerHTML =
+      '<div class="rn-wrap"><div class="rn-box" role="region" aria-label="Notice">' +
+        '<span class="rn-pill">Notice</span>' +
+        '<div class="rn-body">' +
+          '<h2 class="rn-title">Submitted your brand before Dec 14? Please resubmit.</h2>' +
+          '<p class="rn-text">Our brand submission form had a bug and submissions never reached us. It\'s fixed now. If you sent us your brand before December 14, 2026, please submit again. Sorry about that, and thanks for your patience.</p>' +
+          '<div class="rn-actions">' +
+            (hideCta ? '' : '<a class="rn-btn" href="submit.html">Resubmit your brand</a>') +
+            '<a class="rn-mail" href="mailto:beastmodebass7@gmail.com">Questions? Email beastmodebass7@gmail.com</a>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="rn-close" aria-label="Dismiss notice">&times;</button>' +
+      '</div></div>';
+    slot.querySelector('.rn-close').addEventListener('click', function () {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      slot.innerHTML = '';
+    });
+    var btn = slot.querySelector('.rn-btn');
+    if (btn) btn.addEventListener('click', function () {
+      if (typeof gtag === 'function') gtag('event', 'resubmit_notice_click');
+    });
+  } catch (err) { console.error('renderResubmitNotice failed:', err); }
+}
+renderResubmitNotice();
+/* === END RESUBMIT NOTICE js === */
+</script>
 <div id="site-bottom-nav"></div>
 
 <script>
