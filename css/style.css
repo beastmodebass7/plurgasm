@@ -347,7 +347,6 @@ nav {
 .sr-group-festival { color: var(--cyan); }
 .sr-group-brand    { color: #7fd8ff; } /* soft sky blue */
 .sr-group-category { color: #4fb2ff; } /* mid blue */
-.sr-group-social   { color: #3d8bff; } /* deeper blue */
 .sr-item {
   display: flex;
   align-items: center;
@@ -409,7 +408,6 @@ nav {
 .sr-badge-fest  { color:var(--cyan);   border-color:rgba(0,229,255,0.3);  }
 .sr-badge-brand { color:var(--purple); border-color:rgba(182,77,255,0.3); }
 .sr-badge-cat   { color:var(--amber);  border-color:rgba(255,184,0,0.3);  }
-.sr-badge-social{ color:var(--green);  border-color:rgba(61,255,133,0.3); }
 .sr-badge-artist{ color:var(--pink);   border-color:rgba(255,45,120,0.3); }
 
 .sr-empty {
@@ -1406,129 +1404,6 @@ nav {
 .b-purple { color:var(--purple); border-color:rgba(182,77,255,0.3);  background:rgba(182,77,255,0.08);}
 .b-green  { color:var(--green);  border-color:rgba(61,255,133,0.3);  background:rgba(61,255,133,0.08);}
 .b-amber  { color:var(--amber);  border-color:rgba(255,184,0,0.3);   background:rgba(255,184,0,0.08); }
-
-/* ══════════════════════════════════════════════════
-   SOCIAL SPOTLIGHT
-══════════════════════════════════════════════════ */
-.social-grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fill, minmax(320px, 1fr)
-  );
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  margin-top: 32px;
-}
-
-.social-card {
-  display: grid;
-  grid-template-columns: 72px 1fr auto;
-  align-items: start;
-  gap: 16px;
-  padding: 20px;
-  background: var(--card);
-  text-decoration: none;
-  transition: background 0.2s;
-  position: relative;
-}
-.social-card:hover {
-  background: var(--card-hi);
-}
-
-.sc-avatar-wrap {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-  border: 2px solid var(--border);
-  position: relative;
-}
-.sc-avatar {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.sc-avatar-fallback {
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 20px;
-  letter-spacing: 1px;
-  border-radius: 50%;
-}
-
-.sc-body {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.sc-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.sc-handle {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 18px;
-  letter-spacing: 1px;
-  line-height: 1;
-}
-.sc-platform {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--faint);
-  padding: 2px 6px;
-  border: 1px solid var(--border);
-}
-.sc-type {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--faint);
-  margin: 0;
-}
-.sc-desc {
-  font-size: 15px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin: 4px 0 0;
-}
-.sc-arrow {
-  color: var(--faint);
-  font-size: 16px;
-  transition: color 0.2s, transform 0.2s;
-  flex-shrink: 0;
-  margin-top: 4px;
-}
-.social-card:hover .sc-arrow {
-  color: var(--cyan);
-  transform: translateX(3px);
-}
-
-@media (max-width: 900px) {
-  .social-grid {
-    grid-template-columns: 1fr;
-  }
-  .social-card {
-    grid-template-columns: 56px 1fr auto;
-    padding: 16px;
-    gap: 12px;
-  }
-  .sc-avatar-wrap {
-    width: 48px;
-    height: 48px;
-  }
-}
 
 /* ══════════════════════════════════════════════════
    FEATURED POST
@@ -3862,194 +3737,13 @@ img.icon-true-color {
 }
 
 /* ══════════════════════════════════════════════════
-   FEATURED ROW — BOTW + INFLUENCER side by side
-══════════════════════════════════════════════════ */
-.featured-row {
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  gap: 24px;
-  margin-bottom: 48px;
-}
-.featured-botw-col {
-  flex: 7;
-  min-width: 0;
-}
-.featured-inf-col {
-  flex: 3;
-  min-width: 0;
-}
-/* same box treatment as the Brand of the Week card (.botw), tinted to the
-   influencer's purple accent so the two read as a consistent, intentional pair */
-.fi-card {
-  background: var(--card);
-  border: 1px solid rgba(182,77,255,0.2);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 100%;
-  box-sizing: border-box;
-}
-/* Wraps name/blurb/links so the featured card can switch to a two-column
-   layout on the wide creators page; keeps the homepage column spacing. */
-.fi-content {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.fi-eyebrow-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.fi-eyebrow {
-  font-family: 'DM Mono', monospace;
-  font-size: 14px;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--purple);
-  text-shadow: 0 0 10px rgba(182,77,255,0.7), 0 0 22px rgba(182,77,255,0.35);
-}
-.fi-platform {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--faint);
-  padding: 2px 8px;
-  border: 1px solid rgba(182,77,255,0.25);
-}
-.fi-handle {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 24px;
-  letter-spacing: 2px;
-  color: var(--white);
-  text-decoration: none;
-  line-height: 1;
-  transition: color 0.2s;
-}
-.fi-handle:hover { color: var(--cyan); }
-.fi-blurb {
-  font-size: 15px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-.fi-photo-wrap {
-  width: 100%;
-  height: 180px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  margin-bottom: 4px;
-}
-.fi-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  transition: transform 0.4s;
-}
-.fi-photo-transparent {
-  mix-blend-mode: lighten;
-  object-fit: contain;
-}
-.fi-card:hover .fi-photo {
-  transform: scale(1.04);
-}
-.fi-name-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.fi-name {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 22px;
-  letter-spacing: 2px;
-  color: var(--white);
-  margin: 0;
-  line-height: 1;
-}
-.fi-links {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 4px;
-}
-.fi-link-btn {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 10px 14px;
-  text-decoration: none;
-  text-align: center;
-  display: block;
-  transition: all 0.2s;
-}
-.fi-link-primary {
-  background: var(--purple);
-  color: var(--black);
-  border: 1px solid var(--purple);
-}
-.fi-link-primary:hover { opacity: 0.85; }
-.fi-link-secondary {
-  background: transparent;
-  color: var(--purple);
-  border: 1px solid rgba(182,77,255,0.35);
-}
-.fi-link-secondary:hover {
-  background: rgba(182,77,255,0.08);
-  border-color: rgba(182,77,255,0.6);
-}
-/* whole card navigates to /social (added by main.js everywhere except the
-   creators page itself) — same affordance as the other clickable cards */
-.fi-card-link {
-  cursor: pointer;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.fi-card-link:hover {
-  border-color: rgba(182,77,255,0.45);
-  box-shadow:
-    0 0 22px color-mix(in srgb, var(--pink) 28%, transparent),
-    0 0 60px color-mix(in srgb, var(--pink) 16%, transparent);
-}
-/* mirrors .blog-sidebar-more ("VIEW ALL POSTS →"), tinted purple to match the card */
-.fi-see-all {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--purple);
-  padding: 14px 0 0;
-  text-decoration: none;
-  border-top: 1px solid var(--border);
-  display: block;
-  margin-top: auto;
-  transition: color 0.2s;
-}
-.fi-see-all:hover { color: var(--pink); }
-
-@media (max-width: 900px) {
-  .featured-row {
-    flex-direction: column;
-  }
-  .featured-botw-col,
-  .featured-inf-col {
-    flex: none;
-    width: 100%;
-  }
-  .fi-card { padding: 20px; }
-}
-
-/* ══════════════════════════════════════════════════
-   SPOTLIGHT TRAVELING-LIGHT BORDER — BOTW + INFLUENCER
+   SPOTLIGHT TRAVELING-LIGHT BORDER — BOTW
    ::before = oversized square conic "beam", spun with transform only
    (compositor-friendly — no per-frame paint). ::after = solid card
    panel inset 2px, so the beam reads as a thin traveling ring.
    overflow:hidden clips the beam; the glow box-shadow is static.
 ══════════════════════════════════════════════════ */
-.botw,
-.fi-card {
+.botw {
   position: relative;
   overflow: hidden;
 }
@@ -4058,13 +3752,7 @@ img.icon-true-color {
     0 0 22px color-mix(in srgb, var(--cyan) 16%, transparent),
     0 0 60px color-mix(in srgb, var(--cyan) 9%, transparent);
 }
-.fi-card {
-  box-shadow:
-    0 0 22px color-mix(in srgb, var(--pink) 16%, transparent),
-    0 0 60px color-mix(in srgb, var(--pink) 9%, transparent);
-}
-.botw::before,
-.fi-card::before {
+.botw::before {
   content: '';
   position: absolute;
   left: 50%;
@@ -4088,25 +3776,11 @@ img.icon-true-color {
   );
   animation: spotlightBeamSpin 6s linear infinite;
 }
-.fi-card::before {
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 280deg,
-    color-mix(in srgb, var(--purple) 45%, transparent) 318deg,
-    var(--purple) 336deg,
-    var(--pink) 346deg,
-    color-mix(in srgb, var(--white) 80%, var(--pink)) 352deg,
-    var(--pink) 357deg,
-    transparent 360deg
-  );
-  animation: spotlightBeamSpin 5s linear infinite;
-}
 @keyframes spotlightBeamSpin {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to   { transform: translate(-50%, -50%) rotate(360deg); }
 }
-.botw::after,
-.fi-card::after {
+.botw::after {
   content: '';
   position: absolute;
   inset: 2px;
@@ -4114,26 +3788,17 @@ img.icon-true-color {
   z-index: 0;
 }
 /* lift card content above the beam/panel pseudo-elements */
-.botw > *,
-.fi-card > * {
+.botw > * {
   position: relative;
   z-index: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  /* no travel — a static accent ring in each card's colors instead */
-  .botw::before,
-  .fi-card::before {
+  /* no travel — a static accent ring in the card's color instead */
+  .botw::before {
     animation: none;
   }
   .botw::before {
     background: color-mix(in srgb, var(--cyan) 55%, transparent);
-  }
-  .fi-card::before {
-    background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--pink) 60%, transparent),
-      color-mix(in srgb, var(--purple) 60%, transparent)
-    );
   }
 }
 
@@ -4283,7 +3948,7 @@ img.icon-true-color {
    DISCOVERY CTA — "build your own rave calendar"
    State-aware neon strip shared by the homepage festival section and the
    calendar page. Subtle highlighted strip with a soft glow (matches the
-   creators-directory upvote explainer), not a loud banner. Text + behaviour
+   retired creators-directory explainer), not a loud banner. Text + behaviour
    flip on sign-in/out via the page's onAuthStateChange watcher.
 ════════════════════════════════════════════════ */
 .discovery-cta {
@@ -5288,9 +4953,31 @@ a.fci-name:hover, a.cal-name:hover { color: var(--cyan); }
 @media (max-width: 520px) { .post-lang-switch { display: table; margin: 14px 0 0; } }
 
 /* ══════════════════════════════════════════════════
+   CREATOR OF THE MONTH (homepage, one card)
+══════════════════════════════════════════════════ */
+.com-section { padding-top: 56px; padding-bottom: 56px; }
+.com-card { display: flex; align-items: center; gap: 28px; padding: 24px; background: var(--card); border: 1px solid rgba(182,77,255,0.35); }
+.com-photo { width: 240px; aspect-ratio: 3 / 2; object-fit: cover; flex-shrink: 0; }
+.com-body { min-width: 0; }
+.com-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--purple); margin: 0 0 8px; }
+.com-sponsored { color: var(--muted); border: 1px solid var(--border-hi); padding: 2px 7px; margin-left: 8px; font-size: 10px; letter-spacing: 1px; white-space: nowrap; }
+.com-name { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; letter-spacing: 2px; line-height: 1; margin: 0 0 10px; }
+.com-blurb { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0 0 16px; }
+.com-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.com-btn, .com-cta { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+.com-btn { color: var(--purple); border: 1px solid rgba(182,77,255,0.5); padding: 10px 16px; }
+.com-btn:hover { background: rgba(182,77,255,0.12); }
+.com-cta { color: var(--muted); padding: 10px 0; }
+.com-cta:hover { color: var(--cyan); }
+@media (max-width: 600px) {
+  .com-card { flex-direction: column; align-items: stretch; gap: 16px; padding: 16px; }
+  .com-photo { width: 100%; aspect-ratio: 2 / 1; }
+  .com-blurb { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+
+/* ══════════════════════════════════════════════════
    SHOP RAVE BRANDS (merged section, Nov 2026)
    Category tiles filter the brand grid; Brand of the Month sits on top.
-   Influencer of the Week now lives beside Social Spotlight.
 ══════════════════════════════════════════════════ */
 .shop-section { padding-top: 88px; padding-bottom: 88px; }
 .shop-botw { margin: 28px 0 40px; }
@@ -5332,8 +5019,6 @@ a.fci-name:hover, a.cal-name:hover { color: var(--cyan); }
   padding: 7px 14px; cursor: pointer;
 }
 .brand-filter-reset:hover { background: rgba(0,229,255,0.1); }
-.social-featured-row { margin-top: 32px; margin-bottom: 0; }
-.social-featured-row .social-grid { margin-top: 0; grid-template-columns: 1fr; }
 @media (max-width: 900px) {
   .shop-section { padding-top: 56px; padding-bottom: 56px; }
   .shop-botw { margin: 20px 0 28px; }
@@ -5545,7 +5230,7 @@ a.fci-name:hover, a.cal-name:hover { color: var(--cyan); }
   body.home { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   .home .home-m { display: block !important; }
 
-  /* ── Section order: festivals, blog, brands, social ── */
+  /* ── Section order: festivals, blog, brands, creator ── */
   .home-flow { display: flex; flex-direction: column; }
   .home-flow > * { width: 100%; min-width: 0; box-sizing: border-box; }
   .home-flow > #festivals              { order: 1; }
@@ -5554,8 +5239,7 @@ a.fci-name:hover, a.cal-name:hover { color: var(--cyan); }
   .home-flow > #blog + .divider        { order: 4; }
   .home-flow > #categories             { order: 5; }
   .home-flow > #categories + .divider  { order: 6; }
-  .home-flow > #social                 { order: 7; }
-  .home-flow > #social + .divider      { order: 8; }
+  .home-flow > #creator                { order: 7; }
   .home-flow > .section { padding-top: 40px; padding-bottom: 40px; }
   .home .section, .home .section-full,
   .home #fest-filter-toggle, .home #fest-grid, .home #fest-guides { scroll-margin-top: 76px; }

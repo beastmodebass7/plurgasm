@@ -11,7 +11,7 @@
   gtag('config', 'G-4QSZ7HPXPJ');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="PLURGASM is your rave universe — every major festival, the best rave brands and creators, culture news, and the PLUR mindset, all in one place.">
+<meta name="description" content="PLURGASM is your rave universe — every major festival, the best rave brands, culture news, and the PLUR mindset, all in one place.">
 <meta name="keywords" content="rave, EDM, festival, EDC, Project Glow, Tomorrowland, rave brands, rave clothing, kandi, PLUR, rave directory">
 <meta name="author" content="PLURGASM">
 <meta property="og:type" content="website">
@@ -215,14 +215,14 @@
   </span>
   <span style="color:var(--muted);font-size:16px;display:block;
     line-height:1.8;">
-    Festivals, gear, creators, and PLUR culture — all in one place.
+    Festivals, gear, news, and PLUR culture — all in one place.
   </span>
 </p>
     <div class="hero-quick-links">
   <a href="#festivals" class="hero-chip"><img src="images/nav/icon-nav-festivals.webp" class="hero-chip-icon" alt="" loading="eager">Festivals</a>
   <a href="#brands" class="hero-chip"><img src="images/nav/icon-nav-brands.webp" class="hero-chip-icon" alt="" loading="eager">Brands</a>
   <a href="#blog" class="hero-chip"><img src="images/nav/icon-nav-blog.webp" class="hero-chip-icon" alt="" loading="eager">News</a>
-  <a href="/social" class="hero-chip"><img src="images/icons/icon-creator.webp" class="hero-chip-icon icon-true-color" alt="creator" loading="eager">Creators</a>
+  <a href="/calendar" class="hero-chip"><img src="images/nav/icon-nav-calendar.webp" class="hero-chip-icon" alt="" loading="eager">Calendar</a>
 </div>
     <div class="search-wrap" id="search-wrap">
       <div class="search-form">
@@ -233,7 +233,7 @@
             id="search-input"
             class="search-real-input"
             placeholder=""
-            aria-label="Search festivals, brands, categories, and creators"
+            aria-label="Search festivals, brands, categories, and artists"
             autocomplete="off"
           />
         </div>
@@ -448,24 +448,6 @@
 
 <div class="divider"></div>
 
-<!-- SOCIAL SPOTLIGHT -->
-<section class="section" id="social">
-  <div class="section-header">
-    <h2 class="section-title">SOCIAL SPOTLIGHT</h2>
-    <a href="/social" class="nav-cta" style="white-space:nowrap;">View all creators →</a>
-  </div>
-  <div class="featured-row social-featured-row">
-    <div class="featured-botw-col">
-      <div class="social-grid" id="social-grid" data-limit="6"></div>
-    </div>
-    <div class="featured-inf-col">
-      <div id="featured-influencer"></div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
 <section class="section" id="blog">
   <p class="eyebrow">From the Community</p>
   <div class="section-header">
@@ -484,6 +466,11 @@
 
 <div class="divider"></div>
 
+<!-- CREATOR OF THE MONTH: one card, filled by renderCreatorOfMonth() -->
+<section class="section com-section" id="creator">
+  <div class="com-card" id="creator-card"></div>
+</section>
+
 </div><!-- /.home-flow -->
 
 <!-- FOOTER -->
@@ -496,7 +483,6 @@
       <li><a href="/calendar">Calendar</a></li>
       <li><a href="/events">Events</a></li>
       <li><a href="#categories">Shop Rave Brands</a></li>
-      <li><a href="#social">Social</a></li>
       <li><a href="/partners">Partner With Us</a></li>
       <li><a href="/submit-article">Write for Us</a></li>
     </ul>
@@ -519,7 +505,7 @@
 <div id="site-bottom-nav"></div>
 
 <script src="js/data.js" defer></script>
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=3" defer></script>
 <script src="js/search.js" defer></script>
 <script src="js/hero-fx.js" defer></script>
 <script>
@@ -615,7 +601,7 @@
 /* ──────────────────────────────────────────────────
    Discovery CTA — "build your own rave calendar".
    Reuses window.sb (created by auth.js) and the same onAuthStateChange
-   pattern as the creators-directory upvote explainer so the copy flips
+   pattern so the copy flips
    live on sign-in / sign-out. Logged out, the strip is a shortcut to the
    Google sign-in flow; logged in, it points to the user's rave calendar.
 ─────────────────────────────────────────────────── */

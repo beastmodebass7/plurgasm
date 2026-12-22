@@ -1,4 +1,4 @@
-/* auth.js — Supabase Google login (Pass 1: auth only, no voting yet).
+/* auth.js — Supabase Google login (auth only).
    Renders a sign-in / sign-out control into the #auth-slot that nav.js
    creates in the desktop header. Everything is wrapped in try/catch so an
    auth failure here never breaks the rest of the page. */
@@ -141,8 +141,8 @@
         return;
       }
       sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      // Expose the client site-wide so other scripts (e.g. the creators
-      // directory voting system in main.js) can reuse this single instance.
+      // Expose the client site-wide so other scripts (e.g. saves.js
+      // and views.js) can reuse this single instance.
       window.sb = sb;
 
       sb.auth.getSession().then(function (res) {

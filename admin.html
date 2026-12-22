@@ -595,41 +595,6 @@ select option { background: #15152a; }
   white-space: nowrap;
 }
 
-/* ── SOCIAL TOGGLE ── */
-.social-list { display: flex; flex-direction: column; gap: 8px; max-width: 700px; }
-.social-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 14px 18px;
-}
-.social-handle { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; color: var(--cyan); flex: 1; }
-.social-platform { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--faint); }
-.toggle-switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
-.toggle-switch input { opacity: 0; width: 0; height: 0; }
-.toggle-track {
-  position: absolute;
-  inset: 0;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.toggle-track::after {
-  content: '';
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  top: 3px;
-  left: 3px;
-  background: var(--faint);
-  transition: transform 0.2s, background 0.2s;
-}
-.toggle-switch input:checked + .toggle-track { background: rgba(0,229,255,0.12); border-color: rgba(0,229,255,0.4); }
-.toggle-switch input:checked + .toggle-track::after { transform: translateX(20px); background: var(--cyan); }
-.feat-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--faint); width: 60px; text-align: right; }
 
 @media (max-width: 700px) {
   .admin-tabs { padding: 12px 16px 0; }
@@ -686,7 +651,6 @@ select option { background: #15152a; }
     <button class="tab-btn" onclick="switchTab('add-festival',this)">Add Festival</button>
     <button class="tab-btn" onclick="switchTab('add-brand',this)">Add Brand</button>
     <button class="tab-btn" onclick="switchTab('reorder',this)">Reorder</button>
-    <button class="tab-btn" onclick="switchTab('social',this)">Social Spotlight</button>
   </div>
 
   <!-- ══════════════ DASHBOARD ══════════════ -->
@@ -1042,22 +1006,6 @@ select option { background: #15152a; }
     </div>
   </div>
 
-  <!-- ══════════════ SOCIAL SPOTLIGHT ══════════════ -->
-  <div class="tab-content" id="tab-social">
-    <p class="admin-section-title">Social Spotlight</p>
-    <p class="admin-section-sub">Control which accounts are shown as "Featured" in the Social Spotlight section at the bottom of the homepage.</p>
-
-    <div class="admin-tip">
-      <strong>Featured</strong> accounts get the cyan border and a ⭐ Featured badge on their card. All accounts appear in the spotlight regardless — the featured toggle just highlights the ones you want people to notice first.<br><br>
-      To add new social accounts to the directory, edit <code>SOCIALS</code> in <code>js/data.js</code> and push to GitHub.
-    </div>
-
-    <div class="social-list" id="social-list"></div>
-    <div class="btn-row" style="margin-top:18px;">
-      <button class="save-btn" onclick="saveSocials()">Save Featured</button>
-      <span class="save-confirm" id="social-confirm">✓ Saved — reload the homepage to see it</span>
-    </div>
-  </div>
 </div>
 
 <script src="js/data.js" defer></script>
@@ -1090,7 +1038,6 @@ function showPanel() {
   initDashboard();
   loadBotwForm();
   renderSubmissions();
-  renderSocialList();
   initReorderTab();
 }
 
@@ -1409,36 +1356,6 @@ function resetBrandOrder() {
   const extra = JSON.parse(localStorage.getItem('pg_admin_brands') || '[]');
   _brandList = [...BRANDS, ...extra];
   renderBrandOrder();
-}
-
-/* ════════════════════════════════════════════════
-   SOCIAL SPOTLIGHT
-════════════════════════════════════════════════ */
-function renderSocialList() {
-  const overrides = JSON.parse(localStorage.getItem('pg_admin_socials') || '{}');
-  document.getElementById('social-list').innerHTML = SOCIALS.map((s, i) => {
-    const featured = overrides.hasOwnProperty(s.handle) ? overrides[s.handle] : s.featured;
-    return `
-      <div class="social-row">
-        <div style="flex:1;min-width:0;">
-          <div class="social-handle">${s.handle}</div>
-          <div class="social-platform">${s.platform} · ${s.type}</div>
-        </div>
-        <label class="toggle-switch">
-          <input type="checkbox" id="soc-${i}" aria-label="Feature ${s.handle} on homepage" ${featured ? 'checked' : ''}>
-          <div class="toggle-track"></div>
-        </label>
-        <span class="feat-label" style="color:${featured?'var(--cyan)':'var(--faint)'};">${featured?'Featured':'Default'}</span>
-      </div>`;
-  }).join('');
-}
-
-function saveSocials() {
-  const overrides = {};
-  SOCIALS.forEach((s, i) => { overrides[s.handle] = document.getElementById('soc-' + i).checked; });
-  localStorage.setItem('pg_admin_socials', JSON.stringify(overrides));
-  renderSocialList();
-  flash('social-confirm');
 }
 
 /* ════════════════════════════════════════════════

@@ -623,7 +623,6 @@ function initHomeMobile() {
       renderCategories();
       renderBrands(window._currentCat || 'all');
       updateCategoryUI(window._currentCat || 'all');
-      renderSocials();
     };
     [HOME_MQ, window.matchMedia('(max-width: 900px)')]
       .forEach(mq => mq.addEventListener('change', relayout));
@@ -1008,384 +1007,6 @@ function filterBrands(cat, btn) {
 window._currentCat = 'all';
 
 /* ════════════════════════════════════════════════
-   CREATOR DIRECTORY
-════════════════════════════════════════════════ */
-let _creatorPlatform = 'all';
-let _creatorSearch   = '';
-
-/* Voting state. _voteCounts maps a creator's unique handle -> upvote count.
-   _userVotes is the set of handles the logged-in user has already upvoted.
-   Both are populated by loadCreatorVotes() and read during render/sort. */
-let _voteCounts = {};
-let _userVotes  = new Set();
-
-/* Each creator's unique vote id = its handle (e.g. "@beastmodebass"). */
-function creatorVoteId(s) { return s.handle; }
-
-/* Fetch vote counts + the current user's votes from Supabase, then re-render.
-   Everything is wrapped so a Supabase hiccup never blanks the directory — if
-   counts fail to load we simply render without vote-based ordering. */
-async function loadCreatorVotes() {
-  const sb = window.sb;
-  if (!sb) { return; }
-  try {
-    const { data, error } = await sb.rpc('get_vote_counts');
-    if (error) throw error;
-    const counts = {};
-    (data || []).forEach(row => {
-      if (row.target_type !== 'creator') return;
-      const n = row.count ?? row.vote_count ?? row.votes ?? 0;
-      counts[row.target_id] = Number(n) || 0;
-    });
-    _voteCounts = counts;
-
-    // If signed in, fetch this user's own creator votes (RLS scopes to them).
-    const { data: sessionData } = await sb.auth.getSession();
-    const session = sessionData ? sessionData.session : null;
-    if (session && session.user) {
-      const { data: mine, error: mineErr } = await sb
-        .from('votes')
-        .select('target_id')
-        .eq('target_type', 'creator');
-      if (mineErr) throw mineErr;
-      _userVotes = new Set((mine || []).map(r => r.target_id));
-    } else {
-      _userVotes = new Set();
-    }
-  } catch (e) {
-    console.error('loadCreatorVotes error:', e);
-  }
-  // Re-render with whatever we managed to load (possibly nothing).
-  renderCreatorDirectory();
-}
-
-/* Upvote button handler. The card itself is a link, so we stop the click from
-   navigating. Logged out -> trigger Google sign-in. Logged in -> toggle the
-   vote and update the count live (no re-sort, to avoid card jumpiness). */
-async function onCreatorVote(e, id) {
-  e.preventDefault();
-  e.stopPropagation();
-  const sb = window.sb;
-  if (!sb) return;
-  const btn = e.currentTarget;
-  try {
-    const { data: sessionData } = await sb.auth.getSession();
-    const session = sessionData ? sessionData.session : null;
-    if (!session || !session.user) {
-      // Signed out: prompt sign-in to vote (same OAuth flow as auth.js).
-      sb.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: window.location.href }
-      });
-      return;
-    }
-
-    const countEl = btn.querySelector('.cc-vote-count');
-    let upvoted;
-    if (_userVotes.has(id)) {
-      const { error } = await sb.from('votes').delete()
-        .eq('user_id', session.user.id)
-        .eq('target_type', 'creator')
-        .eq('target_id', id);
-      if (error) throw error;
-      _userVotes.delete(id);
-      _voteCounts[id] = Math.max(0, (_voteCounts[id] || 1) - 1);
-      btn.classList.remove('active');
-      upvoted = false;
-    } else {
-      const { error } = await sb.from('votes').insert({
-        user_id: session.user.id,
-        target_type: 'creator',
-        target_id: id
-      });
-      if (error) throw error;
-      _userVotes.add(id);
-      _voteCounts[id] = (_voteCounts[id] || 0) + 1;
-      btn.classList.add('active');
-      upvoted = true;
-    }
-    if (countEl) countEl.textContent = _voteCounts[id];
-    // Celebrate a fresh upvote; un-voting gets a subtle settle.
-    if (upvoted) playUpvoteAnimation(btn);
-    else playUnvoteAnimation(btn);
-  } catch (e2) {
-    console.error('onCreatorVote error:', e2);
-  }
-}
-
-/* Whether the user has asked the OS/browser to minimize motion. */
-function prefersReducedMotion() {
-  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-}
-
-/* Snappy on-brand celebration when an upvote lands: the button pops with a
-   neon glow, the icon bounces, the count bumps, and a few brand-colored
-   sparks drift up and fade. The class is removed on animationend so the next
-   vote can replay it. No-ops under prefers-reduced-motion. */
-function playUpvoteAnimation(btn) {
-  if (!btn || prefersReducedMotion()) return;
-  btn.classList.remove('cc-vote-celebrate');
-  void btn.offsetWidth; // force reflow so re-adding restarts the animation
-  btn.classList.add('cc-vote-celebrate');
-  function clear() {
-    btn.classList.remove('cc-vote-celebrate');
-    btn.removeEventListener('animationend', handler);
-  }
-  function handler(e) {
-    // Only clear when the button's own (longest) glow animation finishes —
-    // ignore the shorter icon/count/spark animations that also bubble here.
-    if (e.target !== btn || e.animationName !== 'ccGlowPulse') return;
-    clear();
-  }
-  btn.addEventListener('animationend', handler);
-  // Fallback so the class always clears (and can replay) even if animationend
-  // never fires — e.g. a backgrounded tab where animations don't run.
-  setTimeout(clear, 700);
-  emitVoteSparks(btn);
-}
-
-/* A handful of cyan/pink/purple dots that fan upward out of the button. */
-function emitVoteSparks(btn) {
-  const colors = ['#00e5ff', '#ff2d78', '#b64dff'];
-  const n = 6;
-  for (let i = 0; i < n; i++) {
-    const spark = document.createElement('span');
-    spark.className = 'cc-vote-spark';
-    const color = colors[i % colors.length];
-    spark.style.background = color;
-    spark.style.boxShadow = '0 0 6px ' + color;
-    const angle = (-90 + (i - (n - 1) / 2) * 17) * Math.PI / 180;
-    const dist = 22 + (i % 3) * 8;
-    spark.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'px');
-    spark.style.setProperty('--dy', (Math.sin(angle) * dist).toFixed(1) + 'px');
-    spark.addEventListener('animationend', () => spark.remove());
-    setTimeout(() => spark.remove(), 800); // fallback if animationend never fires
-    btn.appendChild(spark);
-  }
-}
-
-/* Understated quick shrink/fade when a vote is toggled back off. */
-function playUnvoteAnimation(btn) {
-  if (!btn || prefersReducedMotion()) return;
-  btn.classList.remove('cc-vote-unvote');
-  void btn.offsetWidth;
-  btn.classList.add('cc-vote-unvote');
-  setTimeout(() => btn.classList.remove('cc-vote-unvote'), 320);
-}
-
-function renderCreatorDirectory() {
-  try {
-    const container = document.getElementById('creator-grid');
-    if (!container) return;
-
-    let socials = (window.PLURGASM_DATA?.socials || []).slice();
-
-    if (_creatorPlatform !== 'all') {
-      socials = socials.filter(s => s.platform === _creatorPlatform);
-    }
-
-    if (_creatorSearch) {
-      const q = _creatorSearch.toLowerCase();
-      socials = socials.filter(s => {
-        const text = [s.handle, s.name, s.type, ...(s.tags || [])].join(' ').toLowerCase();
-        return text.includes(q);
-      });
-    }
-
-    // Featured/sponsored creators pinned on top by featuredOrder; everyone
-    // else ranked by upvote count (desc), tiebreak by name. Re-sort happens
-    // here on load / filter change, never on each individual vote click.
-    const featured = socials.filter(s => s.featured)
-      .sort((a, b) => (a.featuredOrder || 99) - (b.featuredOrder || 99));
-    const rest = socials.filter(s => !s.featured)
-      .sort((a, b) => {
-        const diff = (_voteCounts[creatorVoteId(b)] || 0) - (_voteCounts[creatorVoteId(a)] || 0);
-        if (diff !== 0) return diff;
-        return (a.name || a.handle).localeCompare(b.name || b.handle);
-      });
-    socials = featured.concat(rest);
-
-    if (!socials.length) {
-      container.innerHTML = '<p class="creator-empty">No creators match this filter.</p>';
-      return;
-    }
-
-    const platformColors = {
-      Instagram: '#ff2d78',
-      TikTok:    '#00e5ff',
-      YouTube:   '#ff2d78',
-      Twitter:   '#00e5ff'
-    };
-
-    container.innerHTML = socials.map(s => {
-      const handle  = (s.handle || '').replace('@', '');
-      const color   = platformColors[s.platform] || 'var(--cyan)';
-      const initials = handle.slice(0, 2).toUpperCase();
-      const avatarUrl = s.image || null; // no image -> initials fallback (no external hotlinks)
-      const voteId = creatorVoteId(s);
-      const count  = _voteCounts[voteId] || 0;
-      const voted  = _userVotes.has(voteId);
-
-      return `
-        <a class="creator-card" href="${s.url || '#'}" target="_blank" rel="noopener">
-          <div class="cc-avatar-wrap">
-            ${avatarUrl ? `<img src="${avatarUrl}" alt="${s.handle}" class="cc-avatar"
-              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">` : ''}
-            <div class="cc-avatar-fallback" style="display:${avatarUrl ? 'none' : 'flex'};background:${color}22;color:${color};">${initials}</div>
-          </div>
-          <div class="cc-body">
-            <div class="cc-top">
-              <span class="cc-name">${s.name || s.handle}</span>
-              <span class="cc-platform" style="color:${color}">${s.platform}</span>
-              ${s.featured ? '<span class="cc-featured-badge">★ Featured</span>' : ''}
-            </div>
-            <span class="cc-handle" style="color:${color}">${s.handle}</span>
-            <p class="cc-type">${s.type || ''}</p>
-            <p class="cc-desc">${s.desc || ''}</p>
-            ${s.tags && s.tags.length ? `<div class="cc-tags">${s.tags.slice(0,3).map(t=>`<span class="cc-tag">${t}</span>`).join('')}</div>` : ''}
-          </div>
-          <div class="cc-actions">
-            <button type="button" class="cc-vote${voted ? ' active' : ''}"
-              onclick="onCreatorVote(event, '${voteId}')"
-              aria-label="Upvote ${(s.name || s.handle).replace(/'/g, '')}">
-              <span class="cc-vote-icon">▲</span>
-              <span class="cc-vote-count">${count}</span>
-            </button>
-            <span class="cc-arrow">→</span>
-          </div>
-        </a>`;
-    }).join('');
-
-    applyMobileCreatorLimit();
-  } catch(e) {
-    console.error('renderCreatorDirectory error:', e);
-  }
-}
-
-function applyMobileCreatorLimit() {
-  if (window.innerWidth > 900) return;
-  const grid = document.getElementById('creator-grid');
-  if (!grid) return;
-  const cards = [...grid.children];
-  const SHOW = 4;
-  if (cards.length <= SHOW) return;
-
-  cards.forEach((card, i) => { if (i >= SHOW) card.style.display = 'none'; });
-
-  const existing = document.getElementById('creator-more-btn');
-  if (existing) existing.remove();
-
-  const btn = document.createElement('button');
-  btn.id        = 'creator-more-btn';
-  btn.className = 'mobile-more-btn';
-  btn.textContent = `+ ${cards.length - SHOW} More Creators`;
-  btn.onclick = () => { cards.forEach(c => c.style.display = ''); btn.remove(); };
-  grid.parentElement.appendChild(btn);
-}
-
-/* ════════════════════════════════════════════════
-   RENDER SOCIALS
-════════════════════════════════════════════════ */
-function renderSocials() {
-  try {
-  const container = document.getElementById('social-grid');
-  if (!container) return;
-  const limit = parseInt(container.dataset.limit || '999', 10);
-  const socials = (window.PLURGASM_DATA?.socials || [])
-    .filter(s => s.featured)
-    .slice(0, limit);
-
-  if (!socials.length) {
-    container.innerHTML = '<p style="color:var(--faint);font-family:DM Mono,monospace;font-size:11px;letter-spacing:2px;">No featured accounts yet.</p>';
-    return;
-  }
-
-  const platformColors = {
-    Instagram: '#ff2d78',
-    TikTok: '#00e5ff',
-    YouTube: '#ff2d78',
-    Twitter: '#00e5ff'
-  };
-
-  container.innerHTML = socials.map(s => {
-    const handle = (s.handle || '').replace('@','');
-    const color = platformColors[s.platform]
-      || 'var(--cyan)';
-    const initials = handle.slice(0,2).toUpperCase();
-    // no image -> initials fallback (no external hotlinks)
-    const avatarUrl = s.image || null;
-
-    return `
-      <a class="social-card"
-        href="${s.url || '#'}"
-        target="_blank"
-        rel="noopener">
-        <div class="sc-avatar-wrap">
-          ${avatarUrl ? `<img
-            src="${avatarUrl}"
-            alt="${s.handle}"
-            class="sc-avatar"
-            onerror="this.style.display='none';
-              this.nextElementSibling
-                .style.display='flex';"
-          >` : ''}
-          <div class="sc-avatar-fallback"
-            style="display:${avatarUrl ? 'none' : 'flex'};
-              background:${color}22;
-              color:${color};">
-            ${initials}
-          </div>
-        </div>
-        <div class="sc-body">
-          <div class="sc-top">
-            <span class="sc-handle"
-              style="color:${color}">
-              ${s.handle}
-            </span>
-            <span class="sc-platform">
-              ${s.platform}
-            </span>
-          </div>
-          <p class="sc-type">${s.type || ''}</p>
-          ${s.desc ? `<p class="sc-desc">${s.desc}</p>` : ''}
-        </div>
-        <span class="sc-arrow">→</span>
-      </a>`;
-  }).join('');
-
-  applyMobileSocialLimit();
-  } catch(e) {
-    console.error('renderSocials error:', e);
-  }
-}
-
-function applyMobileSocialLimit() {
-  if (window.innerWidth > 900) return;
-  const grid = document.getElementById('social-grid');
-  if (!grid) return;
-  const cards = [...grid.children];
-  const SHOW = 4;
-  if (cards.length <= SHOW) return;
-
-  cards.forEach((card, i) => {
-    if (i >= SHOW) card.style.display = 'none';
-  });
-
-  const existing = document.getElementById('social-more-btn');
-  if (existing) existing.remove();
-
-  const btn = document.createElement('button');
-  btn.id = 'social-more-btn';
-  btn.className = 'mobile-more-btn';
-  btn.textContent = `+ ${cards.length - SHOW} More`;
-  btn.onclick = () => {
-    cards.forEach(c => c.style.display = '');
-    btn.remove();
-  };
-  grid.parentElement.appendChild(btn);
-}
-
-/* ════════════════════════════════════════════════
    COUNTDOWN — auto-selects next upcoming festival
 ════════════════════════════════════════════════ */
 function getNextFestival() {
@@ -1576,69 +1197,30 @@ function renderBlog() {
 }
 
 /* ════════════════════════════════════════════════
-   RENDER FEATURED INFLUENCER OF THE WEEK
+   CREATOR OF THE MONTH (homepage #creator)
 ════════════════════════════════════════════════ */
-function renderFeaturedInfluencer() {
+function renderCreatorOfMonth() {
   try {
-    const inf = window.PLURGASM_DATA?.featuredInfluencer;
-    const container = document.getElementById('featured-influencer');
-    if (!container) return;
-    if (!inf || !inf.active) { container.style.display = 'none'; return; }
-
-    container.style.display = '';
-
-    // the card also renders on /social itself — no point making it link there
-    const onCreatorsPage = /\/social(\.html)?\/?$/.test(location.pathname);
-
-    const links = (inf.links && inf.links.length)
-      ? inf.links
-      : (inf.profileUrl ? [{ platform: inf.platform || 'Profile', url: inf.profileUrl }] : []);
-    const linksHtml = links.filter(l => l.url).map((l, i) =>
-      `<a href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()"
-          class="fi-link-btn ${i === 0 ? 'fi-link-primary' : 'fi-link-secondary'}">
-        ${l.platform} ↗
-      </a>`
-    ).join('');
-
-    container.innerHTML = `
-      <div class="fi-card${onCreatorsPage ? '' : ' fi-card-link'}">
-        <div class="fi-eyebrow-row">
-          <a href="/social" class="fi-eyebrow">Influencer of the Week</a>
+    const section = document.getElementById('creator');
+    const card = document.getElementById('creator-card');
+    if (!section || !card) return;
+    const c = window.PLURGASM_DATA?.creatorOfMonth;
+    if (!c || !c.active) { section.style.display = 'none'; return; }
+    section.style.display = '';
+    const rel = `noopener${c.sponsored ? ' sponsored' : ''}`;
+    card.innerHTML = `
+      ${c.image ? `<img class="com-photo" src="${c.image}" alt="${c.name}" loading="lazy" onerror="this.remove()">` : ''}
+      <div class="com-body">
+        <p class="com-eyebrow">Creator of the Month${c.sponsored ? ' <span class="com-sponsored">Sponsored</span>' : ''}</p>
+        <h2 class="com-name">${c.name}</h2>
+        <p class="com-blurb">${c.blurb}</p>
+        <div class="com-links">
+          <a class="com-btn" href="${c.profileUrl}" target="_blank" rel="${rel}">${c.handle} on ${c.platform} ↗</a>
+          <a class="com-cta" href="/partners#creator-spotlight">Want this spot? $10 / month →</a>
         </div>
-        ${inf.image ? `
-          <div class="fi-media">
-            <div class="fi-photo-wrap">
-              <img src="${inf.image}" alt="${inf.name}"
-                   class="fi-photo${/\.png$/i.test(inf.image) ? ' fi-photo-transparent' : ''}"
-                   onerror="this.closest('.fi-media').style.display='none'">
-            </div>
-          </div>` : ''}
-        <div class="fi-content">
-          <div class="fi-name-row">
-            <div>
-              <p class="fi-name">${inf.name}</p>
-              ${inf.profileUrl
-                ? `<a href="${inf.profileUrl}" target="_blank" rel="noopener" class="fi-handle"
-                      onclick="event.stopPropagation()">${inf.handle}</a>`
-                : `<span class="fi-handle">${inf.handle}</span>`}
-            </div>
-          </div>
-          <p class="fi-blurb">${inf.blurb}</p>
-          ${linksHtml ? `<div class="fi-links">${linksHtml}</div>` : ''}
-        </div>
-        ${onCreatorsPage ? '' : `<a href="/social" class="fi-see-all">See all creators →</a>`}
-      </div>
-    `;
-
-    if (!onCreatorsPage) {
-      const card = container.querySelector('.fi-card');
-      if (card) card.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return; // inner links (profile, see-all) win
-        window.location.href = '/social';
-      });
-    }
+      </div>`;
   } catch (e) {
-    console.error('renderFeaturedInfluencer:', e);
+    console.error('renderCreatorOfMonth error:', e);
   }
 }
 
@@ -1950,10 +1532,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderCategories();
   renderBrands('all');
-  renderFeaturedInfluencer();
-  renderSocials();
-  renderCreatorDirectory();   // immediate default list (works even if votes never load)
-  loadCreatorVotes();         // then fetch vote counts/user votes and re-render sorted
+  renderCreatorOfMonth();
   renderBotw();
   renderBlog();
   renderItemFilters();
@@ -1974,7 +1553,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initBottomNav() {
   const items = document.querySelectorAll('.bn-item');
-  const sections = ['brands','festivals','blog','social'];
+  const sections = ['brands','festivals','blog'];
 
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY + 200;

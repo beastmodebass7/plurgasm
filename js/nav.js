@@ -8,8 +8,6 @@
     { label: 'Festivals',        href: '/#festivals' },
     { label: 'Calendar',         href: '/calendar' },
     { label: 'Events',           href: '/events' },
-    { label: 'Creators',         href: '/social' },
-    { label: 'Social',           href: '/#social' },
     { label: 'Blog',             href: '/blog' },
     { label: 'History',          href: '/history' },
   ];
@@ -19,8 +17,6 @@
     { label: 'Festivals',         href: '/#festivals' },
     { label: 'Festival Calendar', href: '/calendar' },
     { label: 'Events',            href: '/events' },
-    { label: 'Creators',          href: '/social' },
-    { label: 'Social',            href: '/#social' },
     { label: 'Blog &amp; News',   href: '/blog' },
     { label: 'History of Rave',   href: '/history' },
     { label: 'Brand Partners &amp; Deals', href: '/brand-partners' },
@@ -31,10 +27,6 @@
     { label: 'Brands',   href: '/brands',     icon: 'icon-nav-brands.webp' },
     { label: 'Festivals',href: '/#festivals', icon: 'icon-nav-festivals.webp' },
     { label: 'Search',   href: null,          icon: 'icon-nav-search.webp',   isSearch: true },
-    // icon-nav-creators.webp is icon-creator.webp re-padded to match the other
-    // nav icons (art ~65% of the box). It keeps its true colors, so override the
-    // .bn-icon-img screen blend meant for the other nav icons.
-    { label: 'Creators', href: '/social', icon: 'icon-nav-creators.webp?v=2', imgStyle: 'mix-blend-mode:normal;' },
     { label: 'Blog',     href: '/blog',      icon: 'icon-nav-blog.webp' },
     { label: 'Calendar', href: '/calendar', icon: 'icon-nav-calendar.webp' },
   ];

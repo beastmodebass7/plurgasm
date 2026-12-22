@@ -1,7 +1,7 @@
 # PLURGASM — Project Context for Claude Code
 
 ## What this is
-A rave culture directory website — festivals, brands, categories, creators/social, blog.
+A rave culture directory website — festivals, brands, categories, events, blog.
 Live at **plurgasm.com**, hosted on GitHub Pages. Repo: `github.com/beastmodebass7/plurgasm`.
 
 ## Tech stack
@@ -41,14 +41,17 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
 - `css/brand-directory.css` + `js/brand-ui.js`: **shared by `category.html` and `brands.html`** (layout, filter rail,
   brand card `renderBrandCard`, price parsing, brand modal, admin-brand merge). Change them there, not per page.
   The homepage has its own card/modal in `main.js`.
-- `social.html` (`/social`) creators directory · `profile.html` (`/profile`) signed-in user's saved "rave calendar"
+- `social.html` (`/social`): **redirect stub only.** The creators directory, homepage Social Spotlight, Influencer of the
+  Week and creator upvoting were removed in Dec 2026 (no traffic). Keep the stub so old links don't 404; don't re-add
+  the feature unless asked.
+- `profile.html` (`/profile`) signed-in user's saved "rave calendar"
 - `admin.html` (`/admin`) — localStorage-based content editor (no real backend; writes to `pg_admin_*` keys)
 - `brand-partners.html` (`/brand-partners`) — Brand partners + discount codes. Rendered from BRAND_PARTNERS in data.js. Only list brands with a real active deal or referral link.
 - `about.html` (`/about`) — About page: what the site is, who runs it (brand-level, @BeastModeBass), editorial standards, how it's funded, contact. Has AboutPage + Organization JSON-LD (the site's main Organization schema, `@id` https://plurgasm.com/#organization). Linked from every footer (`footer-legal`).
 - `partners.html`, `submit.html`, `submit-article.html`, `safety.html`, `privacy.html`, `terms.html`
 - `festivals/` — hand-built festival detail pages (only some festivals have one; see `detailPage`)
 - **JS** (all in `js/`):
-  - `data.js` — **all site data** (festivals, brands, categories, socials, blog, item filters, etc.)
+  - `data.js` — **all site data** (festivals, brands, categories, blog, item filters, etc.)
   - `main.js` — homepage rendering + interactions (the big one)
   - `nav.js` — header + bottom nav, single source of truth (see below)
   - `search.js` — homepage hero search (indexes data entries, not pages)
@@ -101,8 +104,10 @@ Hero → Countdown strip → then sections:
    as `?cat=`/`?q=`. The homepage grid is a 6-card preview. There are no text category buttons anymore
    (`#brand-filters` was removed). Brand of the Month: visible label only; internal ids/classes/functions still
    use `botw` on purpose. Don't rename them.
-3. **SOCIAL SPOTLIGHT** `#social`: featured creators (one column) + **Influencer of the Week** (`#featured-influencer`) beside them
-4. **"From the Community" — RAVE NEWS & CULTURE** `#blog` (newspaper layout)
+3. **"From the Community" — RAVE NEWS & CULTURE** `#blog` (newspaper layout)
+4. **CREATOR OF THE MONTH** `#creator`: one card (`#creator-card`) from `PLURGASM_DATA.creatorOfMonth`. This is the
+   $10/month Creator Spotlight sold on `/partners#creator-spotlight`. Paid creators must have `sponsored: true`
+   (adds the Sponsored label and `rel="sponsored"`). `active: false` hides the section. Keep it to one card.
 > The numbered "Chapter NN" eyebrows and the scrolling marquee were removed in July 2026 —
 > don't reintroduce them. The `.eyebrow` class itself is still used for non-numbered labels
 > (e.g. "From the Community").
@@ -110,7 +115,7 @@ Hero → Countdown strip → then sections:
 ## Mobile homepage (768px and below)
 Everything is scoped to `<body class="home">`; CSS is the last block in style.css, JS is `initHomeMobile()`,
 `isHomeMobile()` and `applyMobileFestLimit()` in main.js. Desktop and other pages must not change.
-- **Order** (CSS `order` inside `.home-flow`): Festivals, Blog, Shop Rave Brands, Social, then footer. DOM order is
+- **Order** (CSS `order` inside `.home-flow`): Festivals, Blog, Shop Rave Brands, Creator of the Month, then footer. DOM order is
   still the desktop order. A new homepage section needs an `order` there.
 - **Filters**: one set of controls for both layouts. `#fest-filter-toggle` shows/hides every `.fp-item` in
   `#festivals` (class `.filters-open`). On phones, picking a Type keeps Region/Month (desktop resets them), and
@@ -125,8 +130,6 @@ Everything is scoped to `<body class="home">`; CSS is the last block in style.cs
   border, so anything inside the `display: contents` wrapper needs its own `z-index: 1`.
 - **Phone-only elements** use class `.home-m`.
 - 769 to 900px keeps the older `applyMobile*Limit()` behavior (3 festivals).
-- The Creators bottom-nav icon is `images/nav/icon-nav-creators.webp` (artwork about 65% of a 96px box, like the
-  others). Don't point the nav back at `images/icons/icon-creator.webp`, whose art fills its whole box.
 
 ## Element-ID table (verified against current HTML)
 Renders are wired by ID — a typo'd/missing container makes that render silently no-op.
@@ -146,10 +149,9 @@ Renders are wired by ID — a typo'd/missing container makes that render silentl
 | `near-me-btn`, `near-me-controls`, `near-me-status` | `toggleNearMe()` |
 | `rave-cal-cta`, `rave-cal-cta-text`, `rave-cal-cta-link` | inline rave-calendar CTA (uses `window.sb`) |
 | `cat-grid` | `renderCategories()` |
-| `social-grid` (has `data-limit`) | `renderSocials()` |
+| `creator`, `creator-card` | `renderCreatorOfMonth()` |
 | `blog-newspaper` | `renderBlog()` |
 | `botw`, `botw-name`, `botw-cat`, `botw-desc`, `botw-ig`, `botw-url` | `renderBotw()` |
-| `featured-influencer` | `renderFeaturedInfluencer()` |
 | `item-filters`, `item-clear-btn` | `renderItemFilters()` |
 | `brand-grid`, `brand-filter-status` | `renderBrands()` / `filterBrands()` / `updateCategoryUI()` |
 | `brands-all-link` | `updateBrandsAllLink()` |
@@ -208,8 +210,6 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   (data.js), never a bare `b.cat === catId`. A new category also needs entries in category.html
   (`CAT_DESCRIPTIONS`, `CAT_GLOWS`, `CAT_TITLE_CLS`) and the hardcoded dropdowns in admin.html and
   submit.html. (No more `count` field.)
-- **Socials** (`PLURGASM_DATA.socials`): `handle, name, image, platform, type, tags[], sortOrder,
-  featured` (+ `featuredOrder`, `desc`, `url`). Homepage shows featured ones; `/social` is the full directory.
 - **Blog** (`PLURGASM_DATA.blogPosts`): `id, title, slug, author, authorHandle, date, category,
   coverImage, excerpt, body, published, featured`. `body` is an HTML template literal.
   Optional `seoTitle`: short version (≤ 60 chars, keep the keywords) used only for the `<title>` tag.
@@ -219,7 +219,7 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   Categories: `festival-news, culture, fashion, safety, gear`.
 - **Item filters** (`PLURGASM_DATA.itemFilters`): `[{ group, items:[{label, tag}] }]`. `filterByItem(tag)`
   sets `searchQuery` to the tag and re-renders brands (tags must match brand `tags[]`).
-- Singletons: `PLURGASM_DATA.featuredInfluencer{...}`, `PLURGASM_DATA.brandOfWeek{...}`.
+- Singletons: `PLURGASM_DATA.creatorOfMonth{name, handle, image, platform, profileUrl, blurb, sponsored, active}`, `PLURGASM_DATA.brandOfWeek{...}`.
 - Helpers: `getFestivalGenres()` / `getFestivalRegions()` derive the homepage **and** calendar filter
   pills from the data (driven by `FEST_GENRE_ORDER`, `FEST_GENRE_LABELS`, `FEST_REGION_META`) so the
   two pages stay in sync. A new genre/region in the data shows up automatically.
@@ -276,15 +276,14 @@ A blog post's `id` **is** its public URL: **`/posts/<id>/`** (canonical, in the 
 
 ## main.js — function inventory (renderers + handlers)
 Renderers: `renderFestivals`, `renderCalendar`, `renderFestFilterPills`, `renderCategories`,
-`renderItemFilters`, `renderBrands`, `renderSocials`, `renderCreatorDirectory`, `renderBlog`,
-`renderFeaturedInfluencer`, `renderBotw`.
+`renderItemFilters`, `renderBrands`, `renderBlog`,
+`renderBotw`, `renderCreatorOfMonth`.
 Festival logic: `getFilteredFests`, `getDaysBadge`, `festDetailHref`, `festPlaceholderClass`,
 `googleCalUrl`, `haversineDistance`, `getNextFestival`.
 Filters/handlers: `filterFests`, `filterGenre`, `filterRegion`, `filterMonth`, `filterBrands`, `pickCategory`, `updateCategoryUI`,
 `filterByItem`, `setView`, `refreshFestView`, `expandFests`, `updateBrandsAllLink`, `toggleNearMe`,
 `setDistance`, `toggleItemGroup`, `priceChipClass`.
 Brand modal: `openBrandModal`, `closeBrandModal`, `shareBrand`.
-Creator voting (Supabase): `loadCreatorVotes`, `onCreatorVote`, `creatorVoteId` + upvote animations.
 Init (in `DOMContentLoaded`): merges `pg_admin_*` localStorage data, applies admin ordering, then
 `renderFestFilterPills → renderFestivals → renderCategories → renderBrands → … → initCountdown,
 initCountUp, initScrollAnimations, initBottomNav`. Mobile-only `applyMobile*Limit()`
@@ -298,8 +297,9 @@ nav.js fills them on `DOMContentLoaded`. **Never edit nav markup in individual H
 ## Supabase (auth.js + saves.js + views.js + main.js)
 - `auth.js` creates the client and sets `window.sb` (Google OAuth). Other scripts reuse `window.sb`;
   they poll briefly for it because `auth.js` may init after them.
-- Tables/RPCs in use: `votes` (creator upvotes), `saved_festivals` (profile rave-calendar),
-  `post_views` + RPC `increment_post_view`, RPC `get_vote_counts`.
+- Tables/RPCs in use: `saved_festivals` (profile rave-calendar),
+  `post_views` + RPC `increment_post_view`.
+  Unused since Dec 2026: table `votes` and RPC `get_vote_counts` (old creator upvotes).
 - **View count backup.** `.github/workflows/view-snapshot.yml` runs `update-view-snapshot.js` daily
   (and on demand from the Actions tab) and commits `js/view-snapshot.js`. Every count shown is
   `max(live, snapshot)`, so numbers never drop, and if Supabase is down the snapshot is shown instead.
@@ -322,7 +322,7 @@ nav.js fills them on `DOMContentLoaded`. **Never edit nav markup in individual H
   globals/`PLURGASM_DATA`, never the file.
 - **`calendar.html` reads `window.PLURGASM_DATA.festivals`, not a bare `FESTIVALS`.** The bare `const
   FESTIVALS` is scoped to data.js. On the calendar page use `(window.PLURGASM_DATA && PLURGASM_DATA.festivals) || []`.
-- **Header is full.** Eight desktop nav links only fit because of the 901 to 1439px rules under `.nav-cta`
+- **Header is full.** The desktop nav links (six since Dec 2026) only fit because of the 901 to 1439px rules under `.nav-cta`
   in style.css. Check those widths before adding or renaming a link.
 - **UTC date off-by-one.** `new Date('2026-05-30')` parses as **UTC midnight**, so in US timezones it
   renders as the day *before*. Existing code dodges this by either appending `T00:00:00Z` and reading
@@ -337,12 +337,12 @@ nav.js fills them on `DOMContentLoaded`. **Never edit nav markup in individual H
   backtick or unescaped `${` in user-facing strings, and remember onclick attributes embed values via
   `'${...}'` — an apostrophe in that value will break the attribute.
 - **`stopPropagation` on inner buttons.** Cards are clickable (`onclick="openBrandModal(...)"` /
-  `window.open(...)`). Any button/link *inside* a card (IG link, save heart, upvote, etc.) must call
+  `window.open(...)`). Any button/link *inside* a card (IG link, save heart, etc.) must call
   `event.stopPropagation()` (and `preventDefault()` where it's a link) or the card's click fires too.
 - **Brand without `id` won't open.** See Brands shape above — card onclick passes `b.id`; no id → `openBrandModal('undefined')` → no match → nothing happens. Give every brand a unique `id`.
 - **Supabase RLS needs matching policies per operation.** A working `SELECT` doesn't imply `INSERT`/
-  `DELETE` work. Voting (`votes`) and saves (`saved_festivals`) do insert **and** delete; if a policy
-  is missing the call fails silently (caught + logged). When votes/saves "don't stick," check RLS
+  `DELETE` work. Saves (`saved_festivals`) do insert **and** delete; if a policy
+  is missing the call fails silently (caught + logged). When saves "don't stick," check RLS
   policies cover the exact operation for the authed user, not just read.
 - **Cache / hard-refresh before assuming a fix failed.** GitHub Pages + the browser cache JS/CSS
   aggressively. After pushing, hard-refresh (Ctrl/Cmd+Shift+R) and give Pages ~30s before concluding

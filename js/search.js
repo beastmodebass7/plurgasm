@@ -102,22 +102,6 @@
       });
     } catch (e) { console.error('artist search index error:', e); }
 
-    // Socials
-    SOCIALS.forEach(s => allItems.push({
-      type: 'social',
-      _name: s.handle.toLowerCase(),
-      _blob: [s.handle, s.platform, s.type, s.desc].join(' ').toLowerCase(),
-      render: () => `
-        <div class="sr-item" onclick="goSocial('${s.handle}')">
-          <div class="sr-icon">📱</div>
-          <div class="sr-text">
-            <span class="sr-name">${s.handle}</span>
-            <span class="sr-sub">${s.platform} · ${s.type}</span>
-          </div>
-          <span class="sr-badge sr-badge-social">Social</span>
-          <span class="sr-arrow">→</span>
-        </div>`,
-    }));
   }
 
   function runSearch(q) {
@@ -138,8 +122,8 @@
     // Group by type in order
     // Artists lead: the roster is tiny, so the group only appears on a direct
     // hit (name/genre) — and then it's almost always what was searched for.
-    const order   = ['artist','festival','brand','category','social'];
-    const labels  = { artist:'🎤 Artists', festival:'🎪 Festivals', brand:'🏷️ Brands', category:'🗂️ Categories', social:'📱 Social' };
+    const order   = ['artist','festival','brand','category'];
+    const labels  = { artist:'🎤 Artists', festival:'🎪 Festivals', brand:'🏷️ Brands', category:'🗂️ Categories' };
     const grouped = {};
     scored.forEach(({ item }) => {
       if (!grouped[item.type]) grouped[item.type] = [];
@@ -224,20 +208,6 @@
     closeSearch();
     filterBrands(id, document.querySelector(`[data-cat="${id}"]`));
     document.getElementById('brands').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  window.goSocial = function(handle) {
-    closeSearch();
-    document.getElementById('social').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(() => {
-      document.querySelectorAll('.spotlight-card').forEach(c => {
-        const h = c.querySelector('.spot-handle');
-        if (h && h.textContent.trim() === handle) {
-          c.style.outline = '1px solid var(--green)';
-          setTimeout(() => c.style.outline = '', 2500);
-        }
-      });
-    }, 500);
   };
 
   function closeSearch() {

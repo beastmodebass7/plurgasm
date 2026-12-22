@@ -4704,17 +4704,6 @@ PLURGASM_DATA.itemFilters = [
   }
 ];
 
-const SOCIALS = [
-  { handle: '@beastmodebass',    name: 'Beast Mode Bass',   image: null, platform: 'Instagram', type: 'Meme Page', tags: ['memes','festival-culture','community','plur'],                    sortOrder: 1, featured: true, featuredOrder: 1, desc: 'Rave memes, festival culture, and community content. Also the people who built this site — so yeah, we put ourselves first. No shame. Follow us.', url: 'https://www.instagram.com/beastmodebass/' },
-  { handle: '@jarren_ellis',     name: 'Jarren Ellis',      image: 'images/creators/jarren_ellis.webp', platform: 'Instagram', type: 'Creator',   tags: ['rave-culture','flow-arts','festival-coverage','harm-reduction'], sortOrder: 2, featured: true, featuredOrder: 2, desc: 'Rave culture content from inside the scene. Festival coverage, flow arts, and genuine community energy worth following.', url: 'https://www.instagram.com/jarren_ellis/' },
-  { handle: '@edc_lasvegas',     name: 'EDC Las Vegas',     image: null, platform: 'Instagram', type: 'Festival',  tags: ['edc','festival','insomniac','las-vegas'],                        sortOrder: 3, featured: true, featuredOrder: 3, desc: 'Official EDC Las Vegas. 30th anniversary content, lineup reveals, and behind-the-scenes from the electric sky.', url: 'https://www.instagram.com/edc_lasvegas/' },
-  { handle: '@electricforest',   name: 'Electric Forest',   image: null, platform: 'Instagram', type: 'Festival',  tags: ['electric-forest','festival','michigan','bass'],                 sortOrder: 4, featured: false, desc: 'Official Electric Forest. Forest magic, lineup announcements, and art from Rothbury Michigan.', url: 'https://www.instagram.com/electricforest/' },
-  { handle: '@dancesafe',        name: 'DanceSafe',         image: null, platform: 'Instagram', type: 'Safety',    tags: ['harm-reduction','safety','drug-checking','community'],          sortOrder: 5, featured: false, desc: 'The most important account in the rave community. Harm reduction, drug checking, and real information with zero judgment.', url: 'https://www.instagram.com/dancesafe/' },
-  { handle: '@insomniac_events', name: 'Insomniac Events',  image: null, platform: 'Instagram', type: 'Festival',  tags: ['insomniac','edc','project-glow','festival-production'],         sortOrder: 6, featured: false, desc: 'Official Insomniac. EDC, Project GLOW, Dreamstate and more — festival announcements and production content.', url: 'https://www.instagram.com/insomniac_events/' },
-];
-
-window.PLURGASM_DATA.socials = SOCIALS;
-
 /* ════════════════════════════════════════════════
    BRAND PARTNERS — renders /brand-partners
    Real, active partnerships only: brands we have a referral link
@@ -4778,15 +4767,20 @@ const COMMUNITY_PARTNERS = [
 ];
 window.PLURGASM_DATA.communityPartners = COMMUNITY_PARTNERS;
 
-window.PLURGASM_DATA.featuredInfluencer = {
+/* ════════════════════════════════════════════════
+   CREATOR OF THE MONTH: one compact card on the homepage (#creator).
+   Sold as the $10/month Creator Spotlight on /partners. Swap this object
+   each month. image: local file in /images (or null).
+════════════════════════════════════════════════ */
+window.PLURGASM_DATA.creatorOfMonth = {
   handle: '@impeakingpod',
   name: "I'M PEAKING",
   image: 'images/impeakingpod.webp',
   platform: 'Instagram',
   profileUrl: 'https://www.instagram.com/impeakingpod/',
-  blurb: "The rave scene's favorite podcast — EDM, festivals, and culture by ravers, for ravers, with new episodes every other Wednesday. Known for candid artist interviews and championing harm reduction alongside End Overdose. A voice that actually lives the culture.",
-  posts: [],
-  active: true
+  blurb: "The rave scene's favorite podcast: EDM, festivals, and culture by ravers, for ravers, with new episodes every other Wednesday. Known for candid artist interviews and championing harm reduction alongside End Overdose. A voice that actually lives the culture.",
+  sponsored: false,   // true when the creator PAID for the spot: shows a "Sponsored" label
+  active: true         // false hides the whole homepage section
 };
 
 PLURGASM_DATA.brandOfWeek = {

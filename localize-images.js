@@ -1,23 +1,19 @@
 #!/usr/bin/env node
 /*
- * localize-images.js — download externally-hotlinked brand logos + creator
- * avatars, optimize to WebP, and store them under images/ so the site stops
+ * localize-images.js — download externally-hotlinked brand logos,
+ * optimize to WebP, and store them under images/ so the site stops
  * depending on other companies' servers (rate limits, bot blocks, redirects).
  *
  * Sources handled:
  *   - brand.logo pointing at a favicon.ico  -> sharp can't decode .ico, so we
  *     fetch a 128px PNG from Google's favicon service for the brand's domain
  *   - brand.logo pointing at a normal image -> downloaded directly
- *   - socials[] with no local image         -> unavatar.io/instagram/<handle>
- *     (?fallback=false so a missing avatar FAILS instead of saving a generic
- *     placeholder)
  *
  * Outputs:
  *   brand logos     -> images/brands/<brand-id>.webp   (max 128x128)
- *   creator avatars -> images/creators/<handle>.webp   (max 200x200)
  *
  * Re-runnable: reads js/data.js each time, only touches entries whose
- * logo/image is still external (or null, for socials). After a run, point the
+ * logo/image is still external. After a run, point the
  * data.js fields at the printed local paths. Never throws on a single failure.
  *
  * Usage:  node localize-images.js
@@ -103,40 +99,18 @@ async function run() {
     }
   }
 
-  // ── Creator avatars ──────────────────────────────────────────────────────
-  console.log('\n=== CREATOR AVATARS ===');
-  for (const s of data.socials || []) {
-    if (s.image && isLocal(s.image)) continue;
-    const handle = (s.handle || '').replace('@', '');
-    if (!handle) continue;
-    const outRel = `images/creators/${handle}.webp`;
-    const source = s.image && !isLocal(s.image)
-      ? s.image
-      : `https://unavatar.io/instagram/${handle}?fallback=false`;
-    try {
-      const buf = await download(source);
-      await toWebp(buf, path.join(ROOT, outRel), 200);
-      results.push({ kind: 'creator', label: s.handle, outRel, source, error: null });
-      console.log(`  SUCCESS  ${s.handle}  ->  ${outRel}`);
-    } catch (e) {
-      results.push({ kind: 'creator', label: s.handle, outRel: null, source, error: e.message });
-      console.log(`  FAILED   ${s.handle}  (${source})  — ${e.message}`);
-    }
-  }
-
   // ── Summary ──────────────────────────────────────────────────────────────
   const ok = results.filter((r) => !r.error);
   const bad = results.filter((r) => r.error);
   console.log('\n================ SUMMARY ================');
   console.log(`${ok.filter((r) => r.kind === 'brand').length} logos localized, ` +
-    `${ok.filter((r) => r.kind === 'creator').length} avatars localized, ` +
     `${bad.length} failed`);
   if (ok.length) {
     console.log('\nPoint these data.js fields at the new local paths:');
     for (const r of ok) console.log(`  ${r.kind}  ${r.label}  ->  ${r.outRel}`);
   }
   if (bad.length) {
-    console.log('\nFailed (brands: set logo to null; creators: supply an image manually):');
+    console.log('\nFailed (set logo to null):');
     for (const r of bad) console.log(`  ${r.kind}  ${r.label}  — ${r.error}  (${r.source})`);
   }
 }
