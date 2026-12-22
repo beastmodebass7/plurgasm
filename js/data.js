@@ -300,6 +300,45 @@ const BRANDS = [
 
 PLURGASM_DATA.blogPosts = [
   {
+    id: 'dom-dolla-ai-music-beatport',
+    title: 'Dom Dolla Says AI Music on Beatport Leaves Him "Really Sad and Lost"',
+    seoTitle: 'Dom Dolla on AI Music Flooding Beatport',
+    slug: 'dom-dolla-ai-music-beatport',
+    author: 'PLURGASM',
+    authorHandle: '@plurgasm',
+    date: '2026-12-22',
+    category: 'culture',
+    coverImage: '/images/blog/dom-dolla-ai-music-beatport.webp',
+    excerpt: 'Dom Dolla called out the flood of AI tracks on Beatport. Beatport already bans fully AI-made music, and YouTube is cutting its pay. So why is it still everywhere?',
+    published: true,
+    featured: true,
+    body: `<p>Dom Dolla has had enough of AI music. On December 21 he posted on X that the amount of it on Beatport leaves him "feeling really sad and lost."<sup><a href="#src-1">[1]</a></sup> His advice to producers was simple: go find the joy in making music.</p>
+
+<p>He was quick to add that Beatport isn't the target. He says the people he has met there can't stand AI music either.<sup><a href="#src-1">[1]</a></sup></p>
+
+<h2>Wait, isn't it already banned?</h2>
+
+<p>Mostly, yes. Since August, Beatport's rules block tracks made fully or mostly by AI. Songs that only got some help from AI can stay, but they get tagged behind the scenes.<sup><a href="#src-2">[2]</a></sup> If Dom is still seeing a flood, either tracks are slipping through or a lot of "AI-assisted" music is landing in the store.</p>
+
+<h2>Now the money is moving</h2>
+
+<p>On December 4, YouTube said fully AI-made tracks will stop earning from its music subscription payouts. They can still make ad money.<sup><a href="#src-3">[3]</a></sup></p>
+
+<h2>Our take</h2>
+
+<p>AI as a tool is one thing. Uploading piles of tracks nobody cared about making is another. The best moments on a dancefloor come from a person who had something to say. So buy a track from a small producer this week, and tell them you played it.</p>
+
+<p><strong>Would you still dance to a track if you found out AI made it?</strong></p>
+
+<h2>Sources</h2>
+<ol class="sources">
+  <li id="src-1"><a href="https://weraveyou.com/2026/12/dom-dolla-ai-music-beatport" target="_blank" rel="noopener">We Rave You, "Dom Dolla says the amount of AI music on Beatport leaves him 'sad and lost'," December 21, 2026</a></li>
+  <li id="src-2"><a href="https://www.beatportal.com/articles/1571333-beatport-expands-beatdapp-partnership-to-detect-ai-generated-music" target="_blank" rel="noopener">Beatport, "Beatport Expands Beatdapp Partnership to Detect AI-Generated Music," August 12, 2026</a></li>
+  <li id="src-3"><a href="https://www.musicbusinessworldwide.com/youtube-is-cutting-fully-ai-generated-tracks-out-of-its-subscription-payouts-and-launching-a-tool-to-detect-ai-clones-of-artists-singing-voices/" target="_blank" rel="noopener">Music Business Worldwide, "YouTube is cutting fully AI-generated tracks out of its subscription payouts," December 5, 2026</a></li>
+</ol>
+`
+  },
+  {
     id: 'clubstudiotime-denver-white-room',
     title: 'Inside the White Room: How Club Studio Time Became a Home for Riddim on YouTube',
     seoTitle: 'Club Studio Time: Inside the White Room in Denver',
