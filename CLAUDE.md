@@ -87,6 +87,36 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
     in the repo root: it's the IndexNow key, and pings fail without it.
 - `llms.txt` — summary for AI crawlers. Its Blog Posts list is **generated** (`GEN:LLMS-POSTS`); edit the rest by hand.
 
+## Images
+**Every new post or festival needs its own local image.** No hotlinks (`http…`) in `coverImage` or a
+festival/event `image`, no image shared by two items, and never `og-default.webp` as a post cover.
+
+Rules for photos:
+- Free sources only: Unsplash, Pexels, Pixabay, or Wikimedia Commons (public domain or CC0 only). Open each
+  photo's page and confirm its license. Skip Unsplash+ and any other paid photos.
+- Never use Google Images, Instagram, news sites, festival websites, official posters, logos, or artist press photos.
+- No close-ups of recognizable people. Crowds, lights, stages and gear are fine.
+- Never use a photo that suggests it shows a specific event if it doesn't. Read the photo page's caption:
+  many "generic" shots name a festival or artist.
+- Don't use the same photo twice.
+- Log every photo in `images/CREDITS.md`: file, photographer, page link, license, date downloaded.
+- If you can't confirm a license or download a photo, make a graphic. News about a specific event
+  (cancellations, bans, lineups, guides to one festival) gets a graphic, not a stock photo.
+
+Blog covers: `images/blog/<post-id>.webp`, 1200x630, under 150 KB; set `coverImage: '/images/blog/<post-id>.webp'`.
+
+Festival and event art: `node make-festival-art.js` makes whatever is missing
+(`node make-festival-art.js <id> --force` redraws one). It uses sharp, opentype.js and
+`assets/fonts/BebasNeue-Regular.ttf`.
+- `images/festivals/<id>.webp` (1200x750, no text, dark bottom third): set as the festival's `image`.
+- `images/og/<id>.webp` (1200x630, name, location, dates): share image for festivals with a detail page.
+  Point the page's `og:image` and `twitter:image` to `https://plurgasm.com/images/og/<id>.webp`
+  (event-schema.js already does this for JSON-LD).
+- `images/events/<id>.webp` (square): set as the event's `image`.
+- After a date change, redraw that festival with `--force` so the share image shows the new dates.
+- Add the new venue to `SETTING` in the script if the guessed scene is wrong.
+- Never copy a festival's logo, lettering, mascot or stage design.
+
 ## Script load order (important)
 On the homepage `data.js` → `main.js` → `search.js` are loaded **in that order with `defer`** at the
 end of `<body>`. `main.js` reads the globals `FESTIVALS`/`BRANDS`/`CATEGORIES` defined in `data.js`,

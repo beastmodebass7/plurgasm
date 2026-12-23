@@ -138,7 +138,8 @@
       eventStatus: EVENT_STATUS[f.eventStatus] || EVENT_STATUS.scheduled,
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: place(f),
-      image: [f.image ? absolute(f.image) : DEFAULT_IMAGE],
+      // Festivals with a detail page have a share image from make-festival-art.js.
+      image: [f.detailPage ? SITE + '/images/og/' + f.id + '.webp' : f.image ? absolute(f.image) : DEFAULT_IMAGE],
       description: description(f),
       url: eventUrl(f),
       offers: offers(f),

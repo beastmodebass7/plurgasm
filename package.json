@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/beastmodebass7/plurgasm#readme",
   "devDependencies": {
+    "opentype.js": "^1.3.4",
     "sharp": "^0.35.2"
   }
 }
