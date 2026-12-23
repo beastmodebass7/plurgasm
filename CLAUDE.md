@@ -7,6 +7,7 @@ Live at **plurgasm.com**, hosted on GitHub Pages. Repo: `github.com/beastmodebas
 ## Tech stack
 Pure HTML/CSS/vanilla JS. **No frameworks, no build step.** Edit files → commit → push → live in ~30s.
 Supabase (auth + a few tables) via CDN. Google Fonts: Bebas Neue (display), Chakra Petch (body), DM Mono (mono/labels).
+Admin panel removed Dec 2026. All content is edited in js/data.js.
 
 ## Design system
 Dark bg `#06060c` · cyan `#00e5ff` (primary) · pink `#ff2d78` (secondary) · purple `#b64dff` ·
@@ -39,13 +40,12 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
   - `q`: text search over name, category, style, location, description, IG and tags (`?q=led`).
   - Params combine with AND. Unknown or empty-category values are ignored. Canonical is always `/brands`.
 - `css/brand-directory.css` + `js/brand-ui.js`: **shared by `category.html` and `brands.html`** (layout, filter rail,
-  brand card `renderBrandCard`, price parsing, brand modal, admin-brand merge). Change them there, not per page.
+  brand card `renderBrandCard`, price parsing, brand modal). Change them there, not per page.
   The homepage has its own card/modal in `main.js`.
 - `social.html` (`/social`): **redirect stub only.** The creators directory, homepage Social Spotlight, Influencer of the
   Week and creator upvoting were removed in Dec 2026 (no traffic). Keep the stub so old links don't 404; don't re-add
   the feature unless asked.
 - `profile.html` (`/profile`) signed-in user's saved "rave calendar"
-- `admin.html` (`/admin`) — localStorage-based content editor (no real backend; writes to `pg_admin_*` keys)
 - `brand-partners.html` (`/brand-partners`) — Brand partners + discount codes. Rendered from BRAND_PARTNERS in data.js. Only list brands with a real active deal or referral link.
 - `about.html` (`/about`) — About page: what the site is, who runs it (brand-level, @BeastModeBass), editorial standards, how it's funded, contact. Has AboutPage + Organization JSON-LD (the site's main Organization schema, `@id` https://plurgasm.com/#organization). Linked from every footer (`footer-legal`).
 - `partners.html`, `submit.html`, `submit-article.html`, `safety.html`, `privacy.html`, `terms.html`
@@ -208,7 +208,7 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   `parent` = another category's id when its brands should also be listed and counted under that one,
   e.g. `light-up-shoes` has `parent:'shoes'`). Filter and count brands with `brandInCategory(b, catId)`
   (data.js), never a bare `b.cat === catId`. A new category also needs entries in category.html
-  (`CAT_DESCRIPTIONS`, `CAT_GLOWS`, `CAT_TITLE_CLS`) and the hardcoded dropdowns in admin.html and
+  (`CAT_DESCRIPTIONS`, `CAT_GLOWS`, `CAT_TITLE_CLS`) and the hardcoded dropdown in
   submit.html. (No more `count` field.)
 - **Blog** (`PLURGASM_DATA.blogPosts`): `id, title, slug, author, authorHandle, date, category,
   coverImage, excerpt, body, published, featured`. `body` is an HTML template literal.
@@ -284,7 +284,7 @@ Filters/handlers: `filterFests`, `filterGenre`, `filterRegion`, `filterMonth`, `
 `filterByItem`, `setView`, `refreshFestView`, `expandFests`, `updateBrandsAllLink`, `toggleNearMe`,
 `setDistance`, `toggleItemGroup`, `priceChipClass`.
 Brand modal: `openBrandModal`, `closeBrandModal`, `shareBrand`.
-Init (in `DOMContentLoaded`): merges `pg_admin_*` localStorage data, applies admin ordering, then
+Init (in `DOMContentLoaded`): runs
 `renderFestFilterPills → renderFestivals → renderCategories → renderBrands → … → initCountdown,
 initCountUp, initScrollAnimations, initBottomNav`. Mobile-only `applyMobile*Limit()`
 helpers cap visible cards (see "Mobile homepage").
@@ -347,8 +347,6 @@ nav.js fills them on `DOMContentLoaded`. **Never edit nav markup in individual H
 - **Cache / hard-refresh before assuming a fix failed.** GitHub Pages + the browser cache JS/CSS
   aggressively. After pushing, hard-refresh (Ctrl/Cmd+Shift+R) and give Pages ~30s before concluding
   a change didn't work.
-- **admin.html edits are localStorage only** (`pg_admin_festivals/brands/fest_order/brand_order`).
-  They layer on top of data.js at runtime for that browser — they are **not** persisted to the repo.
 
 ## Conventions
 - **Genre strings** (exact, used in `festivals[].genres` and the vibe pills): `EDM`, `House`, `Techno`,

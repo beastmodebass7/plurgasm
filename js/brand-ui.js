@@ -7,12 +7,6 @@
   const brands     = data.brands     || [];
   const categories = data.categories || [];
 
-  /* Brands added in admin.html (localStorage, this browser only) */
-  try {
-    const extra = JSON.parse(localStorage.getItem('pg_admin_brands') || '[]');
-    if (extra.length) brands.push(...extra);
-  } catch (e) {}
-
   /* Fill in any missing ids: the card and modal both look brands up by id */
   brands.forEach(b => {
     if (!b.id) b.id = b.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

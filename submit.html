@@ -642,18 +642,6 @@ async function handleSubmit(e) {
   btn.textContent = 'Sending...';
 
   try {
-    const data = Object.fromEntries(new FormData(form));
-
-    // Save to localStorage so admin panel can review later
-    const submissions = JSON.parse(localStorage.getItem('pg_submissions') || '[]');
-    submissions.push({
-      id: 'sub-' + Date.now(),
-      submittedAt: new Date().toISOString(),
-      status: 'pending',
-      ...data
-    });
-    localStorage.setItem('pg_submissions', JSON.stringify(submissions));
-
     // Send to Formspree
     const response = await fetch('https://formspree.io/f/mlgvqnoj', {
       method: 'POST',

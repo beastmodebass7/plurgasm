@@ -11,7 +11,7 @@
  *
  * Rules:
  * - Only URLs listed in sitemap.xml are sent (so noindex pages like /profile
- *   and /admin never are), plus pages of blog posts that were just deleted.
+ *   never are), plus pages of blog posts that were just deleted.
  * - The key is the <32 hex>.txt file in the repo root (its content = its name).
  *   Never delete or rename that file, or IndexNow will reject every ping.
  * - Never fails the workflow: network or API errors are logged, exit code 0.

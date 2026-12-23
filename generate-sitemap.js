@@ -45,7 +45,7 @@ function addUrl(loc, changefreq, priority) {
   urls.push({ loc: SITE + loc, lastmod: today, changefreq, priority });
 }
 
-// --- Static pages (admin.html intentionally excluded) ---------------------
+// --- Static pages ---------------------------------------------------------
 addUrl('/',                'daily',   '1.0');
 addUrl('/blog',            'daily',   '0.8');
 addUrl('/brands',          'weekly',  '0.8'); // All-brands directory

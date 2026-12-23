@@ -463,29 +463,6 @@ footer {
 </footer>
 
 <script>
-// Save to localStorage before Formspree navigates away
-document.getElementById('article-form').addEventListener('submit', function(e) {
-  const form = e.target;
-  const submission = {
-    id: 'article-' + Date.now(),
-    submittedAt: new Date().toISOString(),
-    status: 'pending',
-    author: form.author?.value || '',
-    social: form.social?.value || '',
-    email: form.email?.value || '',
-    title: form.title?.value || '',
-    category: form.category?.value || '',
-    excerpt: form.excerpt?.value || '',
-    coverImage: form.cover_image?.value || '',
-    body: form.body?.value || '',
-    notes: form.notes?.value || '',
-  };
-  const existing = JSON.parse(localStorage.getItem('pg_article_submissions') || '[]');
-  existing.push(submission);
-  localStorage.setItem('pg_article_submissions', JSON.stringify(existing));
-  // form submits normally to Formspree after this
-});
-
 // Handle Formspree redirect back with ?success
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.has('success') || urlParams.get('success') === 'true') {

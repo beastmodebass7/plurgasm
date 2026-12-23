@@ -1225,11 +1225,10 @@ function renderCreatorOfMonth() {
 }
 
 /* ════════════════════════════════════════════════
-   RENDER BOTW — Brand of the Month (admin override)
+   RENDER BOTW — Brand of the Month
 ════════════════════════════════════════════════ */
 function renderBotw() {
-  const bw = JSON.parse(localStorage.getItem('pg_admin_botw') || 'null')
-             || PLURGASM_DATA.brandOfWeek;
+  const bw = PLURGASM_DATA.brandOfWeek;
   if (!bw) return;
 
   const botwCard = document.getElementById('botw');
@@ -1497,36 +1496,6 @@ function renderArtist() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Merge admin-added festivals and brands from localStorage
-  const extraFests = JSON.parse(localStorage.getItem('pg_admin_festivals') || '[]');
-  extraFests.forEach(f => FESTIVALS.push(f));
-  const extraBrands = JSON.parse(localStorage.getItem('pg_admin_brands') || '[]');
-  extraBrands.forEach(b => BRANDS.push(b));
-
-  // Apply admin-saved display ordering
-  const festOrder = JSON.parse(localStorage.getItem('pg_admin_fest_order') || 'null');
-  if (festOrder && festOrder.length) {
-    FESTIVALS.sort((a, b) => {
-      const ai = festOrder.indexOf(a.id);
-      const bi = festOrder.indexOf(b.id);
-      if (ai === -1 && bi === -1) return 0;
-      if (ai === -1) return 1;
-      if (bi === -1) return -1;
-      return ai - bi;
-    });
-  }
-  const brandOrder = JSON.parse(localStorage.getItem('pg_admin_brand_order') || 'null');
-  if (brandOrder && brandOrder.length) {
-    BRANDS.sort((a, b) => {
-      const ai = brandOrder.indexOf(a.name);
-      const bi = brandOrder.indexOf(b.name);
-      if (ai === -1 && bi === -1) return 0;
-      if (ai === -1) return 1;
-      if (bi === -1) return -1;
-      return ai - bi;
-    });
-  }
-
   renderFestFilterPills();   // populate vibe + region dropdowns from data (in sync w/ calendar)
   renderFestivals();
 

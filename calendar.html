@@ -1096,7 +1096,7 @@ function getFilteredFestivals() {
     const genreOk  = _genreFilter  === ''    || (f.genres && f.genres.includes(_genreFilter));
     const regionOk = _regionFilter === ''    || f.region === _regionFilter;
     const monthOk  = _monthFilter  === ''    || (f.sortDate && parseInt(f.sortDate.split('-')[1], 10) === _monthFilter);
-    // organizer:null (or missing, e.g. admin-added fests) only matches "All organizers".
+    // organizer:null (or missing) only matches "All organizers".
     const organizerOk = _organizerFilter === '' || f.organizer === _organizerFilter;
     const savedOk  = _savedMode !== 'saved'  || (window.PlurSaves && window.PlurSaves.isSaved(f.id));
 
@@ -1684,8 +1684,7 @@ function populateCalFilterSelects() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const extraFests = JSON.parse(localStorage.getItem('pg_admin_festivals') || '[]');
-  festivals = [...((window.PLURGASM_DATA && window.PLURGASM_DATA.festivals) || []), ...extraFests];
+  festivals = (window.PLURGASM_DATA && window.PLURGASM_DATA.festivals) || [];
 
   if (!festivals.length) {
     console.warn('No festival data found');
