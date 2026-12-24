@@ -28,7 +28,7 @@ const HOST = 'plurgasm.com';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 // When js/data.js changes, these pages show different lists (festivals, posts, brands)
 // even though their HTML files didn't change.
-const DATA_PAGES = ['/', '/calendar', '/blog', '/brands'];
+const DATA_PAGES = ['/', '/calendar', '/raves-near-me', '/blog', '/brands'];
 
 function findKey() {
   const f = fs.readdirSync(ROOT).find(n => /^[0-9a-f]{32}\.txt$/.test(n));

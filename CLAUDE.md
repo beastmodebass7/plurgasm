@@ -18,6 +18,13 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
 - `calendar.html` — full festival calendar + map view (`/calendar`). Ranks #1 on Bing for "rave schedule 2027".
   Below the JS calendar is a **generated** static "2027 Rave Schedule" (`#rave-schedule-2027`) + Event JSON-LD
   in `<head>`, both filled by `build-schedule.js` between `GEN:SCHEDULE` / `GEN:SCHEDULE-SCHEMA` markers. Never hand-edit those.
+- `raves-near-me.html` (`/raves-near-me`): the standalone rave map. Targets "raves near me", "raves near me 2027" and
+  "events near me". Shows only upcoming events in `NEAR_ME_YEAR` (js/events-data.js), from `FESTIVALS` **and** `EVENTS`.
+  Logic in `js/raves-near-me.js`; the map itself is the shared `js/festival-map.js`, same as `/calendar?view=map`
+  (keep both). The by-state list (`GEN:NEAR-ME`) is **generated** by `build-schedule.js`; never hand-edit it.
+  Location comes from the browser (asked on button press, never on page load) or the city dropdown, and is never
+  stored, put in the URL or sent to analytics. An event needs `lat`/`lng` to get a pin and a distance.
+  New year: change `NEAR_ME_YEAR`, then the year in the page's title, description, H1 and copy.
 - `events.html` (`/events`): compact list of every festival **plus** the smaller `EVENTS` entries. Logic in
   `js/events.js`; `js/events-data.js` maps both arrays to one shape (also used by the build). Load order:
   `data.js` → `event-schema.js` → `events-data.js` → `events.js`. Its Event JSON-LD
@@ -195,6 +202,7 @@ Other pages: `calendar.html` → `cal-output`, `fest-map`, `cal-vibe-select`, `c
 `brands-rail`, `brands-filter-toggle`, `brands-ft-count`, `brands-clear` (+ shared brand-modal IDs).
 `events.html` → `ev-list`, `ev-count`, `ev-more`, `ev-clear`, `ev-note`, `ev-search`, `ev-views`, `ev-sort`,
 `ev-from`, `ev-to`, `ev-groups`, `ev-panel`, `ev-filter-toggle`, `ev-filter-count`.
+`raves-near-me.html` → `nm-locate`, `nm-city`, `nm-status`, `nm-miles`, `nm-month`, `nm-genre`, `nm-map`, `nm-count`, `nm-list`, `nm-more`, `nm-states`.
 `blog-post.html` → `post-main`, `post-body`, `more-section`, `more-posts-grid`.
 `profile.html` → `profile-root`, `pf-signin-btn`, `pf-content`, `pf-cal-root`, `pf-cal-title`, `pf-cal-grid`, `pf-cal-daypanel`.
 Nav (built by nav.js): `mobile-menu`, `hamburger`, `bottom-nav`, `auth-slot`.
@@ -217,7 +225,7 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   parties, boat parties, tour stops). **Never copy a festival into it**; /events adds every festival itself.
   Fields: `id` (unique, kebab-case), `name`, `startDate`, `endDate` (optional), `venue`, `city`,
   `state` (2-letter US state or Canadian province), `artists[]` (optional), `ticketUrl`, `infoUrl`,
-  `image` (optional, square), `tags[]`, `organizer` (string or `null`). Dates are `YYYY-MM-DD`; leave
+  `image` (optional, square), `lat`/`lng` (venue; needed for the pin and distance on /raves-near-me), `tags[]`, `organizer` (string or `null`). Dates are `YYYY-MM-DD`; leave
   `startDate` out if unannounced ("Dates TBA", no schema). **Only real, announced events.** There is a
   commented example above the array. Tag an entry `Festival` to give it Festival schema instead of MusicEvent.
 - **Event tags** (`tags[]` on both `FESTIVALS` and `EVENTS`; exact spelling):
@@ -352,7 +360,7 @@ nav.js fills them on `DOMContentLoaded`. **Never edit nav markup in individual H
   globals/`PLURGASM_DATA`, never the file.
 - **`calendar.html` reads `window.PLURGASM_DATA.festivals`, not a bare `FESTIVALS`.** The bare `const
   FESTIVALS` is scoped to data.js. On the calendar page use `(window.PLURGASM_DATA && PLURGASM_DATA.festivals) || []`.
-- **Header is full.** The desktop nav links (six since Dec 2026) only fit because of the 901 to 1439px rules under `.nav-cta`
+- **Header is full.** The desktop nav links (seven since the Rave Map link, Dec 2026) only fit because of the 901 to 1439px rules under `.nav-cta`
   in style.css. Check those widths before adding or renaming a link.
 - **UTC date off-by-one.** `new Date('2026-05-30')` parses as **UTC midnight**, so in US timezones it
   renders as the day *before*. Existing code dodges this by either appending `T00:00:00Z` and reading

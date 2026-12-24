@@ -111,6 +111,8 @@
         endDate: end,
         location: [venue, city, state].filter(Boolean).join(', '),
         address: { venue: venue, locality: city, region: state, country: country },
+        lat: e.lat,
+        lng: e.lng,
         headliners: list(e.artists),
         image: e.image,
         url: e.infoUrl || e.ticketUrl || '',
@@ -132,7 +134,28 @@
     return !ev.tba && ev.endDate < today;
   }
 
+  // The year /raves-near-me covers. Roll it over here, then update the copy in raves-near-me.html.
+  var NEAR_ME_YEAR = 2027;
+
+  /**
+   * What /raves-near-me shows: everything with at least one day in `year` that
+   * has not ended yet. Dated events first, then "dates TBA" ones (their sortDate
+   * is only a placeholder). Used by js/raves-near-me.js and build-schedule.js.
+   */
+  function upcomingInYear(data, year, today) {
+    var from = year + '-01-01', to = year + '-12-31';
+    if (today > from) from = today;
+    return buildEventList(data).filter(function (ev) {
+      var s = ev.schemaSource, start = s.sortDate || '', end = s.endDate || start;
+      if (!start || start > to) return false;
+      return ev.tba ? start >= year + '-01-01' : end >= from;
+    }).sort(function (a, b) {
+      return (a.tba - b.tba) || a.schemaSource.sortDate.localeCompare(b.schemaSource.sortDate) || a.name.localeCompare(b.name);
+    });
+  }
+
   var api = {
+    NEAR_ME_YEAR: NEAR_ME_YEAR, upcomingInYear: upcomingInYear,
     TYPE_TAGS: TYPE_TAGS, GENRE_TAGS: GENRE_TAGS,
     buildEventList: buildEventList, isPast: isPast, fold: fold, slug: slug
   };

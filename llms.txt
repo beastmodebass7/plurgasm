@@ -9,6 +9,7 @@ Plurgasm is a guide to the American rave and electronic music scene. It maps out
 - [Home](https://plurgasm.com/): Landing page with featured festivals, brands, categories, and the latest rave news.
 - [Festival Calendar](https://plurgasm.com/calendar): Full US festival calendar with map view, plus vibe, region, and Near Me filters.
 - [Rave & EDM Events](https://plurgasm.com/events): Searchable list of festivals and events, filterable by date, type, genre, state and organizer.
+- [Raves Near Me](https://plurgasm.com/raves-near-me): Interactive map of upcoming 2027 raves. Sort by distance from your location or a city, or browse by state.
 - [2027 Rave Schedule](https://plurgasm.com/calendar#rave-schedule-2027): Every 2027 US rave and festival by month, with dates, cities, genres and confirmed or expected status.
 - [Rave Brands](https://plurgasm.com/brands): Directory of rave clothing, kandi, shoes, accessory, and event brands, filterable by category and item type.
 - [Shop Rave Brands](https://plurgasm.com/#categories): Browse brands by category, including fem/male clothing, shoes, light-up shoes, accessories, kandi, jerseys & merch, and events.

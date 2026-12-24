@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QSZ7HPXPJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4QSZ7HPXPJ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raves Near Me 2027: Map of Upcoming Raves &amp; EDM Events</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#06060c">
+<meta name="description" content="Find raves near you on one map. Share your location or pick a city to see upcoming 2027 raves and EDM events, closest first, with dates and tickets.">
+<meta name="author" content="PLURGASM">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plurgasm.com/raves-near-me">
+<meta property="og:title" content="Raves Near Me 2027: Map of Upcoming Raves &amp; EDM Events">
+<meta property="og:description" content="Find raves near you on one map. Share your location or pick a city to see upcoming 2027 raves and EDM events, closest first, with dates and tickets.">
+<meta property="og:image" content="https://plurgasm.com/images/og-default.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raves Near Me 2027: Map of Upcoming Raves &amp; EDM Events">
+<meta name="twitter:description" content="Find raves near you on one map. Share your location or pick a city to see upcoming 2027 raves and EDM events, closest first, with dates and tickets.">
+<meta name="twitter:image" content="https://plurgasm.com/images/og-default.webp">
+<link rel="canonical" href="https://plurgasm.com/raves-near-me">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://plurgasm.com/raves-near-me","url":"https://plurgasm.com/raves-near-me","name":"Raves Near Me 2027","description":"Map of upcoming 2027 raves and EDM events, sorted by distance from you.","publisher":{"@id":"https://plurgasm.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://plurgasm.com/"},{"@type":"ListItem","position":2,"name":"Raves Near Me","item":"https://plurgasm.com/raves-near-me"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="/js/auth.js" defer></script>
+<style>
+/* clip, not hidden: hidden makes <body> a scroll container and breaks the sticky map */
+body { overflow-x: clip; }
+.nm-wrap { max-width: 1380px; margin: 0 auto; padding: 0 48px; }
+.nm-hero { padding-top: 44px; }
+.nm-title { font-family: var(--display); font-weight: 400; font-size: clamp(48px, 8vw, 96px); line-height: 0.95; letter-spacing: 2px; color: var(--white); }
+.nm-title span { display: block; font-size: 0.5em; color: var(--green); margin-top: 6px; }
+.nm-intro { max-width: 640px; margin: 14px 0 22px; color: var(--muted); font-size: 16px; }
+
+.nm-find { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.nm-locate {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px;
+  border: 1px solid var(--green); background: var(--green); color: var(--black);
+  font: 500 14px var(--mono); letter-spacing: 1.5px; text-transform: uppercase;
+}
+.nm-locate:hover { background: var(--white); border-color: var(--white); }
+.nm-locate:disabled { opacity: 0.65; cursor: wait; }
+.nm-or { font: 13px var(--mono); color: var(--faint); }
+.nm-select {
+  height: 52px; padding: 0 12px; max-width: 100%; color-scheme: dark;
+  font-family: var(--body); font-size: 16px; color: var(--white);
+  background: var(--surface); border: 1px solid var(--border-hi); border-radius: 0;
+}
+.nm-status { margin: 12px 0 0; font: 13px/1.6 var(--mono); color: var(--faint); }
+.nm-status.is-ok { color: var(--green); }
+.nm-status.is-warn { color: var(--amber); }
+
+.nm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 26px 0 14px; padding-top: 18px; border-top: 1px solid var(--border-hi); }
+.nm-miles { display: flex; align-items: center; gap: 6px; border: 0; }
+.nm-miles[hidden] { display: none; }
+.nm-miles button { min-height: 40px; padding: 0 14px; font: 12px var(--mono); letter-spacing: 1px; background: transparent; color: var(--muted); border: 1px solid var(--border-hi); }
+.nm-miles button[aria-pressed="true"] { background: rgba(61,255,133,0.1); border-color: var(--green); color: var(--green); }
+.nm-bar .nm-select { height: 40px; }
+.nm-count { margin-left: auto; font: 13px var(--mono); color: var(--muted); }
+
+.nm-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.nm-map { position: sticky; top: 84px; z-index: 1; height: calc(100vh - 110px); min-height: 440px; max-height: 760px; border: 1px solid var(--border-hi); background: var(--deep); }
+.nm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.nm-row:first-child { padding-top: 0; }
+.nm-date { font: 13px var(--mono); color: var(--cyan); }
+.nm-date.is-tba { color: var(--amber); }
+.nm-dist { font: 13px var(--mono); color: var(--green); text-align: right; white-space: nowrap; }
+.nm-name { grid-column: 1 / -1; font-family: var(--display); font-weight: 400; font-size: 27px; letter-spacing: 1.2px; line-height: 1.1; overflow-wrap: anywhere; }
+.nm-name a:hover { color: var(--cyan); }
+.nm-place { grid-column: 1 / -1; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.nm-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.nm-acts a, .nm-acts button { padding: 6px 0; background: none; border: 0; font: 13px var(--mono); color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.nm-acts a:hover, .nm-acts button:hover { color: var(--cyan); }
+.nm-msg { margin: 0 0 16px; padding: 14px 16px; border: 1px solid rgba(255,184,0,0.35); font-size: 15px; line-height: 1.5; color: var(--white); }
+.nm-more { width: 100%; min-height: 48px; margin-top: 18px; background: transparent; border: 1px solid var(--border-hi); color: var(--white); font: 13px var(--mono); }
+.nm-more:hover { border-color: var(--cyan); color: var(--cyan); }
+.nm-more[hidden] { display: none; }
+.nm-wrap a:focus-visible, .nm-wrap button:focus-visible, .nm-wrap select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.nm-faq { max-width: 760px; margin: 56px 0 88px; }
+.nm-faq h3 { font: 600 18px var(--body); color: var(--white); margin: 24px 0 6px; }
+.nm-faq p { font-size: 16px; color: var(--muted); }
+.nm-faq a { color: var(--cyan); }
+.nm-state .sch-list { columns: 1; }
+.nm-states { columns: 2 380px; column-gap: 40px; }
+.nm-states .sch-jump { column-span: all; }
+.nm-state { break-inside: avoid; padding-bottom: 22px; }
+.sch .nm-state h3 { margin: 0 0 6px; }
+
+@media (max-width: 960px) {
+  .nm-grid { grid-template-columns: minmax(0, 1fr); }
+  .nm-map { position: relative; top: 0; height: 56vh; min-height: 340px; }
+}
+@media (max-width: 768px) {
+  .nm-wrap { padding: 0 16px; }
+  .nm-hero { padding-top: 28px; }
+  .nm-locate, .nm-find .nm-select { width: 100%; }
+  .nm-or { width: 100%; text-align: center; }
+  .nm-miles { width: 100%; }
+  .nm-miles button { flex: 1; min-height: 44px; padding: 0 4px; }
+  .nm-bar .nm-select { flex: 1 1 130px; min-width: 0; height: 44px; }
+  .nm-count { width: 100%; margin: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<main>
+  <header class="nm-wrap nm-hero">
+    <h1 class="nm-title">Raves Near Me <span>2027 rave map</span></h1>
+    <p class="nm-intro">Every upcoming 2027 rave and EDM event we track, on one map. Share your location and the closest ones come first.</p>
+    <div class="nm-find">
+      <button type="button" class="nm-locate" id="nm-locate">Use my location</button>
+      <span class="nm-or">or</span>
+      <select class="nm-select" id="nm-city" aria-label="Pick a city"><option value="">Pick a city</option></select>
+    </div>
+    <p class="nm-status" id="nm-status" role="status" aria-live="polite">Your location stays in your browser. We never save it.</p>
+  </header>
+
+  <div class="nm-wrap">
+    <noscript><p class="nm-msg">The map needs JavaScript. The list by state below works without it.</p></noscript>
+    <section aria-label="Rave map and results">
+      <div class="nm-bar">
+        <div class="nm-miles" id="nm-miles" role="group" aria-label="Distance" hidden>
+          <button type="button" data-miles="100" aria-pressed="false">100 mi</button>
+          <button type="button" data-miles="250" aria-pressed="true">250 mi</button>
+          <button type="button" data-miles="500" aria-pressed="false">500 mi</button>
+          <button type="button" data-miles="0" aria-pressed="false">Any</button>
+        </div>
+        <select class="nm-select" id="nm-month" aria-label="Month"><option value="">Any month</option></select>
+        <select class="nm-select" id="nm-genre" aria-label="Genre"><option value="">Any genre</option></select>
+        <p class="nm-count" id="nm-count" role="status" aria-live="polite"></p>
+      </div>
+      <div class="nm-grid">
+        <div class="nm-map" id="nm-map" role="region" aria-label="Map of upcoming raves"></div>
+        <div>
+          <div id="nm-list"></div>
+          <button type="button" class="nm-more" id="nm-more" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sch" aria-labelledby="nm-states-title">
+      <h2 class="sch-title" id="nm-states-title">Upcoming 2027 Raves by State</h2>
+      <p class="sch-intro">Planning a trip, or just want your state? Here is the same list without the map. "Dates TBA" means the festival has not announced its 2027 dates yet.</p>
+      <div class="nm-states" id="nm-states"><!-- GEN:NEAR-ME -->
+<div class="sch-jump"><a href="#raves-in-arkansas">Arkansas</a><a href="#raves-in-california">California</a><a href="#raves-in-colorado">Colorado</a><a href="#raves-in-florida">Florida</a><a href="#raves-in-georgia">Georgia</a><a href="#raves-in-illinois">Illinois</a><a href="#raves-in-massachusetts">Massachusetts</a><a href="#raves-in-michigan">Michigan</a><a href="#raves-in-minnesota">Minnesota</a><a href="#raves-in-nevada">Nevada</a><a href="#raves-in-north-carolina">North Carolina</a><a href="#raves-in-ohio">Ohio</a><a href="#raves-in-ontario">Ontario</a><a href="#raves-in-oregon">Oregon</a><a href="#raves-in-pennsylvania">Pennsylvania</a><a href="#raves-in-quebec">Quebec</a><a href="#raves-in-texas">Texas</a><a href="#raves-in-washington">Washington</a><a href="#raves-in-washington-dc">Washington DC</a><a href="#raves-in-belgium">Belgium</a><a href="#raves-in-france">France</a><a href="#raves-in-mexico">Mexico</a></div>
+<div class="nm-state"><h3 id="raves-in-arkansas">Raves in Arkansas</h3>
+<ul class="sch-list"><li data-end=""><a href="/festivals/wakaan-music-festival">WAKAAN MUSIC FESTIVAL</a> <span class="sch-d">2027 dates TBA · Mulberry Mountain, Ozark</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-california">Raves in California</h3>
+<ul class="sch-list"><li data-end="2027-01-01"><a href="https://countdownnye.com" target="_blank" rel="noopener">COUNTDOWN NYE</a> <span class="sch-d">Dec 31, 2026 – Jan 1, 2027 · NOS Events Center, San Bernardino</span></li><li data-end="2027-01-01"><a href="https://www.propernye.com" target="_blank" rel="noopener">PROPER NYE / NYD</a> <span class="sch-d">Dec 31, 2026 – Jan 1, 2027 · Petco Park, San Diego</span></li><li data-end="2027-02-28"><a href="https://skylinefest.com/" target="_blank" rel="noopener">SKYLINE LOS ANGELES</a> <span class="sch-d">Feb 27–28, 2027 · Ace*Mission Studios, Los Angeles</span></li><li data-end="2027-03-14"><a href="https://www.crssdfest.com/" target="_blank" rel="noopener">CRSSD FESTIVAL SPRING</a> <span class="sch-d">Mar 13–14, 2027 · Waterfront Park, San Diego</span></li><li data-end="2027-03-27"><a href="https://socal.beyondwonderland.com/" target="_blank" rel="noopener">BEYOND WONDERLAND</a> <span class="sch-d">Mar 26–27, 2027 · NOS Events Center, San Bernardino</span></li><li data-end="2027-04-18"><a href="https://coachella.com" target="_blank" rel="noopener">COACHELLA</a> <span class="sch-d">Apr 9–11 + Apr 16–18, 2027 · Empire Polo Club, Indio</span></li><li data-end="2027-05-30"><a href="https://www.libfestival.org/" target="_blank" rel="noopener">LIGHTNING IN A BOTTLE</a> <span class="sch-d">May 26–30, 2027 · Buena Vista Lake, Bakersfield</span></li><li data-end="2027-07-11"><a href="https://www.lostindreamsfestival.com/" target="_blank" rel="noopener">LOST IN DREAMS</a> <span class="sch-d">Jul 10–11, 2027 · Los Angeles State Historic Park, Los Angeles</span></li><li data-end="2027-07-18"><a href="https://northernnights.org/" target="_blank" rel="noopener">DIRTYBIRD CAMPOUT X NORTHERN NIGHTS</a> <span class="sch-d">Jul 15–18, 2027 · Cook's Valley Campground, Piercy</span></li><li data-end="2027-09-04"><a href="/festivals/basscon-wasteland">BASSCON WASTELAND</a> <span class="sch-d">Sep 3–4, 2027 · NOS Events Center, San Bernardino</span></li><li data-end="2027-10-30"><a href="https://escapehalloween.com/" target="_blank" rel="noopener">ESCAPE HALLOWEEN</a> <span class="sch-d">Oct 29–30, 2027 · NOS Events Center, San Bernardino</span></li><li data-end="2027-11-20"><a href="https://socal.dreamstateusa.com/" target="_blank" rel="noopener">DREAMSTATE SOCAL</a> <span class="sch-d">Nov 19–20, 2027 · Queen Mary Waterfront, Long Beach</span></li><li data-end=""><a href="https://www.hardsummer.com/" target="_blank" rel="noopener">HARD SUMMER</a> <span class="sch-d">2027 dates TBA · Hollywood Park, Inglewood</span></li><li data-end=""><a href="/festivals/nocturnal-wonderland">NOCTURNAL WONDERLAND</a> <span class="sch-d">2027 dates TBA · Glen Helen Regional Park, San Bernardino</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-colorado">Raves in Colorado</h3>
+<ul class="sch-list"><li data-end="2027-08-22"><a href="https://theticketing.co/widgets/e/campalderwild2027" target="_blank" rel="noopener">CAMP ALDERWILD</a> <span class="sch-d">Aug 20–22, 2027 · Hummingbird Ranch, Rye</span></li><li data-end=""><a href="/festivals/up-in-the-sky">UP IN THE SKY</a> <span class="sch-d">2027 dates TBA · Buttermilk, Aspen</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-florida">Raves in Florida</h3>
+<ul class="sch-list"><li data-end="2027-01-25"><a href="https://www.groovecruise.com/blog/groove-cruise-2027-announcement" target="_blank" rel="noopener">GROOVE CRUISE MIAMI</a> <span class="sch-d">Jan 21–25, 2027 · Allure of the Seas, Miami</span></li><li data-end="2027-01-31"><a href="https://edsea.com/" target="_blank" rel="noopener">EDSEA</a> <span class="sch-d">Jan 26–31, 2027 · Norwegian Joy, Miami</span></li><li data-end="2027-02-06"><a href="https://orlando.wastelandfest.com" target="_blank" rel="noopener">WASTELAND ORLANDO</a> <span class="sch-d">Feb 5–6, 2027 · Central Florida Fairgrounds, Orlando</span></li><li data-end="2027-02-21"><a href="https://sunsetotr.com/" target="_blank" rel="noopener">SUNSET ON THE RIVER</a> <span class="sch-d">Feb 20–21, 2027 · Julian B. Lane Riverfront Park, Tampa</span></li><li data-end="2027-03-28"><a href="https://ultramusicfestival.com" target="_blank" rel="noopener">ULTRA MIAMI</a> <span class="sch-d">Mar 26–28, 2027 · Bayfront Park, Miami</span></li><li data-end="2027-04-17"><a href="https://www.breakawayfestival.com/festival/tampa-2027" target="_blank" rel="noopener">BREAKAWAY TAMPA</a> <span class="sch-d">Apr 16–17, 2027 · Raymond James Stadium North Grounds, Tampa</span></li><li data-end="2027-04-25"><a href="/festivals/forbidden-kingdom">FORBIDDEN KINGDOM</a> <span class="sch-d">Apr 23–25, 2027 · Central Florida Fairgrounds, Orlando</span></li><li data-end="2027-11-07"><a href="https://orlando.edc.com/" target="_blank" rel="noopener">EDC ORLANDO</a> <span class="sch-d">Nov 5–7, 2027 · Tinker Field, Orlando</span></li><li data-end=""><a href="/festivals/suwannee-hulaween">SUWANNEE HULAWEEN</a> <span class="sch-d">2027 dates TBA · Spirit of the Suwannee Music Park, Live Oak</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-georgia">Raves in Georgia</h3>
+<ul class="sch-list"><li data-end="2027-05-15"><a href="https://www.breakawayfestival.com/festival/atlanta-2027" target="_blank" rel="noopener">BREAKAWAY ATLANTA</a> <span class="sch-d">May 14–15, 2027 · Atlanta</span></li><li data-end=""><a href="https://irispresents.com/" target="_blank" rel="noopener">IMAGINE MUSIC FESTIVAL</a> <span class="sch-d">2027 dates TBA · Venue TBA</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-illinois">Raves in Illinois</h3>
+<ul class="sch-list"><li data-end="2027-06-13"><a href="https://midwest.beyondwonderland.com/" target="_blank" rel="noopener">BEYOND WONDERLAND MIDWEST</a> <span class="sch-d">Jun 10–13, 2027 · Chicagoland Speedway, Joliet</span></li><li data-end=""><a href="https://lollapalooza.com" target="_blank" rel="noopener">LOLLAPALOOZA</a> <span class="sch-d">2027 dates TBA · Grant Park, Chicago</span></li><li data-end=""><a href="/festivals/north-coast-music-festival">NORTH COAST MUSIC FESTIVAL</a> <span class="sch-d">2027 dates TBA · SeatGeek Stadium, Bridgeview</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-massachusetts">Raves in Massachusetts</h3>
+<ul class="sch-list"><li data-end="2027-08-21"><a href="/festivals/breakaway-massachusetts">BREAKAWAY MASSACHUSETTS</a> <span class="sch-d">Aug 20–21, 2027 · The Palladium, Worcester</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-michigan">Raves in Michigan</h3>
+<ul class="sch-list"><li data-end="2027-05-31"><a href="/festivals/movement-detroit">MOVEMENT DETROIT</a> <span class="sch-d">May 29–31, 2027 · Hart Plaza, Detroit</span></li><li data-end="2027-06-27"><a href="/festivals/electric-forest">ELECTRIC FOREST</a> <span class="sch-d">Jun 24–27, 2027 · Double JJ Resort, Rothbury</span></li><li data-end="2027-08-14"><a href="https://www.breakawayfestival.com/festival/michigan-2027" target="_blank" rel="noopener">BREAKAWAY MICHIGAN</a> <span class="sch-d">Aug 13–14, 2027 · Grand Rapids</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-minnesota">Raves in Minnesota</h3>
+<ul class="sch-list"><li data-end="2027-06-26"><a href="https://www.breakawayfestival.com/festival/minnesota-2027" target="_blank" rel="noopener">BREAKAWAY MINNESOTA</a> <span class="sch-d">Jun 25–26, 2027 · St. Paul</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-nevada">Raves in Nevada</h3>
+<ul class="sch-list"><li data-end="2027-02-13"><a href="https://www.fox5vegas.com/2026/12/01/unity-returns-sphere-super-bowl-weekend-with-zhu-alok-maddix/" target="_blank" rel="noopener">UNITY AT SPHERE</a> <span class="sch-d">Feb 12 to Feb 13, 2027 · Sphere, Las Vegas</span></li><li data-end="2027-05-23"><a href="/festivals/edc-las-vegas">EDC LAS VEGAS</a> <span class="sch-d">May 14–16 + May 21–23, 2027 · Las Vegas Motor Speedway, Las Vegas</span></li><li data-end="2027-09-06"><a href="https://burningman.org" target="_blank" rel="noopener">BURNING MAN</a> <span class="sch-d">Aug 29 – Sep 6, 2027 · Black Rock City</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-north-carolina">Raves in North Carolina</h3>
+<ul class="sch-list"><li data-end="2027-09-25"><a href="https://www.breakawayfestival.com/festival/carolina-2027" target="_blank" rel="noopener">BREAKAWAY CAROLINA</a> <span class="sch-d">Sep 24–25, 2027 · zMAX Dragway, Concord</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-ohio">Raves in Ohio</h3>
+<ul class="sch-list"><li data-end="2027-05-29"><a href="https://www.breakawayfestival.com/festival/ohio-2027" target="_blank" rel="noopener">BREAKAWAY OHIO</a> <span class="sch-d">May 28–29, 2027 · Columbus</span></li><li data-end=""><a href="/festivals/lost-lands">LOST LANDS</a> <span class="sch-d">2027 dates TBA · Legend Valley, Thornville</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-ontario">Raves in Ontario</h3>
+<ul class="sch-list"><li data-end="2027-08-01"><a href="/festivals/veld-music-festival">VELD MUSIC FESTIVAL</a> <span class="sch-d">Jul 30 – Aug 1, 2027 · Downsview Park, Toronto</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-oregon">Raves in Oregon</h3>
+<ul class="sch-list"><li data-end=""><a href="/festivals/bridge-city-block-party">BRIDGE CITY BLOCK PARTY</a> <span class="sch-d">2027 dates TBA · Tom McCall Waterfront Park, Portland</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-pennsylvania">Raves in Pennsylvania</h3>
+<ul class="sch-list"><li data-end="2027-08-08"><a href="/festivals/elements-music-arts-festival">ELEMENTS FESTIVAL</a> <span class="sch-d">Aug 6–8, 2027 · Pocono Raceway, Long Pond</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-quebec">Raves in Quebec</h3>
+<ul class="sch-list"><li data-end="2027-02-06"><a href="/festivals/igloofest">IGLOOFEST</a> <span class="sch-d">Jan 14 – Feb 6, 2027 · Old Port of Montreal, Montreal</span></li><li data-end="2027-08-01"><a href="/festivals/osheaga">OSHEAGA</a> <span class="sch-d">Jul 30 – Aug 1, 2027 · Parc Jean-Drapeau, Montreal</span></li><li data-end="2027-08-08"><a href="https://ilesoniq.com" target="_blank" rel="noopener">ÎLESONIQ</a> <span class="sch-d">Aug 7–8, 2027 · Parc Jean-Drapeau, Montréal</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-texas">Raves in Texas</h3>
+<ul class="sch-list"><li data-end="2027-04-24"><a href="/festivals/ubbi-dubbi">UBBI DUBBI</a> <span class="sch-d">Apr 23–24, 2027 · Panther Island Pavilion, Fort Worth</span></li><li data-end=""><a href="https://discopresents.com/about" target="_blank" rel="noopener">SOMETHING WICKED</a> <span class="sch-d">2027 dates TBA · Sam Houston Race Park, Houston</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-washington">Raves in Washington</h3>
+<ul class="sch-list"><li data-end="2027-02-07"><a href="https://excision.ca/td27" target="_blank" rel="noopener">EXCISION'S THUNDERDOME</a> <span class="sch-d">Feb 5–7, 2027 · Tacoma Dome, Tacoma</span></li><li data-end="2027-06-27"><a href="https://pnw.beyondwonderland.com/" target="_blank" rel="noopener">BEYOND WONDERLAND AT THE GORGE</a> <span class="sch-d">Jun 25–27, 2027 · The Gorge Amphitheatre, George</span></li><li data-end="2027-08-15"><a href="/festivals/bass-canyon">BASS CANYON</a> <span class="sch-d">Aug 13–15, 2027 · Gorge Amphitheatre, George</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-washington-dc">Raves in Washington DC</h3>
+<ul class="sch-list"><li data-end="2027-06-06"><a href="/festivals/project-glow">PROJECT GLOW</a> <span class="sch-d">Jun 5–6, 2027 · RFK Festival Grounds, Washington</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-belgium">Raves in Belgium</h3>
+<ul class="sch-list"><li data-end="2027-07-25"><a href="/festivals/tomorrowland">TOMORROWLAND</a> <span class="sch-d">Jul 16–18 + Jul 23–25, 2027 · De Schorre, Boom</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-france">Raves in France</h3>
+<ul class="sch-list"><li data-end="2027-03-27"><a href="https://winter.tomorrowland.com/" target="_blank" rel="noopener">TOMORROWLAND WINTER</a> <span class="sch-d">Mar 20–27, 2027 · Alpe d'Huez</span></li></ul></div>
+<div class="nm-state"><h3 id="raves-in-mexico">Raves in Mexico</h3>
+<ul class="sch-list"><li data-end="2027-02-21"><a href="https://mexico.edc.com/" target="_blank" rel="noopener">EDC MEXICO</a> <span class="sch-d">Feb 19–21, 2027 · Autódromo Hermanos Rodríguez, Mexico City</span></li></ul></div>
+<!-- /GEN:NEAR-ME --></div>
+    </section>
+
+    <section class="nm-faq" aria-labelledby="nm-faq-title">
+      <h2 class="sch-title" id="nm-faq-title">Finding Raves Near You</h2>
+      <h3>How do I find raves near me?</h3>
+      <p>Tap "Use my location" at the top of this page and allow it when your browser asks. You can also pick the closest city from the list. The map then shows what is within 100, 250 or 500 miles, closest first.</p>
+      <h3>What kinds of events are on the map?</h3>
+      <p>Mostly festivals and big multi-day raves in the US and Canada, plus a few larger shows. It does not cover every local club night. For those, check your nearest venues and promoters too.</p>
+      <h3>Why does nothing show up close to me?</h3>
+      <p>Some areas have no big 2027 event announced yet. When that happens we show the closest ones we know about. New dates are added as festivals announce them.</p>
+      <h3>Can I see 2027 raves by date instead?</h3>
+      <p>Yes. The <a href="/calendar#rave-schedule-2027">2027 rave schedule</a> lists them month by month. Know about one we are missing? <a href="/submit">Submit an event</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">PLURGASM</span>
+    <ul class="footer-links">
+      <li><a href="/#festivals">Festivals</a></li>
+      <li><a href="/calendar">Calendar</a></li>
+      <li><a href="/raves-near-me">Raves Near Me</a></li>
+      <li><a href="/events">Events</a></li>
+      <li><a href="/#categories">Categories</a></li>
+      <li><a href="/brands">Brands</a></li>
+      <li><a href="/partners">Partner With Us</a></li>
+      <li><a href="/submit-article">Write for Us</a></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+      <a href="https://instagram.com/beastmodebass" target="_blank" rel="noopener noreferrer"
+        style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);transition:color 0.2s;"
+        onmouseover="this.style.color='var(--cyan)'"
+        onmouseout="this.style.color='var(--muted)'">@beastmodebass ↗</a>
+      <a href="https://x.com/PlurgasmHQ" target="_blank" rel="noopener noreferrer"
+        style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);transition:color 0.2s;"
+        onmouseover="this.style.color='var(--cyan)'"
+        onmouseout="this.style.color='var(--muted)'">@PlurgasmHQ ↗</a>
+      <span class="footer-copy">© 2026 plurgasm.com · Peace Love Unity Respect</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js" defer></script>
+<script src="js/event-schema.js" defer></script>
+<script src="js/events-data.js" defer></script>
+<script src="js/festival-map.js" defer></script>
+<script src="js/raves-near-me.js" defer></script>
+
+<div id="site-bottom-nav"></div>
+</body>
+</html>

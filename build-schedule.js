@@ -8,7 +8,8 @@
  *   <!-- GEN:SCHEDULE -->         month-by-month tables + quick lists in <body>
  * It also writes the same Event JSON-LD into each festivals/*.html detail page
  * (<!-- GEN:EVENT-SCHEMA -->) and the /events graph into events.html
- * (<!-- GEN:EVENTS-SCHEMA -->). All Event objects come from js/event-schema.js.
+ * (<!-- GEN:EVENTS-SCHEMA -->), and the by-state list into raves-near-me.html
+ * (<!-- GEN:NEAR-ME -->). All Event objects come from js/event-schema.js.
  * Never hand-edit inside those markers: they're overwritten.
  *
  * Why: /calendar ranks for "rave schedule 2027", but the interactive calendar
@@ -20,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 const { buildEventSchema, eventSchemaScript } = require('./js/event-schema.js');
-const { buildEventList, isPast } = require('./js/events-data.js');
+const { buildEventList, isPast, upcomingInYear, NEAR_ME_YEAR } = require('./js/events-data.js');
 
 const SITE = 'https://plurgasm.com';
 const YEAR = 2027;
@@ -190,4 +191,51 @@ function buildSchedule(root, data) {
   return { festivals: events.length, schemaEvents: schema.count };
 }
 
-module.exports = { buildSchedule, buildDetailSchemas, buildEventsSchema };
+const STATE_NAMES = {
+  AL:'Alabama', AK:'Alaska', AZ:'Arizona', AR:'Arkansas', CA:'California', CO:'Colorado', CT:'Connecticut', DE:'Delaware',
+  DC:'Washington DC', FL:'Florida', GA:'Georgia', HI:'Hawaii', ID:'Idaho', IL:'Illinois', IN:'Indiana', IA:'Iowa', KS:'Kansas',
+  KY:'Kentucky', LA:'Louisiana', ME:'Maine', MD:'Maryland', MA:'Massachusetts', MI:'Michigan', MN:'Minnesota', MS:'Mississippi',
+  MO:'Missouri', MT:'Montana', NE:'Nebraska', NV:'Nevada', NH:'New Hampshire', NJ:'New Jersey', NM:'New Mexico', NY:'New York',
+  NC:'North Carolina', ND:'North Dakota', OH:'Ohio', OK:'Oklahoma', OR:'Oregon', PA:'Pennsylvania', RI:'Rhode Island',
+  SC:'South Carolina', SD:'South Dakota', TN:'Tennessee', TX:'Texas', UT:'Utah', VT:'Vermont', VA:'Virginia', WA:'Washington',
+  WV:'West Virginia', WI:'Wisconsin', WY:'Wyoming',
+  AB:'Alberta', BC:'British Columbia', MB:'Manitoba', NB:'New Brunswick', NL:'Newfoundland', NS:'Nova Scotia', ON:'Ontario',
+  PE:'Prince Edward Island', QC:'Quebec', SK:'Saskatchewan'
+};
+
+// Crawlable "raves by state" list on /raves-near-me. The page's map and distance
+// list are drawn by JS, so this is what search engines read. data-end lets the
+// page hide an event that ended after the last build.
+function buildNearMe(root, data) {
+  const today = new Date().toISOString().slice(0, 10);
+  const items = upcomingInYear(data, NEAR_ME_YEAR, today);
+  const groups = {};
+  items.forEach(ev => {
+    const label = STATE_NAMES[ev.state] || ev.country || ev.state || 'Location TBA';
+    (groups[label] = groups[label] || []).push(ev);
+  });
+  const abroad = l => !Object.values(STATE_NAMES).includes(l);
+  const labels = Object.keys(groups).sort((a, b) => (abroad(a) - abroad(b)) || a.localeCompare(b));
+  const slug = l => 'raves-in-' + l.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const fmt = iso => { const [, m, d] = iso.split('-').map(Number); return MONTHS[m - 1].slice(0, 3) + ' ' + d; };
+  const when = ev => {
+    const s = ev.schemaSource;
+    if (s.dates) return cleanDates(s);
+    return fmt(ev.startDate) + (ev.endDate !== ev.startDate ? ' to ' + fmt(ev.endDate) : '') + ', ' + ev.startDate.slice(0, 4);
+  };
+  const href = ev => ev.schemaSource.dates ? festHref(root, ev.schemaSource) : (ev.infoUrl || ev.ticketUrl);
+  const anchor = ev => {
+    const h = href(ev);
+    return h ? `<a href="${esc(h)}"${/^https?:/i.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(ev.name)}</a>` : esc(ev.name);
+  };
+  const html = `
+<div class="sch-jump">${labels.map(l => `<a href="#${slug(l)}">${esc(l)}</a>`).join('')}</div>
+${labels.map(l => `<div class="nm-state"><h3 id="${slug(l)}">Raves in ${esc(l)}</h3>
+<ul class="sch-list">${groups[l].map(ev => `<li data-end="${ev.tba ? '' : ev.endDate}">${anchor(ev)} <span class="sch-d">${esc(when(ev))} · ${esc([ev.venue, ev.city].filter((v, i, a) => v && a.indexOf(v) === i).join(', '))}</span></li>`).join('')}</ul></div>`).join('\n')}
+`;
+  const fp = path.join(root, 'raves-near-me.html');
+  fs.writeFileSync(fp, fill(fs.readFileSync(fp, 'utf8'), 'NEAR-ME', html), 'utf8');
+  return { events: items.length, states: labels.length };
+}
+
+module.exports = { buildSchedule, buildDetailSchemas, buildEventsSchema, buildNearMe };

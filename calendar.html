@@ -683,7 +683,7 @@ body { overflow-x: clip; }
       <a href="/events" style="color:var(--pink);">See all events: festivals, club shows and NYE parties →</a>
     </p>
     <p class="cal-seo-intro" style="max-width:820px;font-size:15px;line-height:1.7;color:var(--muted);margin-bottom:20px;">
-      Looking to find raves near you? Tap <strong>Near Me</strong> to share your location and see festivals within 100, 250 or 500 miles, or browse by region: Northeast, Southeast, Midwest, West and Southwest across the US, plus Canada and international events. Filter by genre, month or promoter to build your 2027 rave and festival calendar. Planning ahead? Read our <a href="/posts/us-rave-festival-season-2027-dates/" style="color:var(--cyan);">2027 festival season preview</a>.
+      Looking to find raves near you? Open the <a href="/raves-near-me" style="color:var(--cyan);">raves near me map</a>, or tap <strong>Near Me</strong> below to share your location and see festivals within 100, 250 or 500 miles, or browse by region: Northeast, Southeast, Midwest, West and Southwest across the US, plus Canada and international events. Filter by genre, month or promoter to build your 2027 rave and festival calendar. Planning ahead? Read our <a href="/posts/us-rave-festival-season-2027-dates/" style="color:var(--cyan);">2027 festival season preview</a>.
     </p>
 
     <!-- Discovery CTA (state-aware: text + behaviour flip on sign-in/out) -->
@@ -854,6 +854,11 @@ body { overflow-x: clip; }
     <!-- CALENDAR OUTPUT -->
     <div id="cal-output"></div>
 
+    <a class="near-map-cta" id="cal-map-cta" href="/raves-near-me" style="display:none;">
+      <img src="/images/icons/icon-pin.webp" alt="" width="16" height="22">
+      <span><strong>Raves Near Me</strong> Sort every upcoming 2027 rave by distance</span>
+      <span class="near-map-cta-go" aria-hidden="true">Open full map →</span>
+    </a>
     <div id="fest-map"></div>
 
   </div>
@@ -1228,6 +1233,8 @@ function renderSavedPlaceholder(html) {
   const mapEl = document.getElementById('fest-map');
   const outEl = document.getElementById('cal-output');
   if (mapEl) mapEl.style.display = 'none';
+  const ctaEl = document.getElementById('cal-map-cta');
+  if (ctaEl) ctaEl.style.display = 'none';
   outEl.style.display = '';
   outEl.innerHTML = html;
 }
@@ -1274,6 +1281,8 @@ function renderActiveView() {
     updateCalStatus(list);
     const mapEl = document.getElementById('fest-map');
     const outEl = document.getElementById('cal-output');
+    const ctaEl = document.getElementById('cal-map-cta');
+    if (ctaEl) ctaEl.style.display = _calView === 'map' ? '' : 'none';
     if (_calView === 'map') {
       outEl.style.display = 'none';
       mapEl.style.display = 'block';

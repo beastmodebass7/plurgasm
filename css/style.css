@@ -5388,3 +5388,19 @@ a.fci-name:hover, a.cal-name:hover { color: var(--cyan); }
   .home #brand-grid .brand-ig-btn { display: none; }
   .home #brands .shop-browse-all { margin-top: 16px; }
 }
+
+/* ══════════════════════════════════════════════════
+   RAVES NEAR ME LINK STRIP: homepage + calendar map view
+══════════════════════════════════════════════════ */
+.near-map-cta {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 24px; padding: 14px 18px;
+  border: 1px solid rgba(61,255,133,0.35); background: rgba(61,255,133,0.05);
+  font-size: 15px; line-height: 1.4; color: var(--muted); transition: background 0.2s, border-color 0.2s;
+}
+.near-map-cta:hover, .near-map-cta:focus-visible { background: rgba(61,255,133,0.1); border-color: var(--green); }
+.near-map-cta strong {
+  display: block; font-family: var(--display); font-weight: 400; font-size: 24px;
+  letter-spacing: 2px; line-height: 1.1; color: var(--white);
+}
+.near-map-cta-go { margin-left: auto; white-space: nowrap; font: 12px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); }
+@media (max-width: 600px) { .near-map-cta-go { display: none; } }

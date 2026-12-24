@@ -25,7 +25,7 @@ require('./js/data.js');
 
 const data = global.PLURGASM_DATA || {};
 const { buildPosts, postPath, esPostPath } = require('./build-posts.js');
-const { buildSchedule, buildDetailSchemas, buildEventsSchema } = require('./build-schedule.js');
+const { buildSchedule, buildDetailSchemas, buildEventsSchema, buildNearMe } = require('./build-schedule.js');
 
 // --- Helpers --------------------------------------------------------------
 function xmlEscape(str) {
@@ -51,6 +51,7 @@ addUrl('/blog',            'daily',   '0.8');
 addUrl('/brands',          'weekly',  '0.8'); // All-brands directory
 addUrl('/calendar',        'weekly',  '0.8');
 addUrl('/events',          'daily',   '0.8'); // Event listing (festivals + shows)
+addUrl('/raves-near-me',   'daily',   '0.9'); // Rave map + distance search
 addUrl('/history',         'weekly',  '0.7'); // History of Rave timeline
 addUrl('/partners',        'monthly', '0.6');
 addUrl('/brand-partners', 'weekly', '0.7'); // Brand partners + discount codes
@@ -79,6 +80,8 @@ const detail = buildDetailSchemas(__dirname, data);
 console.log('Event schema on ' + detail.withSchema.length + ' festival pages; ' + detail.skipped.length + ' skipped (no confirmed dates).');
 if (detail.missing.length) console.log('⚠ detailPage file not found for: ' + detail.missing.join(', '));
 console.log('Event schema on /events: ' + buildEventsSchema(__dirname, data).schemaEvents + ' upcoming events.');
+const near = buildNearMe(__dirname, data);
+console.log('Built /raves-near-me: ' + near.events + ' upcoming events in ' + near.states + ' states and countries.');
 console.log('Built ' + built.length + ' post pages in /posts/.');
 built.forEach(id => addUrl(postPath(id), 'monthly', '0.7'));
 // Spanish versions (posts with an `es` field) at /es/posts/<id>/.
