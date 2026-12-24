@@ -71,7 +71,7 @@
 
   var state = { me: null, label: '', miles: 250, month: '', genre: '', all: false };
   var map = null;
-  var US = [[25, -124], [49, -67]];   // map view until we know where they are
+  var US = [[27, -121], [47, -71]];   // map view until we know where they are
 
   function hasCoords(f) { return typeof f.lat === 'number' && typeof f.lng === 'number'; }
   function milesTo(f) {
