@@ -13,13 +13,13 @@ Plurgasm is a guide to the American rave and electronic music scene. It maps out
 - [2027 Rave Schedule](https://plurgasm.com/calendar#rave-schedule-2027): Every 2027 US rave and festival by month, with dates, cities, genres and confirmed or expected status.
 - [Rave Brands](https://plurgasm.com/brands): Directory of rave clothing, kandi, shoes, accessory, and event brands, filterable by category and item type.
 - [Shop Rave Brands](https://plurgasm.com/#categories): Browse brands by category, including fem/male clothing, shoes, light-up shoes, accessories, kandi, jerseys & merch, and events.
-- [Blog](https://plurgasm.com/blog): Rave news and culture — festival guides, PLUR history, gear, fashion, and safety.
+- [News & Culture](https://plurgasm.com/blog): Rave news and culture — festival guides, PLUR history, gear, fashion, and safety.
 - [Safety & Harm Reduction](https://plurgasm.com/safety): Harm-reduction and festival safety information for ravers.
 - [Partner With Us](https://plurgasm.com/partners): Information for brands, festivals, and creators looking to partner with Plurgasm.
 - [Submit a Brand or Festival](https://plurgasm.com/submit): Suggest a rave brand or festival to add to the directory.
 - [Write for Us](https://plurgasm.com/submit-article): Pitch or submit an article for the Plurgasm blog.
 
-## Blog Posts
+## News & Articles
 
 <!-- GEN:LLMS-POSTS -->
 - [Dom Dolla Says AI Music on Beatport Leaves Him "Really Sad and Lost"](https://plurgasm.com/posts/dom-dolla-ai-music-beatport/): Dom Dolla called out the flood of AI tracks on Beatport. Beatport already bans fully AI-made music, and YouTube is cutting its pay. So why is it still everywhere?

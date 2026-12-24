@@ -34,6 +34,8 @@ green `#3dff85` · amber `#ffb800` · off-white text `#f0eeff`. Use CSS vars (`v
   `state` (`FL,GA`), `tag` (`bass,club-show,drum-and-bass`), `org` (`insomniac`), `from`/`to`
   (`YYYY-MM-DD`), `q` (name, artist, venue, city). Choices are OR within a row (Type, Genre, State,
   Organizer) and AND across rows. TBA events sit after upcoming ones and are hidden while a date range is set.
+- **Visitors see "News", never "Blog"** (renamed Dec 2026). URLs, file names, ids and classes still say `blog`
+  on purpose; don't rename them (no redirects on GitHub Pages).
 - `blog.html` (`/blog`) all posts · `blog-post.html` = the post **template** + fallback renderer for old `/blog-post?id=…` links
 - `posts/<id>/index.html` (`/posts/<id>/`) — **generated** static page per published post (see Blog URLs below). Never hand-edit.
 - `es/posts/<id>/index.html` (`/es/posts/<id>/`) — **generated** Spanish version of a post that has an `es` field (see Spanish posts below). Never hand-edit.
@@ -250,6 +252,8 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   submit.html. (No more `count` field.)
 - **Blog** (`PLURGASM_DATA.blogPosts`): `id, title, slug, author, authorHandle, date, category,
   coverImage, excerpt, body, published, featured`. `body` is an HTML template literal.
+  Optional `shareImage`: `/images/og/<post-id>.webp`, 1200x630, title drawn on it. Used for og:image and
+  twitter:image only (X, Discord, Facebook); without it `coverImage` is used. Never an SVG: X won't show one.
   Optional `seoTitle`: short version (≤ 60 chars, keep the keywords) used only for the `<title>` tag.
   Bing flags titles over 70 chars and Google cuts ~60. " — PLURGASM" is appended only if the total stays
   ≤ 65. The H1 and social share title keep the full `title`. **Add a `seoTitle` whenever `title` is over

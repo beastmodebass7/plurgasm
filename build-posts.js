@@ -235,7 +235,9 @@ function buildPage(template, post, more, lang, esIds) {
   const title = searchTitle(post);
   const socialTitle = plainText(post.title) + ' — PLURGASM';
   const desc = descFor(post, lang);
-  const img = post.coverImage ? absUrl(post.coverImage) : SITE + '/images/og-default.webp';
+  // shareImage = 1200x630 social card with the title on it; the cover is the fallback.
+  const share = post.shareImage || post.coverImage;
+  const img = share ? absUrl(share) : SITE + '/images/og-default.webp';
   let html = template;
 
   html = html.replace(/^<!DOCTYPE html>/i, '<!DOCTYPE html>\n' + MARKER);

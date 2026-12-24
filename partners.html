@@ -1167,7 +1167,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!wrap || !num) return;
     // Round down, never up: 1,190 shows as 1.1K+.
     num.textContent = total >= 1000 ? (Math.floor(total / 100) / 10) + 'K+' : String(total);
-    wrap.title = total.toLocaleString() + ' total blog article views';
+    wrap.title = total.toLocaleString() + ' total article views';
     wrap.style.display = "";
   } catch (e) { console.error('views stat error:', e); }
 });

@@ -1164,6 +1164,7 @@ PLURGASM_DATA.blogPosts = [
   },
   {
     id: 'what-genre-is-bass-artist-directory',
+    shareImage: '/images/og/what-genre-is-bass-artist-directory.webp',
     title: 'What Genre Is Your Favorite Bass Artist? The Dubstep, Riddim & Melodic Bass Artist Directory',
     seoTitle: 'What Genre Is Your Favorite Bass Artist? Full Directory',
     slug: 'what-genre-is-bass-artist-directory',
@@ -1413,6 +1414,7 @@ PLURGASM_DATA.blogPosts = [
 
   {
     id: 'us-rave-festival-season-2027-dates',
+    shareImage: '/images/og/us-rave-festival-season-2027-dates.webp',
     title: 'US Rave & Festival Season 2027: Dates to Know',
     slug: 'us-rave-festival-season-2027-dates',
     author: 'PLURGASM',
@@ -1737,6 +1739,7 @@ PLURGASM_DATA.blogPosts = [
   },
   {
     id: 'rave-slang-dictionary',
+    shareImage: '/images/og/rave-slang-dictionary.webp',
     title: 'Rave Slang Dictionary: Every Term You Need to Know',
     slug: 'rave-slang-dictionary',
     author: 'PLURGASM',
@@ -2184,6 +2187,7 @@ PLURGASM_DATA.blogPosts = [
   },
   {
     id: 'flowstar-guide',
+    shareImage: '/images/og/flowstar-guide.webp',
     title: 'Flow Star Tutorial Guide: Every Trick from Beginner to Advanced',
     seoTitle: 'Flow Star Tutorial: Every Trick, Beginner to Advanced',
     slug: 'flow-star-tutorial-guide',
@@ -2497,6 +2501,7 @@ PLURGASM_DATA.blogPosts = [
 
   {
     id: 'post-009',
+    shareImage: '/images/og/post-009.webp',
     es: {
       title: 'Subgéneros de la música bass: guía completa de cada sonido',
       seoTitle: 'Subgéneros de la música bass: guía completa',
@@ -3539,6 +3544,7 @@ PLURGASM_DATA.blogPosts = [
 
   {
     id: 'post-003',
+    shareImage: '/images/og/post-003.webp',
     es: {
       title: 'PLUR 101: Guía para principiantes de la cultura rave',
       excerpt: '¿Nuevo en los raves? Todo lo que necesitas saber sobre la cultura, la etiqueta, el intercambio de kandi y por qué PLUR no es solo un eslogan: es cómo nos cuidamos de verdad en la pista de baile.',

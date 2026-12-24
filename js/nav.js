@@ -9,7 +9,7 @@
     { label: 'Calendar',         href: '/calendar' },
     { label: 'Rave Map',         href: '/raves-near-me' },
     { label: 'Events',           href: '/events' },
-    { label: 'Blog',             href: '/blog' },
+    { label: 'News',             href: '/blog' },
     { label: 'History',          href: '/history' },
   ];
 
@@ -19,7 +19,7 @@
     { label: 'Festival Calendar', href: '/calendar' },
     { label: 'Raves Near Me',     href: '/raves-near-me' },
     { label: 'Events',            href: '/events' },
-    { label: 'Blog &amp; News',   href: '/blog' },
+    { label: 'News &amp; Culture', href: '/blog' },
     { label: 'History of Rave',   href: '/history' },
     { label: 'Brand Partners &amp; Deals', href: '/brand-partners' },
     { label: 'Safety &amp; PLUR', href: '/safety', cls: 'mob-highlight' },
@@ -29,7 +29,7 @@
     { label: 'Brands',   href: '/brands',     icon: 'icon-nav-brands.webp' },
     { label: 'Festivals',href: '/#festivals', icon: 'icon-nav-festivals.webp' },
     { label: 'Search',   href: null,          icon: 'icon-nav-search.webp',   isSearch: true },
-    { label: 'Blog',     href: '/blog',      icon: 'icon-nav-blog.webp' },
+    { label: 'News',     href: '/blog',      icon: 'icon-nav-blog.webp' },
     { label: 'Calendar', href: '/calendar', icon: 'icon-nav-calendar.webp' },
   ];
 
