@@ -302,6 +302,116 @@ const BRANDS = [
 
 PLURGASM_DATA.blogPosts = [
   {
+    id: 'this-month-in-edm-december-2026',
+    title: 'This Month in EDM: December 2026, Plus the NYE Raves to Hit',
+    seoTitle: 'This Month in EDM: December 2026 + NYE Raves',
+    slug: 'this-month-in-edm-december-2026',
+    author: 'PLURGASM',
+    authorHandle: '@plurgasm',
+    date: '2026-12-24',
+    category: 'festival-news',
+    coverImage: '/images/blog/this-month-in-edm-december-2026.webp',
+    excerpt: 'We are signing off next week for Christmas and New Year\'s. Before we go: nine NYE raves worth your night, plus the December stories that mattered, from John Summit to Ultra 2027.',
+    published: true,
+    featured: true,
+    body: `
+<p>We're signing off next week for Christmas and New Year's, so this is our last post of 2026. Before we go, here are two things: the NYE raves you should be at, and a quick recap of what happened in dance music this December.</p>
+
+<div class="post-toc" role="navigation" aria-label="In this guide">
+  <p class="post-toc-title">In This Post</p>
+  <ul>
+    <li><a href="#nye-raves">NYE Raves to Hit</a></li>
+    <li><a href="#nye-clubs">One-Night Club Picks</a></li>
+    <li><a href="#december-news">What Happened in December</a></li>
+    <li><a href="#see-you-in-2027">See You in 2027</a></li>
+  </ul>
+</div>
+
+<h2 id="nye-raves">NYE Raves to Hit</h2>
+<p>New Year's Eve is a Thursday this year. Most of these run two nights, so check which day your favorite artist plays before you buy a single-day ticket.</p>
+<table class="sch-table">
+  <thead><tr><th>Dates</th><th>Rave</th><th>City</th><th>Go If You Love</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Dates">Dec 26–27</td><td data-l="Rave"><a href="https://jackpotfestlv.com" target="_blank" rel="noopener">Jackpot Festival</a></td><td data-l="City">Las Vegas, NV</td><td data-l="Go If You Love">Bass, a few days early</td></tr>
+    <tr><td data-l="Dates">Dec 30–31</td><td data-l="Rave"><a href="https://decadencenye.com" target="_blank" rel="noopener">Decadence Colorado</a></td><td data-l="City">Denver, CO</td><td data-l="Go If You Love">Big mainstage names, indoors</td></tr>
+    <tr><td data-l="Dates">Dec 30–31</td><td data-l="Rave"><a href="https://decadencearizona.com" target="_blank" rel="noopener">Decadence Arizona</a></td><td data-l="City">Avondale, AZ</td><td data-l="Go If You Love">House and techno, with some bass</td></tr>
+    <tr><td data-l="Dates">Dec 30–31</td><td data-l="Rave"><a href="https://lightsallnight.com" target="_blank" rel="noopener">Lights All Night</a></td><td data-l="City">Dallas, TX</td><td data-l="Go If You Love">A bit of everything</td></tr>
+    <tr><td data-l="Dates">Dec 30–31</td><td data-l="Rave"><a href="https://hijinxfest.com/tickets/" target="_blank" rel="noopener">HiJinx</a></td><td data-l="City">Philadelphia, PA</td><td data-l="Go If You Love">Dubstep and heavy bass</td></tr>
+    <tr><td data-l="Dates">Dec 30–31</td><td data-l="Rave"><a href="https://www.eternalnye.com" target="_blank" rel="noopener">Eternal NYE</a></td><td data-l="City">Orlando, FL</td><td data-l="Go If You Love">Bass and trap</td></tr>
+    <tr><td data-l="Dates">Dec 30–31</td><td data-l="Rave"><a href="https://tothefuturenye.com" target="_blank" rel="noopener">To The Future</a></td><td data-l="City">Nashville, TN</td><td data-l="Go If You Love">GRiZ and funky bass</td></tr>
+    <tr><td data-l="Dates">Dec 31 – Jan 1</td><td data-l="Rave"><a href="https://www.propernye.com" target="_blank" rel="noopener">Proper NYE / NYD</a></td><td data-l="City">San Diego, CA</td><td data-l="Go If You Love">House and techno, 21+</td></tr>
+    <tr><td data-l="Dates">Dec 31 – Jan 1</td><td data-l="Rave"><a href="https://countdownnye.com/tickets/" target="_blank" rel="noopener">Countdown NYE</a></td><td data-l="City">San Bernardino, CA</td><td data-l="Go If You Love">Mainstage and bass</td></tr>
+  </tbody>
+</table>
+
+<h3>Our picks by vibe</h3>
+<ul>
+  <li><strong>Best for bass heads: HiJinx.</strong> Subtronics, Tape B, Dabin, DJ Diesel and Excision b2b Wooli, all inside the Pennsylvania Convention Center.<sup class="fn"><a href="#src-1">[1]</a></sup></li>
+  <li><strong>Best for house and techno: Proper NYE / NYD.</strong> Two days at Petco Park with a Cloonee, KETTAMA and Josh Baker b3b, plus Sara Landry and I Hate Models.<sup class="fn"><a href="#src-2">[2]</a></sup> It's 21+, and you need a physical ID to get in.<sup class="fn"><a href="#src-3">[3]</a></sup></li>
+  <li><strong>Best mainstage lineup: Decadence Colorado.</strong> Alesso, DJ Snake, Marshmello, Excision, GRiZ, Seven Lions and Zeds Dead share one bill.<sup class="fn"><a href="#src-4">[4]</a></sup></li>
+  <li><strong>Best midnight moment: Decadence Arizona.</strong> Disclosure plays a DJ set through the countdown.<sup class="fn"><a href="#src-5">[5]</a></sup></li>
+  <li><strong>The emotional one: Eternal NYE.</strong> EDM Identity reports this is Zeds Dead's final set of the year before an indefinite hiatus.<sup class="fn"><a href="#src-6">[6]</a></sup></li>
+</ul>
+<p><strong>Heads up on Countdown:</strong> passes were still listed for sale on the festival's ticket page when we checked on December 24.<sup class="fn"><a href="#src-7">[7]</a></sup> Ticket tiers can sell out, so buy only through Front Gate Tickets, and be careful with strangers selling passes in comments and DMs.</p>
+<p>Want full lineups and details? Read our <a href="/posts/december-2026-raves-nye-festivals/">complete NYE festival guide</a>. Still raving on January 1? Our <a href="/posts/january-2027-raves/">January 2027 guide</a> has you covered.</p>
+
+<h2 id="nye-clubs">One-Night Club Picks</h2>
+<p>Don't want a full festival? These club shows are all on New Year's Eve.<sup class="fn"><a href="#src-8">[8]</a></sup></p>
+<ul>
+  <li><strong>Los Angeles:</strong> RL Grime at Academy LA, Maddix at Exchange LA or Oliver Heldens at Avalon Hollywood</li>
+  <li><strong>Miami:</strong> Dom Dolla at Factory Town or The Martinez Brothers at Club Space</li>
+  <li><strong>New York:</strong> Yellow Claw at Nebula or Jimi Jules at Pacha NYC</li>
+</ul>
+<p>Wherever you end up, book your ride home before you go in, and go with people you trust. Our <a href="/safety">safety guide</a> has more.</p>
+
+<h2 id="december-news">What Happened in December</h2>
+
+<h3>John Summit played to 120,000 people in LA</h3>
+<p>John Summit closed his CTRL ESCAPE tour with two sold-out nights at the Los Angeles Memorial Coliseum on December 11 and 12. About 120,000 fans came across both shows.<sup class="fn"><a href="#src-9">[9]</a></sup> Four years ago he was an opener in that same stadium, warming up for Kaskade and deadmau5's Kx5. This time Kaskade was his guest.<sup class="fn"><a href="#src-10">[10]</a></sup></p>
+
+<h3>The fight over AI music got loud</h3>
+<p>On December 20, Chris Lake posted on X that being able to use AI doesn't mean you should. 3LAU, who has backed AI in music for years, fired back at him personally. Dom Dolla took Lake's side.<sup class="fn"><a href="#src-11">[11]</a></sup> We covered <a href="/posts/dom-dolla-ai-music-beatport/">what Dom said about AI on Beatport</a> earlier this week.</p>
+
+<h3>Ultra 2027 added more than 80 acts</h3>
+<p>Ultra Miami dropped its phase two lineup for March 26 to 28 at Bayfront Park. New names include Kaskade with a sunset set, Pretty Lights, and 2manydjs. The new b2bs are wild too: Oliver Heldens with James Hype, Timmy Trumpet with Sub Zero Project, and Tape B with Mersiv. They join Marshmello b2b Subtronics from phase one.<sup class="fn"><a href="#src-12">[12]</a></sup></p>
+
+<h3>Electric Forest and Beyond Wonderland Midwest showed their lineups</h3>
+<p>Electric Forest revealed its 2027 bill on December 8, with Martin Garrix, Kaskade, Mau P, Subtronics and Pretty Lights.<sup class="fn"><a href="#src-13">[13]</a></sup> Beyond Wonderland Midwest followed with its first names, including Alison Wonderland, Kaskade, Boys Noize and Subtronics. It runs June 11 to 13 at Chicagoland Speedway in Joliet, Illinois, and you can camp.<sup class="fn"><a href="#src-14">[14]</a></sup></p>
+
+<h3>Justice released the GTA VI score</h3>
+<p>The French duo's score for <em>Grand Theft Auto VI</em> came out on December 11.<sup class="fn"><a href="#src-15">[15]</a></sup> It runs more than three hours, and Clash says that's more music than they had made in their whole career before it.<sup class="fn"><a href="#src-16">[16]</a></sup> That's your holiday road trip sorted.</p>
+
+<h3>Purple Disco Machine is changing how he tours</h3>
+<p>After sudden hearing loss and severe tinnitus forced him to cancel shows this year, Purple Disco Machine says he'll focus on sunset and early evening sets in 2027 instead of late club nights. His new album, <em>Cosmotropia</em>, is due April 30.<sup class="fn"><a href="#src-17">[17]</a></sup> Take the hint and pack earplugs for New Year's Eve.</p>
+
+<h2 id="see-you-in-2027">See You in 2027</h2>
+<p>That's it from us this year. Thank you for reading, sharing posts and sending us your raves. We're taking next week off to be with our people, and we hope you get to do the same.</p>
+<p>While we're out, you can start planning with the <a href="/calendar#rave-schedule-2027">2027 rave schedule</a> or find something close to home on the <a href="/raves-near-me">rave map</a>.</p>
+<p>Merry Christmas, happy holidays and happy New Year. Drink water, look out for each other, and we'll see you on the dance floor in 2027.</p>
+
+<h3>Sources</h3>
+<ol class="sources">
+<li id="src-1">EDM Identity, "HiJinx 2026 Lineup": <a href="https://edmidentity.com/2026/09/09/hijinx-2026-lineup/" target="_blank" rel="noopener">edmidentity.com</a></li>
+<li id="src-2">EDMTunes, "Proper NYE/NYD Returns for a Two-Day New Year Celebration": <a href="https://www.edmtunes.com/2026/09/02/proper-nye-nyd-returns-for-a-two-day-new-year-celebration/" target="_blank" rel="noopener">edmtunes.com</a></li>
+<li id="src-3">EDMTunes, "CRSSD Proper NYE/NYD 26/27 Hype and Survival Guide": <a href="https://www.edmtunes.com/2026/12/24/crssd-proper-nye-nyd-26-27-hype-and-survival-guide/" target="_blank" rel="noopener">edmtunes.com</a></li>
+<li id="src-4">EDMTunes, "Decadence Colorado Reveals Stacked Lineup to Close Out 2026": <a href="https://www.edmtunes.com/2026/08/20/decadence-colorado-reveals-stacked-lineup-to-close-out-2026/" target="_blank" rel="noopener">edmtunes.com</a></li>
+<li id="src-5">EDMTunes, "Decadence Arizona Reveals Phase 2 Lineup": <a href="https://www.edmtunes.com/2026/10/13/decadence-arizona-reveals-phase-2-lineup/" target="_blank" rel="noopener">edmtunes.com</a></li>
+<li id="src-6">EDM Identity, "Eternal NYE 2026 Lineup": <a href="https://edmidentity.com/2026/07/01/eternal-nye-2026-lineup/" target="_blank" rel="noopener">edmidentity.com</a></li>
+<li id="src-7">Countdown NYE, official ticket page, checked December 24, 2026: <a href="https://countdownnye.com/tickets/" target="_blank" rel="noopener">countdownnye.com</a></li>
+<li id="src-8">EDMTunes, "EDMTunes NYE 2026 Events Guide": <a href="https://www.edmtunes.com/2026/12/21/edmtunes-nye-2026-events-guide/" target="_blank" rel="noopener">edmtunes.com</a></li>
+<li id="src-9">We Rave You, "John Summit delivers a career-defining performance at the Los Angeles Memorial Coliseum": <a href="https://weraveyou.com/2026/12/john-summit-delivers-a-career-defining-performance-at-the-los-angeles-memorial-coliseum-event-review/" target="_blank" rel="noopener">weraveyou.com</a></li>
+<li id="src-10">NewsBreak, "John Summit Puts in a Double Shift at the Coliseum to Close Out CTRL ESCAPE": <a href="https://www.newsbreak.com/news/5070365349291-photo-gallery-john-summit-puts-in-a-double-shift-at-the-coliseum-to-close-out-ctrl-escape" target="_blank" rel="noopener">newsbreak.com</a></li>
+<li id="src-11">EDMTunes, "Chris Lake Questioned AI. 3LAU Made It Personal.": <a href="https://www.edmtunes.com/2026/12/23/chris-lake-questioned-ai-3lau-made-it-personal/" target="_blank" rel="noopener">edmtunes.com</a></li>
+<li id="src-12">Rave Jungle, "Ultra Music Festival 2027 Unveils Star-Studded Phase 2 Lineup": <a href="https://www.ravejungle.com/2026/12/24/ultra-music-festival-2027-lineup-phase-2/" target="_blank" rel="noopener">ravejungle.com</a></li>
+<li id="src-13">We Rave You, "Electric Forest unveils 2027 lineup featuring Martin Garrix, Kaskade, Mau P and more": <a href="https://weraveyou.com/2026/12/electric-forest-unveils-2027-lineup-featuring-martin-garrix-kaskade-mau-p-and-more/" target="_blank" rel="noopener">weraveyou.com</a></li>
+<li id="src-14">EDMTunes, "Beyond Wonderland Midwest Reveals Phase One Lineup for 2027": <a href="https://www.edmtunes.com/2026/12/24/beyond-wonderland-midwest-phase-one-lineup/" target="_blank" rel="noopener">edmtunes.com</a></li>
+<li id="src-15">Bandcamp Daily, "Justice, Grand Theft Auto VI: Original Score": <a href="https://daily.bandcamp.com/album-of-the-day/justice-grand-theft-auto-vi-original-score-review" target="_blank" rel="noopener">daily.bandcamp.com</a></li>
+<li id="src-16">Clash, "Justice, Grand Theft Auto VI: Original Score": <a href="https://www.clashmusic.com/reviews/justice-grand-theft-auto-vi-original-score/" target="_blank" rel="noopener">clashmusic.com</a></li>
+<li id="src-17">EDMTunes, "Purple Disco Machine Announces Cosmotropia Album and Hearing-Friendly 2027 Tour": <a href="https://www.edmtunes.com/2026/12/23/purple-disco-machine-announces-cosmotropia-album-and-hearing-friendly-2027-tour/" target="_blank" rel="noopener">edmtunes.com</a></li>
+</ol>
+`
+  },
+  {
     id: 'dom-dolla-ai-music-beatport',
     title: 'Dom Dolla Says AI Music on Beatport Leaves Him "Really Sad and Lost"',
     seoTitle: 'Dom Dolla on AI Music Flooding Beatport',
@@ -999,7 +1109,7 @@ PLURGASM_DATA.blogPosts = [
 <p>BLNK CNVS's NYE rave at The Warehouse at Nashville Fairgrounds has GRiZ and Tape B on top, with TroyBoi, Kompany and more<sup class="fn"><a href="#src-9">[9]</a></sup>. Ticket listings show it as 21+<sup class="fn"><a href="#src-10">[10]</a></sup>.</p>
 
 <h3>Countdown NYE: December 31 – January 1, San Bernardino</h3>
-<p>Insomniac's NYE festival is two days for the first time, back at the NOS Event Center<sup class="fn"><a href="#src-11">[11]</a></sup>. The 75+ artist lineup is led by Alesso, DJ Snake, Marshmello, Subtronics, Tchami, DJ Diesel and S.Y.N, the trio of Svdden Death, YVM3 and NIMDA, across five stages<sup class="fn"><a href="#src-12">[12]</a></sup>.</p>
+<p>Insomniac's NYE festival is two days for the first time since 2023, back at the NOS Event Center<sup class="fn"><a href="#src-11">[11]</a></sup>. The 75+ artist lineup is led by Alesso, DJ Snake, Marshmello, Subtronics, Tchami, DJ Diesel and S.Y.N, the trio of Svdden Death, YVM3 and NIMDA, across five stages<sup class="fn"><a href="#src-12">[12]</a></sup>.</p>
 
 <h3>Proper NYE / NYD: December 31 – January 1, San Diego</h3>
 <p>FNGRS CRSSD's house and techno celebration at Petco Park. The headline draws include a b3b from Cloonee, KETTAMA and Josh Baker, plus a Lane 8 This Never Happened takeover, Green Velvet and Sara Landry<sup class="fn"><a href="#src-13">[13]</a></sup>. FISHER, Kaskade and a Four Tet b2b Tiga set joined in the second lineup phase<sup class="fn"><a href="#src-17">[17]</a></sup>. By day, Kaskade, Four Tet, Sara Landry and Green Velvet b2b AYYBO play December 31, while FISHER, Lane 8 and the Cloonee, KETTAMA and Josh Baker set land on January 1<sup class="fn"><a href="#src-18">[18]</a></sup>. It is 21+<sup class="fn"><a href="#src-14">[14]</a></sup>.</p>
