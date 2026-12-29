@@ -7,20 +7,20 @@
    so counts never go backwards and still show if Supabase is down.
    Load this BEFORE views.js (both deferred, so tag order = run order). */
 window.PLURGASM_VIEW_SNAPSHOT = {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "views": {
     "backlinks-for-rave-brands-vendors": 11,
     "canadian-rave-festival-guide": 50,
     "clubstudiotime-denver-white-room": 7,
-    "december-2026-raves-nye-festivals": 61,
+    "december-2026-raves-nye-festivals": 62,
     "defqon1-2026-cancelled-heat": 52,
     "dom-dolla-ai-music-beatport": 8,
     "edc-orlando-2026-lineup": 39,
     "edc-orlando-2026-review-best-sets": 32,
     "electric-forest-2026-evacuated": 36,
-    "flowstar-guide": 106,
+    "flowstar-guide": 108,
     "hottest-djs-2026-top-5-men-women": 24,
-    "january-2027-raves": 17,
+    "january-2027-raves": 18,
     "plurgasm-temu-rave-picks": 12,
     "post-001": 26,
     "post-002": 17,
@@ -30,20 +30,20 @@ window.PLURGASM_VIEW_SNAPSHOT = {
     "post-006": 17,
     "post-007": 21,
     "post-008": 28,
-    "post-009": 174,
+    "post-009": 176,
     "post-010": 22,
     "post-011": 31,
     "post-012": 26,
     "post-013": 20,
-    "post-014": 33,
+    "post-014": 34,
     "rave-harm-reduction-organizations": 57,
-    "rave-slang-dictionary": 143,
-    "this-month-in-edm-december-2026": 9,
-    "this-month-in-edm-november-2026": 18,
-    "tomorrowland-2026-fireworks-ban": 27,
+    "rave-slang-dictionary": 144,
+    "this-month-in-edm-december-2026": 10,
+    "this-month-in-edm-november-2026": 23,
+    "tomorrowland-2026-fireworks-ban": 29,
     "tomorrowland-thailand-ticket-supplier-scam": 11,
     "trippysquid-flowstars": 34,
     "us-rave-festival-season-2027-dates": 86,
-    "what-genre-is-bass-artist-directory": 83
+    "what-genre-is-bass-artist-directory": 85
   }
 };
