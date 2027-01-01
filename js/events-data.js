@@ -14,7 +14,10 @@
 
   // Tags that get their own filter row. Any other tag shows under "More".
   var TYPE_TAGS = ['Festival', 'Club Show', 'NYE', 'Camping', 'Boat Party', 'Tour'];
-  var GENRE_TAGS = ['Bass', 'Dubstep', 'House', 'Techno', 'Trance', 'Drum & Bass'];
+  var GENRE_TAGS = ['Bass', 'Dubstep', 'Riddim', 'House', 'Techno', 'Trance', 'Drum & Bass'];
+
+  // Local scenes, shown as their own row. Boston = Greater Boston. East Coast = Maine to Florida.
+  var SCENE_TAGS = ['Boston', 'East Coast'];
 
   var COUNTRIES = { BE: 'Belgium', FR: 'France', MX: 'Mexico', GB: 'United Kingdom', NL: 'Netherlands', DE: 'Germany', ES: 'Spain' };
 
@@ -156,7 +159,7 @@
 
   var api = {
     NEAR_ME_YEAR: NEAR_ME_YEAR, upcomingInYear: upcomingInYear,
-    TYPE_TAGS: TYPE_TAGS, GENRE_TAGS: GENRE_TAGS,
+    TYPE_TAGS: TYPE_TAGS, GENRE_TAGS: GENRE_TAGS, SCENE_TAGS: SCENE_TAGS,
     buildEventList: buildEventList, isPast: isPast, fold: fold, slug: slug
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

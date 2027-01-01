@@ -42,6 +42,7 @@
   }
   P.TYPE_TAGS.forEach(function (t) { addTag(t, 'type'); });
   P.GENRE_TAGS.forEach(function (t) { addTag(t, 'genre'); });
+  P.SCENE_TAGS.forEach(function (t) { addTag(t, 'scene'); });
   events.forEach(function (ev) { ev.tags.forEach(function (t) { addTag(t, 'other'); }); });
 
   var usedTags = {}, states = {}, orgs = {};
@@ -118,7 +119,7 @@
       if (state.to && ev.startDate > state.to) return false;
     }
 
-    var tagsOk = ['type', 'genre', 'other'].every(function (group) {
+    var tagsOk = ['type', 'genre', 'scene', 'other'].every(function (group) {
       var wanted = state.tag.filter(function (s) { return tagGroupOf[s] === group; });
       return !wanted.length || wanted.some(function (s) { return ev.tagSlugs.indexOf(s) !== -1; });
     });
@@ -307,6 +308,7 @@
     $('ev-groups').innerHTML =
       chipRow('Type', 'tag', tagOptions('type')) +
       chipRow('Genre', 'tag', tagOptions('genre')) +
+      chipRow('Scene', 'tag', tagOptions('scene')) +
       chipRow('More', 'tag', tagOptions('other')) +
       chipRow('State', 'state', stateList.sort().map(function (s) { return { value: s, label: s }; })) +
       chipRow('Organizer', 'org', orgList, ORG_LIMIT);

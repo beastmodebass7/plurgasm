@@ -232,8 +232,8 @@ then assigned (`PLURGASM_DATA.festivals = FESTIVALS`, etc.).
   commented example above the array. Tag an entry `Festival` to give it Festival schema instead of MusicEvent.
 - **Event tags** (`tags[]` on both `FESTIVALS` and `EVENTS`; exact spelling):
   Type: `Festival`, `Club Show`, `NYE`, `Camping`, `Boat Party`, `Tour`.
-  Genre: `Bass`, `Dubstep`, `House`, `Techno`, `Trance`, `Drum & Bass` (not `DnB`, which is the
-  separate `genres` field). Any other tag appears in a "More" filter row. Don't guess: if a festival's genre
+  Genre: `Bass`, `Dubstep`, `Riddim`, `House`, `Techno`, `Trance`, `Drum & Bass` (not `DnB`, which is the
+  separate `genres` field). Scene: `Boston` (Greater Boston shows), `East Coast` (Maine to Florida). Any other tag appears in a "More" filter row. Don't guess: if a festival's genre
   or camping isn't clear from its lineup, brand or official info, leave it at `Festival`.
   Filter chips only appear for tags, states and organizers that exist in the data.
 - **Brands** (`PLURGASM_DATA.brands`): `id, name, badge, cat, badgeCls, priceCls, price, ship, loc,
